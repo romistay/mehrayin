@@ -187,13 +187,19 @@ app.get("/api/admin/requests", requireAdmin, async (req, res) => {
       ? "WHERE " + conditions.join(" AND ")
       : "";
 
-    const result = await pool.query(
-      `SELECT * FROM requests
-       ${where}
-       ORDER BY created_at DESC
-       LIMIT 500`,
-      values
-    );
+
+const result = await pool.query(
+  `SELECT
+     id, name, phone, event_date, address,
+     services, details, status, internal_note,
+     tracking_code, created_at, updated_at
+   FROM requests
+   ${where}
+   ORDER BY created_at DESC
+   LIMIT 500`,
+  values
+);
+
 
     res.json(result.rows);
   } catch (e) {
