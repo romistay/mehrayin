@@ -154,6 +154,39 @@ header a:hover{color:var(--gold)}
  content:"";position:absolute;top:0;right:0;left:0;height:4px;
  background:linear-gradient(90deg,#98703d,#e1c991,#98703d);
 }
+ .membership{
+ background:
+ radial-gradient(ellipse at top left,#f5ead5 0%,transparent 45%),
+ linear-gradient(145deg,#fffefa,#f8f2e7);
+ border:1px solid #cbb487;
+ border-radius:8px;
+}
+
+.membership h2{
+ font-size:27px;
+ color:#72532e;
+}
+
+.membership input{
+ border-radius:4px;
+ transition:.3s;
+}
+
+.membership input:focus{
+ background:#fff;
+ border-color:#b89559;
+ box-shadow:0 0 0 3px #c6a66b20;
+}
+
+.membership button{
+ border-radius:4px;
+ letter-spacing:.3px;
+ box-shadow:0 7px 18px #80602e25;
+}
+
+.membership button:hover{
+ transform:translateY(-2px);
+}
 .membership h2{text-align:center;color:#59432b;font-size:24px}
 .membership .sub{text-align:center;color:#938675;font-size:13px;line-height:2}
 input{
