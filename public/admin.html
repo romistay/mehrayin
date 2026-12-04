@@ -33,12 +33,184 @@ input,select{width:100%;padding:12px;border-radius:9px;border:1px solid #ded3c5;
 .message{min-height:28px;font-size:14px}
 footer{text-align:center;padding:25px;background:#211b17;color:#d6c9b8;font-size:13px}
 @media(max-width:600px){main{padding:20px 14px 45px}.panel{padding:17px}}
+/* طراحی لوکس پنل مدیریت مهرآئین */
+body{
+  background:
+    radial-gradient(ellipse at top right,#e9dcc8 0%,transparent 42%),
+    #f4efe7;
+}
+
+header{
+  background:linear-gradient(110deg,#17120f,#30231a);
+  padding:20px 7%;
+  border-bottom:2px solid #b18a57;
+  box-shadow:0 10px 35px #211b1722;
+}
+
+.brand{
+  color:#e0c18a;
+  letter-spacing:.3px;
+}
+
+header a{
+  color:#e0c18a;
+  border:1px solid #b18a5766;
+  padding:6px 16px;
+  border-radius:25px;
+  transition:.2s;
+}
+
+header a:hover{
+  background:#d9b879;
+  color:#211b17;
+}
+
+main{
+  padding-top:45px;
+}
+
+h1{
+  color:#49372d;
+  font-weight:800;
+}
+
+h2{
+  color:#9a7545;
+  font-weight:700;
+}
+
+.panel{
+  background:linear-gradient(145deg,#fffdf9,#f8f2e9);
+  border:1px solid #dfcba9;
+  border-radius:22px;
+  padding:30px;
+  box-shadow:0 15px 40px #392a1b12;
+  position:relative;
+  overflow:hidden;
+}
+
+.panel::before{
+  content:"";
+  display:block;
+  height:3px;
+  position:absolute;
+  top:0;
+  right:0;
+  left:0;
+  background:linear-gradient(90deg,#a77b3f,#ead5a5,#a77b3f);
+}
+
+#loginBox{
+  max-width:760px;
+  margin:30px auto;
+}
+
+label{
+  color:#70563a;
+  font-weight:600;
+}
+
+input,select{
+  border:1px solid #dfd0ba;
+  border-radius:12px;
+  background:#fffefa;
+  transition:.2s;
+}
+
+input:focus,select:focus{
+  outline:none;
+  border-color:#b18a57;
+  box-shadow:0 0 0 3px #d9b87930;
+}
+
+.btn{
+  background:linear-gradient(135deg,#e5ce9c,#b58a4c);
+  color:#211b17;
+  border:1px solid #b18a57;
+  box-shadow:0 5px 15px #8a653522;
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px #8a653544;
+}
+
+.btn.secondary{
+  background:#eee5d8;
+  color:#49372d;
+  border-color:#d8c6a9;
+}
+
+.btn:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.request{
+  padding:24px 12px;
+  border-bottom:1px solid #e8dccb;
+}
+
+.request strong{
+  color:#76552f;
+  font-size:16px;
+}
+
+.request p{
+  color:#716457;
+  line-height:2.2;
+}
+
+.message{
+  color:#795b35;
+  font-weight:600;
+}
+
+footer{
+  border-top:2px solid #b18a57;
+  background:#211b17;
+}
+
+@media(max-width:600px){
+  header{
+    padding:15px 18px;
+  }
+
+  .brand{
+    font-size:20px;
+  }
+
+  header a{
+    font-size:12px;
+    padding:4px 10px;
+  }
+
+  main{
+    padding:25px 14px 45px;
+  }
+
+  .panel{
+    padding:22px 16px;
+    border-radius:17px;
+  }
+
+  .request{
+    padding:20px 4px;
+  }
+
+  .request select,
+  .request input{
+    max-width:100%;
+  }
+}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">مِهرآئین · مدیریت</div>
-  <a href="/">بازگشت به سایت</a>
+  <a href="/index.html">بازگشت به سایت</a>
 </header>
 
 <main>
