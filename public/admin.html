@@ -159,12 +159,37 @@ function renderRequests(){
   return (!search||text.includes(search))&&(!status||x.status===status);
  });
 
- $("#resultCount").textContent=`تعداد نتایج: ${filtered.length} از ${allRequests.length}`;
+ const count=$("#resultCount");
+ count.textContent=search||status
+  ? `نتیجه جست‌وجو: ${filtered.length} مورد از ${allRequests.length}`
+  : `تعداد کل درخواست‌ها: ${allRequests.length}`;
+
+ count.style.background=filtered.length
+  ? "#e1f1df"
+  : "#f8dddd";
+
+ count.style.color=filtered.length
+  ? "#286b32"
+  : "#a12b2b";
+
+ count.style.borderColor=filtered.length
+  ? "#a8d1a5"
+  : "#e5aaaa";
+
  $("#requestsList").innerHTML="";
 
  if(!filtered.length){
-  $("#requestsList").innerHTML='<div class="empty">درخواستی با این مشخصات پیدا نشد.</div>';
+  $("#requestsList").innerHTML=
+   '<div class="empty" style="color:#a12b2b;font-weight:700">هیچ درخواستی با این مشخصات پیدا نشد.</div>';
   return;
+ }
+
+ if(search||status){
+  const found=document.createElement("div");
+  found.className="message";
+  found.style.color="#286b32";
+  found.textContent=`${filtered.length} درخواست پیدا شد.`;
+  $("#requestsList").append(found);
  }
 
  filtered.forEach(x=>{
@@ -235,30 +260,6 @@ function renderRequests(){
  });
 }
 
-$("#searchInput").addEventListener("input",renderRequests);
-$("#statusFilter").addEventListener("change",renderRequests);
-
-$("#loginBtn").onclick=async()=>{
- const btn=$("#loginBtn");
- btn.disabled=true;
- try{
-  const r=await fetch("/api/admin/login",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    username:$("#username").value,
-    password:$("#password").value
-   })
-  });
-  const d=await r.json();
-  $("#adminMessage").textContent=d.error||"";
-  if(r.ok)await check();
- }catch(e){
-  $("#adminMessage").textContent="ارتباط با سرور برقرار نشد.";
- }finally{
-  btn.disabled=false;
- }
-};
 
 $("#refreshBtn").onclick=loadRequests;
 
