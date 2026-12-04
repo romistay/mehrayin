@@ -1,0 +1,213 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211b17">
+<title>مدیریت | مهرآئین</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#f4efe7;color:#302820;font-family:Vazirmatn,Tahoma,sans-serif;line-height:2}
+header{background:#211b17;padding:18px 7%;display:flex;justify-content:space-between;align-items:center}
+.brand{color:#d9b879;font-size:25px;font-weight:800}
+header a{color:#f7f0e5;text-decoration:none;font-size:14px}
+main{max-width:1100px;margin:auto;padding:35px 22px 65px}
+h1{font-size:clamp(28px,5vw,40px);color:#49372d}
+h2{font-size:23px;color:#735432}
+p{color:#716457}
+.panel{background:white;border:1px solid #e8dfd2;border-radius:18px;padding:24px;margin:20px 0;box-shadow:0 12px 35px #392a1b10}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+label{display:block;color:#716457;font-size:14px;margin-bottom:5px}
+input,select{width:100%;padding:12px;border-radius:9px;border:1px solid #ded3c5;background:#fff;color:#302820;font:14px Vazirmatn}
+.btn{background:linear-gradient(135deg,#e1c88f,#ad8040);color:#211a13;border:0;padding:10px 22px;border-radius:30px;font:700 14px Vazirmatn;cursor:pointer}
+.btn.secondary{background:#eee5d8;color:#49372d}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hidden{display:none!important}
+.request{padding:18px 0;border-bottom:1px solid #eee3d5}
+.request:last-child{border-bottom:0}
+.request strong{color:#49372d}
+.request p{font-size:14px;overflow-wrap:anywhere}
+.request select,.request input{margin-top:8px;max-width:420px}
+.message{min-height:28px;font-size:14px}
+footer{text-align:center;padding:25px;background:#211b17;color:#d6c9b8;font-size:13px}
+@media(max-width:600px){main{padding:20px 14px 45px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">مِهرآئین · مدیریت</div>
+  <a href="/">بازگشت به سایت</a>
+</header>
+
+<main>
+  <h1>پنل مدیریت مهرآئین</h1>
+  <p>مدیریت درخواست‌های خدمات و پیگیری هماهنگی‌ها</p>
+
+  <section id="loginBox" class="panel">
+    <h2>ورود مدیر</h2>
+    <div class="fields">
+      <div>
+        <label for="username">نام کاربری</label>
+        <input id="username" autocomplete="username">
+      </div>
+      <div>
+        <label for="password">رمز عبور</label>
+        <input id="password" type="password" autocomplete="current-password">
+      </div>
+    </div>
+    <button class="btn" id="loginBtn" style="margin-top:18px">ورود به مدیریت</button>
+  </section>
+
+  <section id="adminBox" class="panel hidden">
+    <div class="row">
+      <h2 style="margin-left:auto">درخواست‌های ثبت‌شده</h2>
+      <button class="btn secondary" id="refreshBtn">به‌روزرسانی</button>
+      <button class="btn" id="logoutBtn">خروج</button>
+    </div>
+    <div id="requestsList"></div>
+  </section>
+
+  <p id="adminMessage" class="message" role="status"></p>
+</main>
+
+<footer>تشریفات مهرآئین · مشهد مقدس</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+
+async function check(){
+  try{
+    const r=await fetch("/api/admin/me");
+    const d=await r.json();
+
+    $("#loginBox").classList.toggle("hidden",d.authenticated);
+    $("#adminBox").classList.toggle("hidden",!d.authenticated);
+
+    if(d.authenticated)await loadRequests();
+  }catch(e){
+    $("#adminMessage").textContent="ارتباط با سرور برقرار نشد.";
+  }
+}
+
+async function loadRequests(){
+  $("#requestsList").textContent="در حال دریافت درخواست‌ها...";
+  try{
+    const r=await fetch("/api/admin/requests");
+    const d=await r.json();
+    $("#requestsList").innerHTML="";
+
+    if(!r.ok){
+      $("#adminMessage").textContent=d.error||"دریافت درخواست‌ها انجام نشد.";
+      return;
+    }
+
+    if(!d.length){
+      $("#requestsList").textContent="هنوز درخواستی ثبت نشده است.";
+      return;
+    }
+
+    d.forEach(x=>{
+      const el=document.createElement("div");
+      el.className="request";
+
+      const title=document.createElement("strong");
+      title.textContent=`${x.name} · ${x.phone}`;
+
+      const info=document.createElement("p");
+      info.textContent=`${x.event_date||"بدون تاریخ"} · ${x.address} · ${(x.services||[]).join("، ")}`;
+
+      const sel=document.createElement("select");
+      [
+        "جدید",
+        "در حال بررسی",
+        "تأییدشده",
+        "انجام‌شده",
+        "لغوشده"
+      ].forEach(s=>{
+        const o=document.createElement("option");
+        o.value=s;
+        o.textContent=s;
+        o.selected=x.status===s;
+        sel.append(o);
+      });
+
+      const note=document.createElement("input");
+      note.placeholder="یادداشت داخلی مدیر";
+      note.value=x.internal_note||"";
+
+      const save=document.createElement("button");
+      save.className="btn";
+      save.style.marginTop="10px";
+      save.textContent="ذخیره تغییرات";
+
+      save.onclick=async()=>{
+        save.disabled=true;
+        try{
+          const rr=await fetch(`/api/admin/requests/${x.id}`,{
+            method:"PATCH",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+              status:sel.value,
+              internal_note:note.value
+            })
+          });
+          const result=await rr.json();
+          $("#adminMessage").textContent=rr.ok
+            ?"تغییرات ذخیره شد."
+            :(result.error||"ذخیره انجام نشد.");
+        }catch(e){
+          $("#adminMessage").textContent="ارتباط با سرور برقرار نشد.";
+        }finally{
+          save.disabled=false;
+        }
+      };
+
+      el.append(title,info,sel,note,save);
+      $("#requestsList").append(el);
+    });
+  }catch(e){
+    $("#requestsList").textContent="خطا در دریافت درخواست‌ها.";
+  }
+}
+
+$("#loginBtn").onclick=async()=>{
+  const btn=$("#loginBtn");
+  btn.disabled=true;
+  try{
+    const r=await fetch("/api/admin/login",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        username:$("#username").value,
+        password:$("#password").value
+      })
+    });
+    const d=await r.json();
+    $("#adminMessage").textContent=d.error||"";
+    if(r.ok)await check();
+  }catch(e){
+    $("#adminMessage").textContent="ارتباط با سرور برقرار نشد.";
+  }finally{
+    btn.disabled=false;
+  }
+};
+
+$("#refreshBtn").onclick=loadRequests;
+
+$("#logoutBtn").onclick=async()=>{
+  try{
+    await fetch("/api/admin/logout",{method:"POST"});
+    $("#password").value="";
+    $("#adminMessage").textContent="از پنل مدیریت خارج شدید.";
+    await check();
+  }catch(e){
+    $("#adminMessage").textContent="خروج انجام نشد.";
+  }
+};
+
+check();
+</script>
+</body>
+</html>
