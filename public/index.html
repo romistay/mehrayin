@@ -228,6 +228,53 @@ footer{
     font-size: 23px;
   }
 }
+  
+.about-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.about-btn {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .25s ease;
+}
+
+.call-btn {
+  background: #98733b;
+  color: #fff !important;
+}
+
+.map-btn {
+  background: #fff;
+  color: #89652d !important;
+  border: 1px solid #c5a15b;
+}
+
+.about-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,.12);
+}
+
+@media(max-width:600px) {
+  .about-actions {
+    flex-direction: column;
+  }
+
+  .about-btn {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+}
 </style>
 </head>
 
@@ -295,6 +342,18 @@ footer{
     <p>
       <a href="tel:09338399016">۰۹۳۳۸۳۹۹۰۱۶</a>
     </p>
+    
+<div class="about-actions">
+  <a class="about-btn call-btn" href="tel:09157895048">
+    ☎ تماس با مدیریت
+  </a>
+
+  <a class="about-btn map-btn"
+     href="https://www.google.com/maps/search/?api=1&query=مشهد+بلوار+کلاهدوز+کلاهدوز+۴۲"
+     target="_blank" rel="noopener">
+    📍 مشاهده نشانی روی نقشه
+  </a>
+</div>
   </section>
 
 </main>
