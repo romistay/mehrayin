@@ -264,10 +264,19 @@ footer{
   color:white;
 }
 
+
 @media(max-width:600px){
   nav{display:none}
   .hero{padding:35px 0}
   .jalali-calendar{width:300px}
+}
+
+.jalali-cal-day.past:disabled{
+  color:#b8b8b8;
+  background:#f0f0f0;
+  opacity:.55;
+  cursor:not-allowed;
+  pointer-events:none;
 }
 </style>
 </head>
@@ -282,6 +291,7 @@ footer{
     <a href="#admin">مدیریت</a>
   </nav>
 </header>
+
 
 <main>
 
@@ -656,32 +666,44 @@ function jalaliToGregorian(value){
       html+="<span></span>";
     }
 
-    for(let day=1;day<=count;day++){
+   
+for(let day=1;day<=count;day++){
 
-      const key=`${year}-${month}-${day}`;
+  const key=`${year}-${month}-${day}`;
 
-      const classes=["jalali-cal-day"];
+  const isPast=
+    year<today.year||
+    (year===today.year&&month<today.month)||
+    (year===today.year&&month===today.month&&day<today.day);
 
-      if(
-        year===today.year&&
-        month===today.month&&
-        day===today.day
-      ){
-        classes.push("today");
-      }
+  const classes=["jalali-cal-day"];
 
-      if(key===selectedDate){
-        classes.push("selected");
-      }
+  if(isPast){
+    classes.push("past");
+  }
 
-      html+=`
-        <button
-          type="button"
-          class="${classes.join(" ")}"
-          data-day="${day}"
-        >${fa(day)}</button>
-      `;
-    }
+  if(
+    year===today.year&&
+    month===today.month&&
+    day===today.day
+  ){
+    classes.push("today");
+  }
+
+  if(key===selectedDate){
+    classes.push("selected");
+  }
+
+  html+=`
+    <button
+      type="button"
+      class="${classes.join(" ")}"
+      data-day="${day}"
+      ${isPast?"disabled":""}
+    >${fa(day)}</button>
+  `;
+}
+
 
     html+="</div>";
 
