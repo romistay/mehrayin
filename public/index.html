@@ -39,7 +39,7 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid #f
 <form id="requestForm"><div class="fields">
 <div><label>نام و نام خانوادگی *</label><input name="name" required maxlength="100"></div>
 <div><label>شماره تماس *</label><input name="phone" required maxlength="30" inputmode="tel"></div>
-<div><label>تاریخ مراسم</label><input name="eventDate" type="date"></div>
+<div><label>تاریخ مراسم (شمسی)</label><input name="eventDate" type="text" placeholder="۱۴۰۵/۰۹/۱۳" inputmode="numeric" pattern="[0-9۰-۹٠-٩]{4}/[0-9۰-۹٠-٩]{1,2}/[0-9۰-۹٠-٩]{1,2}"></div>
 <div><label>نشانی یا منطقه مشهد *</label><input name="address" required maxlength="500"></div></div>
 <p>خدمات موردنیاز *</p><div class="fields">
 <label class="check"><input type="checkbox" name="services" value="برگزاری مجالس ترحیم"> برگزاری مجالس ترحیم</label>
