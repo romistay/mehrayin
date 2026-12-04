@@ -614,7 +614,10 @@ footer{
  <h2>باشگاه مشتریان مهرآئین</h2>
  <p>عضو ارزشمند خانواده مهرآئین</p>
  <div class="member-card-name" id="cardName"></div>
- <div class="member-card-number">MEMBER · MEHRAYIN</div>
+ <div class="member-card-number">
+ MEMBER · MEHRAYIN
+ <span id="memberNumber">MH-000001</span>
+</div>
  <div class="member-card-bottom">همراهی با مهر و احترام</div>
 
  <button type="button" id="downloadCardBtn">
@@ -632,9 +635,14 @@ document.getElementById("demoForm").addEventListener("submit",function(e){
  const card=document.getElementById("memberCard");
  const message=document.getElementById("message");
 
- document.getElementById("cardName").textContent=name;
+document.getElementById("cardName").textContent=name;
 
- card.style.display="block";
+// تولید شماره عضویت نمایشی
+const memberNumber = "MH-" + Math.floor(100000 + Math.random() * 900000);
+
+document.getElementById("memberNumber").textContent=memberNumber;
+
+card.style.display="block";
 
  message.textContent="کارت عضویت نمایشی شما آماده شد؛ اطلاعات ذخیره یا ارسال نشده است.";
  message.classList.add("success");
@@ -704,7 +712,14 @@ document.getElementById("demoForm").addEventListener("submit",function(e){
  ctx.fillStyle="#d9bd82";
  ctx.font="22px Arial";
  ctx.fillText("MEMBER · MEHRAYIN",600,590);
-
+ctx.direction="ltr";
+ctx.fillStyle="#f0d7a5";
+ctx.font="bold 25px Arial";
+ctx.fillText(
+ document.getElementById("memberNumber").textContent,
+ 600,
+ 625
+);
  ctx.direction="rtl";
  ctx.fillText("همراهی با مهر و احترام",600,635);
 
