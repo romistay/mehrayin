@@ -9,374 +9,269 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
 *{box-sizing:border-box}
-body{margin:0;background:#f4efe7;color:#302820;font-family:Vazirmatn,Tahoma,sans-serif;line-height:2}
-header{background:#211b17;padding:18px 7%;display:flex;justify-content:space-between;align-items:center}
-.brand{color:#d9b879;font-size:25px;font-weight:800}
-header a{color:#f7f0e5;text-decoration:none;font-size:14px}
-main{max-width:1100px;margin:auto;padding:35px 22px 65px}
-h1{font-size:clamp(28px,5vw,40px);color:#49372d}
-h2{font-size:23px;color:#735432}
+body{margin:0;background:radial-gradient(ellipse at top right,#e9dcc8 0%,transparent 42%),#f4efe7;color:#302820;font-family:Vazirmatn,Tahoma,sans-serif;line-height:2}
+header{background:linear-gradient(110deg,#17120f,#30231a);padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #b18a57;box-shadow:0 10px 35px #211b1722}
+.brand{color:#e0c18a;font-size:25px;font-weight:800}
+header a{color:#e0c18a;text-decoration:none;font-size:14px;border:1px solid #b18a5766;padding:6px 16px;border-radius:25px}
+header a:hover{background:#d9b879;color:#211b17}
+main{max-width:1100px;margin:auto;padding:45px 22px 65px}
+h1{font-size:clamp(28px,5vw,40px);color:#49372d;font-weight:800}
+h2{font-size:23px;color:#9a7545;font-weight:700}
 p{color:#716457}
-.panel{background:white;border:1px solid #e8dfd2;border-radius:18px;padding:24px;margin:20px 0;box-shadow:0 12px 35px #392a1b10}
+.panel{background:linear-gradient(145deg,#fffdf9,#f8f2e9);border:1px solid #dfcba9;border-radius:22px;padding:30px;margin:20px 0;box-shadow:0 15px 40px #392a1b12;position:relative;overflow:hidden}
+.panel:before{content:"";display:block;height:3px;position:absolute;top:0;right:0;left:0;background:linear-gradient(90deg,#a77b3f,#ead5a5,#a77b3f)}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-label{display:block;color:#716457;font-size:14px;margin-bottom:5px}
-input,select{width:100%;padding:12px;border-radius:9px;border:1px solid #ded3c5;background:#fff;color:#302820;font:14px Vazirmatn}
-.btn{background:linear-gradient(135deg,#e1c88f,#ad8040);color:#211a13;border:0;padding:10px 22px;border-radius:30px;font:700 14px Vazirmatn;cursor:pointer}
-.btn.secondary{background:#eee5d8;color:#49372d}
+label{display:block;color:#70563a;font-size:14px;font-weight:600;margin-bottom:5px}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #dfd0ba;background:#fffefa;color:#302820;font:14px Vazirmatn;transition:.2s}
+input:focus,select:focus{outline:none;border-color:#b18a57;box-shadow:0 0 0 3px #d9b87930}
+.btn{background:linear-gradient(135deg,#e5ce9c,#b58a4c);color:#211b17;border:1px solid #b18a57;padding:10px 22px;border-radius:30px;font:700 14px Vazirmatn;cursor:pointer;box-shadow:0 5px 15px #8a653522;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #8a653544}
+.btn.secondary{background:#eee5d8;color:#49372d;border-color:#d8c6a9}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .hidden{display:none!important}
-.request{padding:18px 0;border-bottom:1px solid #eee3d5}
+#loginBox{max-width:760px;margin:30px auto}
+.toolbar{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:22px 0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
+.stat{background:#f1e7d6;border:1px solid #dfcba9;border-radius:14px;padding:10px 18px;color:#735432;font-weight:700}
+.request{padding:24px 12px;border-bottom:1px solid #e8dccb}
 .request:last-child{border-bottom:0}
-.request strong{color:#49372d}
-.request p{font-size:14px;overflow-wrap:anywhere}
+.request strong{color:#76552f;font-size:16px}
+.request p{font-size:14px;overflow-wrap:anywhere;line-height:2.2}
 .request select,.request input{margin-top:8px;max-width:420px}
-.message{min-height:28px;font-size:14px}
-footer{text-align:center;padding:25px;background:#211b17;color:#d6c9b8;font-size:13px}
-@media(max-width:600px){main{padding:20px 14px 45px}.panel{padding:17px}}
-/* طراحی لوکس پنل مدیریت مهرآئین */
-body{
-  background:
-    radial-gradient(ellipse at top right,#e9dcc8 0%,transparent 42%),
-    #f4efe7;
-}
-
-header{
-  background:linear-gradient(110deg,#17120f,#30231a);
-  padding:20px 7%;
-  border-bottom:2px solid #b18a57;
-  box-shadow:0 10px 35px #211b1722;
-}
-
-.brand{
-  color:#e0c18a;
-  letter-spacing:.3px;
-}
-
-header a{
-  color:#e0c18a;
-  border:1px solid #b18a5766;
-  padding:6px 16px;
-  border-radius:25px;
-  transition:.2s;
-}
-
-header a:hover{
-  background:#d9b879;
-  color:#211b17;
-}
-
-main{
-  padding-top:45px;
-}
-
-h1{
-  color:#49372d;
-  font-weight:800;
-}
-
-h2{
-  color:#9a7545;
-  font-weight:700;
-}
-
-.panel{
-  background:linear-gradient(145deg,#fffdf9,#f8f2e9);
-  border:1px solid #dfcba9;
-  border-radius:22px;
-  padding:30px;
-  box-shadow:0 15px 40px #392a1b12;
-  position:relative;
-  overflow:hidden;
-}
-
-.panel::before{
-  content:"";
-  display:block;
-  height:3px;
-  position:absolute;
-  top:0;
-  right:0;
-  left:0;
-  background:linear-gradient(90deg,#a77b3f,#ead5a5,#a77b3f);
-}
-
-#loginBox{
-  max-width:760px;
-  margin:30px auto;
-}
-
-label{
-  color:#70563a;
-  font-weight:600;
-}
-
-input,select{
-  border:1px solid #dfd0ba;
-  border-radius:12px;
-  background:#fffefa;
-  transition:.2s;
-}
-
-input:focus,select:focus{
-  outline:none;
-  border-color:#b18a57;
-  box-shadow:0 0 0 3px #d9b87930;
-}
-
-.btn{
-  background:linear-gradient(135deg,#e5ce9c,#b58a4c);
-  color:#211b17;
-  border:1px solid #b18a57;
-  box-shadow:0 5px 15px #8a653522;
-  transition:.2s;
-}
-
-.btn:hover{
-  transform:translateY(-2px);
-  box-shadow:0 8px 20px #8a653544;
-}
-
-.btn.secondary{
-  background:#eee5d8;
-  color:#49372d;
-  border-color:#d8c6a9;
-}
-
-.btn:disabled{
-  opacity:.6;
-  cursor:not-allowed;
-  transform:none;
-}
-
-.request{
-  padding:24px 12px;
-  border-bottom:1px solid #e8dccb;
-}
-
-.request strong{
-  color:#76552f;
-  font-size:16px;
-}
-
-.request p{
-  color:#716457;
-  line-height:2.2;
-}
-
-.message{
-  color:#795b35;
-  font-weight:600;
-}
-
-footer{
-  border-top:2px solid #b18a57;
-  background:#211b17;
-}
-
+.code{display:inline-block;background:#30231a;color:#e5ce9c;padding:3px 12px;border-radius:20px;font-size:12px;direction:ltr}
+.request-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.message{min-height:28px;font-size:14px;color:#795b35;font-weight:600}
+.empty{text-align:center;padding:35px;color:#88745e}
+footer{text-align:center;padding:25px;background:#211b17;color:#d6c9b8;font-size:13px;border-top:2px solid #b18a57}
 @media(max-width:600px){
-  header{
-    padding:15px 18px;
-  }
-
-  .brand{
-    font-size:20px;
-  }
-
-  header a{
-    font-size:12px;
-    padding:4px 10px;
-  }
-
-  main{
-    padding:25px 14px 45px;
-  }
-
-  .panel{
-    padding:22px 16px;
-    border-radius:17px;
-  }
-
-  .request{
-    padding:20px 4px;
-  }
-
-  .request select,
-  .request input{
-    max-width:100%;
-  }
+ header{padding:15px 18px}
+ .brand{font-size:20px}
+ header a{font-size:12px;padding:4px 10px}
+ main{padding:25px 14px 45px}
+ .panel{padding:22px 16px;border-radius:17px}
+ .toolbar{grid-template-columns:1fr}
+ .request{padding:20px 4px}
+ .request select,.request input{max-width:100%}
 }
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">مِهرآئین · مدیریت</div>
-  <a href="/index.html">بازگشت به سایت</a>
+ <div class="brand">مِهرآئین · مدیریت</div>
+ <a href="/index.html">بازگشت به سایت</a>
 </header>
 
 <main>
-  <h1>پنل مدیریت مهرآئین</h1>
-  <p>مدیریت درخواست‌های خدمات و پیگیری هماهنگی‌ها</p>
+ <h1>پنل مدیریت مهرآئین</h1>
+ <p>مدیریت درخواست‌های خدمات و پیگیری هماهنگی‌ها</p>
 
-  <section id="loginBox" class="panel">
-    <h2>ورود مدیر</h2>
-    <div class="fields">
-      <div>
-        <label for="username">نام کاربری</label>
-        <input id="username" autocomplete="username">
-      </div>
-      <div>
-        <label for="password">رمز عبور</label>
-        <input id="password" type="password" autocomplete="current-password">
-      </div>
-    </div>
-    <button class="btn" id="loginBtn" style="margin-top:18px">ورود به مدیریت</button>
-  </section>
+ <section id="loginBox" class="panel">
+  <h2>ورود مدیر</h2>
+  <div class="fields">
+   <div>
+    <label for="username">نام کاربری</label>
+    <input id="username" autocomplete="username">
+   </div>
+   <div>
+    <label for="password">رمز عبور</label>
+    <input id="password" type="password" autocomplete="current-password">
+   </div>
+  </div>
+  <button class="btn" id="loginBtn" style="margin-top:18px">ورود به مدیریت</button>
+ </section>
 
-  <section id="adminBox" class="panel hidden">
-    <div class="row">
-      <h2 style="margin-left:auto">درخواست‌های ثبت‌شده</h2>
-      <button class="btn secondary" id="refreshBtn">به‌روزرسانی</button>
-      <button class="btn" id="logoutBtn">خروج</button>
-    </div>
-    <div id="requestsList"></div>
-  </section>
+ <section id="adminBox" class="panel hidden">
+  <div class="row">
+   <h2 style="margin-left:auto">درخواست‌های ثبت‌شده</h2>
+   <button class="btn secondary" id="refreshBtn">به‌روزرسانی</button>
+   <button class="btn" id="logoutBtn">خروج</button>
+  </div>
 
-  <p id="adminMessage" class="message" role="status"></p>
+  <div class="toolbar">
+   <div>
+    <label for="searchInput">جست‌وجو</label>
+    <input id="searchInput" placeholder="نام، شماره تماس یا کد پیگیری...">
+   </div>
+   <div>
+    <label for="statusFilter">فیلتر وضعیت</label>
+    <select id="statusFilter">
+     <option value="">همه درخواست‌ها</option>
+     <option value="جدید">جدید</option>
+     <option value="در حال بررسی">در حال بررسی</option>
+     <option value="تأییدشده">تأییدشده</option>
+     <option value="انجام‌شده">انجام‌شده</option>
+     <option value="لغوشده">لغوشده</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="stats">
+   <div class="stat" id="resultCount">تعداد: ۰</div>
+  </div>
+
+  <div id="requestsList"></div>
+ </section>
+
+ <p id="adminMessage" class="message" role="status"></p>
 </main>
 
 <footer>تشریفات مهرآئین · مشهد مقدس</footer>
 
 <script>
 const $=s=>document.querySelector(s);
+let allRequests=[];
 
 async function check(){
-  try{
-    const r=await fetch("/api/admin/me");
-    const d=await r.json();
-
-    $("#loginBox").classList.toggle("hidden",d.authenticated);
-    $("#adminBox").classList.toggle("hidden",!d.authenticated);
-
-    if(d.authenticated)await loadRequests();
-  }catch(e){
-    $("#adminMessage").textContent="ارتباط با سرور برقرار نشد.";
-  }
+ try{
+  const r=await fetch("/api/admin/me");
+  const d=await r.json();
+  $("#loginBox").classList.toggle("hidden",d.authenticated);
+  $("#adminBox").classList.toggle("hidden",!d.authenticated);
+  if(d.authenticated)await loadRequests();
+ }catch(e){
+  $("#adminMessage").textContent="ارتباط با سرور برقرار نشد.";
+ }
 }
 
 async function loadRequests(){
-  $("#requestsList").textContent="در حال دریافت درخواست‌ها...";
-  try{
-    const r=await fetch("/api/admin/requests");
-    const d=await r.json();
-    $("#requestsList").innerHTML="";
-
-    if(!r.ok){
-      $("#adminMessage").textContent=d.error||"دریافت درخواست‌ها انجام نشد.";
-      return;
-    }
-
-    if(!d.length){
-      $("#requestsList").textContent="هنوز درخواستی ثبت نشده است.";
-      return;
-    }
-
-    d.forEach(x=>{
-      const el=document.createElement("div");
-      el.className="request";
-
-      const title=document.createElement("strong");
-      title.textContent=`${x.name} · ${x.phone}`;
-
-      const info=document.createElement("p");
-      info.textContent=`${x.event_date||"بدون تاریخ"} · ${x.address} · ${(x.services||[]).join("، ")}`;
-
-      const sel=document.createElement("select");
-      [
-        "جدید",
-        "در حال بررسی",
-        "تأییدشده",
-        "انجام‌شده",
-        "لغوشده"
-      ].forEach(s=>{
-        const o=document.createElement("option");
-        o.value=s;
-        o.textContent=s;
-        o.selected=x.status===s;
-        sel.append(o);
-      });
-
-      const note=document.createElement("input");
-      note.placeholder="یادداشت داخلی مدیر";
-      note.value=x.internal_note||"";
-
-      const save=document.createElement("button");
-      save.className="btn";
-      save.style.marginTop="10px";
-      save.textContent="ذخیره تغییرات";
-
-      save.onclick=async()=>{
-        save.disabled=true;
-        try{
-          const rr=await fetch(`/api/admin/requests/${x.id}`,{
-            method:"PATCH",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({
-              status:sel.value,
-              internal_note:note.value
-            })
-          });
-          const result=await rr.json();
-          $("#adminMessage").textContent=rr.ok
-            ?"تغییرات ذخیره شد."
-            :(result.error||"ذخیره انجام نشد.");
-        }catch(e){
-          $("#adminMessage").textContent="ارتباط با سرور برقرار نشد.";
-        }finally{
-          save.disabled=false;
-        }
-      };
-
-      el.append(title,info,sel,note,save);
-      $("#requestsList").append(el);
-    });
-  }catch(e){
-    $("#requestsList").textContent="خطا در دریافت درخواست‌ها.";
+ $("#requestsList").textContent="در حال دریافت درخواست‌ها...";
+ try{
+  const r=await fetch("/api/admin/requests");
+  const d=await r.json();
+  if(!r.ok){
+   $("#adminMessage").textContent=d.error||"دریافت درخواست‌ها انجام نشد.";
+   return;
   }
+  allRequests=Array.isArray(d)?d:[];
+  renderRequests();
+ }catch(e){
+  $("#requestsList").textContent="خطا در دریافت درخواست‌ها.";
+ }
 }
 
-$("#loginBtn").onclick=async()=>{
-  const btn=$("#loginBtn");
-  btn.disabled=true;
-  try{
-    const r=await fetch("/api/admin/login",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        username:$("#username").value,
-        password:$("#password").value
-      })
+function renderRequests(){
+ const search=$("#searchInput").value.trim().toLowerCase();
+ const status=$("#statusFilter").value;
+
+ const filtered=allRequests.filter(x=>{
+  const text=[x.name,x.phone,x.tracking_code].join(" ").toLowerCase();
+  return (!search||text.includes(search))&&(!status||x.status===status);
+ });
+
+ $("#resultCount").textContent=`تعداد نتایج: ${filtered.length} از ${allRequests.length}`;
+ $("#requestsList").innerHTML="";
+
+ if(!filtered.length){
+  $("#requestsList").innerHTML='<div class="empty">درخواستی با این مشخصات پیدا نشد.</div>';
+  return;
+ }
+
+ filtered.forEach(x=>{
+  const el=document.createElement("div");
+  el.className="request";
+
+  const code=document.createElement("div");
+  code.className="code";
+  code.textContent=x.tracking_code||"کد پیگیری موجود نیست";
+
+  const title=document.createElement("strong");
+  title.textContent=`${x.name} · ${x.phone}`;
+
+  const info=document.createElement("p");
+  info.textContent=`تاریخ: ${x.event_date||"بدون تاریخ"} · نشانی: ${x.address} · خدمات: ${(x.services||[]).join("، ")}`;
+
+  const details=document.createElement("p");
+  details.textContent=`توضیحات مشتری: ${x.details||"بدون توضیحات"}`;
+
+  const statusLabel=document.createElement("label");
+  statusLabel.textContent="وضعیت درخواست";
+
+  const sel=document.createElement("select");
+  ["جدید","در حال بررسی","تأییدشده","انجام‌شده","لغوشده"].forEach(s=>{
+   const o=document.createElement("option");
+   o.value=s;
+   o.textContent=s;
+   o.selected=x.status===s;
+   sel.append(o);
+  });
+
+  const note=document.createElement("input");
+  note.placeholder="یادداشت داخلی مدیر";
+  note.value=x.internal_note||"";
+
+  const save=document.createElement("button");
+  save.className="btn";
+  save.textContent="ذخیره تغییرات";
+
+  save.onclick=async()=>{
+   save.disabled=true;
+   try{
+    const rr=await fetch(`/api/admin/requests/${x.id}`,{
+     method:"PATCH",
+     headers:{"Content-Type":"application/json"},
+     body:JSON.stringify({status:sel.value,internal_note:note.value})
     });
-    const d=await r.json();
-    $("#adminMessage").textContent=d.error||"";
-    if(r.ok)await check();
-  }catch(e){
+    const result=await rr.json();
+    $("#adminMessage").textContent=rr.ok?"تغییرات ذخیره شد.":(result.error||"ذخیره انجام نشد.");
+    if(rr.ok){
+     x.status=sel.value;
+     x.internal_note=note.value;
+     renderRequests();
+    }
+   }catch(e){
     $("#adminMessage").textContent="ارتباط با سرور برقرار نشد.";
-  }finally{
-    btn.disabled=false;
-  }
+   }finally{
+    save.disabled=false;
+   }
+  };
+
+  const actions=document.createElement("div");
+  actions.className="request-actions";
+  actions.append(save);
+
+  el.append(code,title,info,details,statusLabel,sel,note,actions);
+  $("#requestsList").append(el);
+ });
+}
+
+$("#searchInput").addEventListener("input",renderRequests);
+$("#statusFilter").addEventListener("change",renderRequests);
+
+$("#loginBtn").onclick=async()=>{
+ const btn=$("#loginBtn");
+ btn.disabled=true;
+ try{
+  const r=await fetch("/api/admin/login",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    username:$("#username").value,
+    password:$("#password").value
+   })
+  });
+  const d=await r.json();
+  $("#adminMessage").textContent=d.error||"";
+  if(r.ok)await check();
+ }catch(e){
+  $("#adminMessage").textContent="ارتباط با سرور برقرار نشد.";
+ }finally{
+  btn.disabled=false;
+ }
 };
 
 $("#refreshBtn").onclick=loadRequests;
 
 $("#logoutBtn").onclick=async()=>{
-  try{
-    await fetch("/api/admin/logout",{method:"POST"});
-    $("#password").value="";
-    $("#adminMessage").textContent="از پنل مدیریت خارج شدید.";
-    await check();
-  }catch(e){
-    $("#adminMessage").textContent="خروج انجام نشد.";
-  }
+ try{
+  const r=await fetch("/api/admin/logout",{method:"POST"});
+  if(!r.ok)throw new Error();
+  $("#password").value="";
+  $("#adminMessage").textContent="از پنل مدیریت خارج شدید.";
+  await check();
+ }catch(e){
+  $("#adminMessage").textContent="خروج انجام نشد.";
+ }
 };
 
 check();
