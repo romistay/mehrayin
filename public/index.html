@@ -285,6 +285,50 @@ footer{
   background: #176b46;
 }
 
+.mobile-contact {
+  display: none;
+}
+
+@media(max-width:600px) {
+  .mobile-contact {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: 9999;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #fffaf0;
+    border-top: 1px solid #c5a15b;
+    box-shadow: 0 -5px 18px rgba(0,0,0,.10);
+  }
+
+  .mobile-contact a {
+    flex: 1;
+    text-align: center;
+    padding: 13px 8px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .mobile-contact a:first-child {
+    background: #98733b;
+    color: white;
+  }
+
+  .mobile-contact a:last-child {
+    background: #23865a;
+    color: white;
+  }
+
+  body {
+    padding-bottom: 75px;
+  }
+}
+
 </style>
 </head>
 
