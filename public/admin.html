@@ -285,8 +285,11 @@ $("#loginBtn").onclick=async()=>{
    return;
   }
 
+  $("#loginBox").classList.add("hidden");
+  $("#adminBox").classList.remove("hidden");
   message.textContent="ورود موفقیت‌آمیز بود.";
-  await check();
+
+  await loadRequests();
 
  }catch(e){
   message.textContent="ارتباط با سرور برقرار نشد.";
