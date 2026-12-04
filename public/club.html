@@ -84,10 +84,29 @@ header a:hover{color:var(--gold)}
 .card h3{font-size:20px;color:#6d502e;margin:12px 0}
 .card p{font-size:12px;color:#81766a;line-height:2.2;margin:0}
 .vip p{color:#d8c8ae}
+ .card:nth-child(1){
+ background:linear-gradient(145deg,#fffaf2,#e9d5bd);
+ border-color:#bd9468;
+}
+.card:nth-child(2){
+ background:linear-gradient(145deg,#fff,#dce0e3);
+ border-color:#aeb8c0;
+}
+.card:nth-child(3){
+ background:linear-gradient(145deg,#fff9e9,#e8d4a0);
+ border-color:#c5a45e;
+}
+.card:nth-child(1) h3{color:#80552f}
+.card:nth-child(2) h3{color:#66717c}
+.card:nth-child(3) h3{color:#8a692c}
+.card:nth-child(1) .level-mark{color:#966b42;border-color:#bd9468}
+.card:nth-child(2) .level-mark{color:#71808c;border-color:#aeb8c0}
+.card:nth-child(3) .level-mark{color:#a17b36;border-color:#c5a45e}
 .card-tag{font-size:10px;color:#b48e50;margin-top:18px}
 .benefits{
  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
 }
+ 
 .benefit{
  background:#fff;padding:30px 23px;text-align:center;
  border:1px solid #e8dfd0;border-radius:5px;
