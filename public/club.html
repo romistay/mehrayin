@@ -108,6 +108,29 @@ header a:hover{color:var(--gold)}
 .card.vip:hover{
  box-shadow:0 22px 45px #9b784b35;
 }
+ .card.vip{
+ border:1px solid #d5b875;
+ box-shadow:0 15px 40px #38281620;
+}
+
+.card.vip:before{
+ height:4px;
+ background:linear-gradient(90deg,#80602e,#f4dfaa,#80602e);
+}
+
+.card.vip .level{
+ letter-spacing:4px;
+ text-shadow:0 0 12px #e6ca8b50;
+}
+
+.card.vip h3{
+ font-size:23px;
+ text-shadow:0 2px 12px #d6b77d35;
+}
+
+.card.vip .card-tag{
+ color:#f0d7a5;
+}
 .card:before{
  content:"";position:absolute;top:0;right:0;left:0;height:3px;
  background:linear-gradient(90deg,#d9c18f,#9a7441,#d9c18f);
@@ -348,6 +371,71 @@ button:hover{filter:brightness(1.12)}
   font-size:22px;
  }
 }
+ .member-card{
+ display:none;
+ max-width:440px;
+ margin:35px auto;
+ padding:30px 25px;
+ text-align:center;
+ color:#f5e7c9;
+ border:1px solid #c6a66b;
+ border-radius:8px;
+ background:
+  radial-gradient(ellipse at top right,#624a2e,#302319 65%,#191511);
+ box-shadow:0 20px 50px #30251d25;
+ position:relative;
+ overflow:hidden;
+}
+
+.member-card-top{
+ color:#d9bd82;
+ font-size:10px;
+ letter-spacing:3px;
+}
+
+.member-card-star{
+ color:#e7cc96;
+ font-size:30px;
+ margin:20px 0;
+}
+
+.member-card h2{
+ color:#f0d7a5;
+ font-size:23px;
+}
+
+.member-card p{
+ color:#d8c8ae;
+ font-size:12px;
+}
+
+.member-card-name{
+ margin:25px 0;
+ padding:14px;
+ border-top:1px solid #b8955960;
+ border-bottom:1px solid #b8955960;
+ font-size:19px;
+ color:#fff1d2;
+}
+
+.member-card-number{
+ color:#d9bd82;
+ font-size:10px;
+ letter-spacing:3px;
+}
+
+.member-card-bottom{
+ margin-top:25px;
+ color:#d9bd82;
+ font-size:11px;
+}
+
+@media(max-width:600px){
+ .member-card{
+  margin:25px 8px;
+  padding:25px 16px;
+ }
+}
 footer{
  background:var(--dark);color:#d2c2a5;text-align:center;
  padding:30px 15px;font-size:12px;line-height:2;
@@ -373,6 +461,37 @@ footer{
  .card h3{font-size:17px}
  .card p{font-size:11px}
  .membership{padding:32px 19px;margin:60px auto}
+}
+ @media(max-width:600px){
+
+ .cards{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+ }
+
+ .card{
+  padding:25px 10px;
+ }
+
+ .card h3{
+  font-size:17px;
+ }
+
+ .card p{
+  font-size:11px;
+  line-height:2;
+ }
+
+ .level-mark{
+  width:50px;
+  height:50px;
+ }
+
+ .level{
+  font-size:9px;
+  letter-spacing:2px;
+ }
+
 }
 </style>
 </head>
@@ -474,32 +593,53 @@ footer{
   <h2>دعوت به عضویت</h2>
   <p class="sub">خوشحال می‌شویم شما نیز عضوی از خانواده مهرآئین باشید.</p>
 
-  <form id="demoForm">
-   <input type="text" placeholder="نام و نام خانوادگی" required>
-   <input type="tel" placeholder="شماره موبایل" required pattern="09[0-9]{9}" maxlength="11">
-   <button type="submit">نمایش عضویت در باشگاه</button>
-  </form>
+ <form id="demoForm">
+ <input id="memberName" type="text"
+ placeholder="نام و نام خانوادگی" required>
 
-  <p class="notice" id="message">این صفحه در حال حاضر نمایشی است و اطلاعات واردشده ذخیره یا ارسال نمی‌شود.</p>
- </section>
+ <input id="memberPhone" type="tel"
+ placeholder="شماره موبایل"
+ required pattern="09[0-9]{9}" maxlength="11">
 
+ <button type="submit">نمایش کارت عضویت</button>
+</form>
+
+<p class="notice" id="message">
+این صفحه نمایشی است و اطلاعات واردشده ذخیره یا ارسال نمی‌شود.
+</p>
+
+<div id="memberCard" class="member-card">
+ <div class="member-card-top">MEHRAYIN EXCLUSIVE CLUB</div>
+ <div class="member-card-star">✦</div>
+ <h2>باشگاه مشتریان مهرآئین</h2>
+ <p>عضو ارزشمند خانواده مهرآئین</p>
+ <div class="member-card-name" id="cardName"></div>
+ <div class="member-card-number">MEMBER · MEHRAYIN</div>
+ <div class="member-card-bottom">همراهی با مهر و احترام</div>
+</div>
+</section>
 </main>
-
-<footer>
- تشریفات مهرآئین
- <br>
- همراه شما در لحظه‌های مهم زندگی
-</footer>
 
 <script>
 document.getElementById("demoForm").addEventListener("submit",function(e){
  e.preventDefault();
+
+ const name=document.getElementById("memberName").value.trim();
+ const card=document.getElementById("memberCard");
  const message=document.getElementById("message");
- message.textContent="درخواست عضویت نمایشی شما با موفقیت ثبت آزمایشی شد؛ اطلاعات ذخیره یا ارسال نشده است.";
+
+ document.getElementById("cardName").textContent=name;
+
+ card.style.display="block";
+
+ message.textContent="کارت عضویت نمایشی شما آماده شد؛ اطلاعات ذخیره یا ارسال نشده است.";
  message.classList.add("success");
- this.reset();
+
+ card.scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
 });
 </script>
-
 </body>
 </html>
