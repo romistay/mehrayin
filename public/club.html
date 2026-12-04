@@ -188,22 +188,26 @@ header a:hover{color:var(--gold)}
 .benefit h3{color:#6e512f;font-size:16px}
 .benefit p{color:#82786d;font-size:12px;line-height:2.2}
 .membership{
- margin:85px auto 70px;max-width:760px;
- padding:45px 48px;background:#fff;
- border:1px solid #e3d6bf;
+ margin:85px auto 70px;
+ max-width:760px;
+ padding:45px 48px;
+ background:
+  radial-gradient(ellipse at top left,#f5ead5 0%,transparent 45%),
+  linear-gradient(145deg,#fffefa,#f8f2e7);
+ border:1px solid #cbb487;
+ border-radius:8px;
  box-shadow:0 20px 55px #30251d12;
  position:relative;
 }
+
 .membership:before{
- content:"";position:absolute;top:0;right:0;left:0;height:4px;
+ content:"";
+ position:absolute;
+ top:0;
+ right:0;
+ left:0;
+ height:4px;
  background:linear-gradient(90deg,#98703d,#e1c991,#98703d);
-}
- .membership{
- background:
- radial-gradient(ellipse at top left,#f5ead5 0%,transparent 45%),
- linear-gradient(145deg,#fffefa,#f8f2e7);
- border:1px solid #cbb487;
- border-radius:8px;
 }
 
 .membership h2{
@@ -248,6 +252,69 @@ button{
 button:hover{filter:brightness(1.12)}
 .notice{text-align:center;color:#968a79;font-size:11px;line-height:2.2;margin-top:20px}
 #message.success{color:#7a673e}
+ .club-invitation{
+ margin:75px auto 35px;
+ padding:55px 25px;
+ text-align:center;
+ color:#fff;
+ background:
+  radial-gradient(ellipse at center,#59432d 0%,transparent 75%),
+  linear-gradient(135deg,#191511,#35271c,#191511);
+ border:1px solid #b89559;
+ position:relative;
+ overflow:hidden;
+}
+
+.invitation-content{
+ max-width:650px;
+ margin:auto;
+ position:relative;
+}
+
+.invitation-content small{
+ color:#d9bd82;
+ letter-spacing:3px;
+ font-size:10px;
+}
+
+.invitation-star{
+ color:#e7cc96;
+ font-size:25px;
+ margin:22px 0;
+}
+
+.invitation-content h2{
+ font-size:26px;
+ color:#f0d7a5;
+}
+
+.invitation-content p{
+ color:#e2d6c5;
+ font-size:13px;
+ line-height:2.5;
+}
+
+.invitation-line{
+ width:65px;
+ height:1px;
+ background:#c6a66b;
+ margin:25px auto;
+}
+
+.invitation-content span{
+ color:#d9bd82;
+ font-size:12px;
+}
+
+@media(max-width:600px){
+ .club-invitation{
+  margin:55px 8px 35px;
+  padding:42px 18px;
+ }
+ .invitation-content h2{
+  font-size:22px;
+ }
+}
 footer{
  background:var(--dark);color:#d2c2a5;text-align:center;
  padding:30px 15px;font-size:12px;line-height:2;
