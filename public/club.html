@@ -4,132 +4,266 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#211b17">
-<title>باشگاه مشتریان | تشریفات مهرآئین</title>
+<meta name="theme-color" content="#191511">
+<title>باشگاه اختصاصی | تشریفات مهرآئین</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Vazirmatn,sans-serif;background:#f8f5ef;color:#30271f}
-header{background:#211b17;color:#fff;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:23px;color:#d9bd82;font-weight:800}
-header a{color:#fff;text-decoration:none;font-size:13px}
-.hero{text-align:center;padding:65px 20px 55px;background:linear-gradient(135deg,#211b17,#493725);color:white}
-.hero small{color:#d9bd82;letter-spacing:2px}
-.hero h1{font-size:35px;margin:15px 0}
-.hero p{color:#e4d9c9;line-height:2}
-.gold{color:#d9bd82}
-.container{max-width:1050px;margin:35px auto;padding:0 18px}
-.section-title{text-align:center;color:#80602e;margin:45px 0 25px}
-.section-title h2{font-size:25px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.card{background:white;border:1px solid #e8dcc6;border-radius:18px;padding:24px 12px;text-align:center;box-shadow:0 8px 25px #3828160c}
-.card h3{color:#80602e;margin:10px 0}
-.card p{font-size:13px;color:#756b60;line-height:2}
-.level{font-size:14px;color:#a27c3e;font-weight:700}
-.form-box{max-width:600px;margin:35px auto;background:#fff;border:1px solid #e8dcc6;border-radius:22px;padding:30px;box-shadow:0 12px 35px #38281612}
-.form-box h2{text-align:center;color:#80602e}
-input{width:100%;padding:14px;margin:9px 0;border:1px solid #e4d9c9;border-radius:10px;font:inherit;background:#fdfbf8}
-button{width:100%;padding:15px;border:0;border-radius:10px;background:#a98243;color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:12px}
-button:hover{background:#80602e}
-.notice{text-align:center;font-size:12px;color:#8b8175;line-height:2;margin-top:15px}
-.rewards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.reward{background:#fff;border-radius:16px;padding:23px;text-align:center;border:1px solid #e8dcc6}
-.reward h3{color:#80602e}
-footer{text-align:center;background:#211b17;color:#cfc1aa;padding:25px;margin-top:55px;font-size:13px}
-@media(max-width:650px){
- .hero h1{font-size:27px}
+:root{
+ --dark:#191511;
+ --brown:#30251d;
+ --gold:#c6a66b;
+ --lightgold:#ead8ae;
+ --cream:#f7f3eb;
+ --muted:#82786b;
+}
+html{scroll-behavior:smooth}
+body{
+ margin:0;font-family:Vazirmatn,sans-serif;
+ background:var(--cream);color:#302820;
+}
+header{
+ min-height:76px;padding:15px 7%;
+ background:var(--dark);color:white;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #a88a55;
+}
+.brand{font-size:25px;font-weight:800;color:var(--lightgold)}
+header a{color:#e7dcc9;text-decoration:none;font-size:13px}
+header a:hover{color:var(--gold)}
+.hero{
+ position:relative;overflow:hidden;text-align:center;
+ padding:95px 20px 105px;color:white;
+ background:
+ radial-gradient(ellipse at 50% 110%,#74553355,transparent 55%),
+ linear-gradient(135deg,#17130f,#35291e 55%,#191511);
+}
+.hero:before,.hero:after{
+ content:"";position:absolute;width:230px;height:230px;
+ border:1px solid #c6a66b30;border-radius:50%;
+}
+.hero:before{top:-125px;right:-80px}
+.hero:after{bottom:-150px;left:-65px}
+.eyebrow{color:var(--lightgold);font-size:11px;letter-spacing:4px}
+.hero h1{font-size:42px;font-weight:700;margin:22px 0 15px}
+.hero h1 span{color:var(--lightgold)}
+.hero p{color:#e3d8c8;line-height:2.4;font-size:15px}
+.hero-line{width:75px;height:2px;background:var(--gold);margin:28px auto}
+.hero-label{font-size:12px;color:#cdbb9c}
+.container{max-width:1120px;margin:auto;padding:0 22px}
+.section-title{text-align:center;margin:75px 0 35px}
+.section-title small{color:#a27e45;letter-spacing:2px;font-size:10px}
+.section-title h2{font-size:27px;color:#443326;margin:10px 0}
+.section-title p{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.card{
+ position:relative;overflow:hidden;text-align:center;
+ padding:34px 16px 30px;background:#fff;
+ border:1px solid #e8dfd0;border-radius:5px;
+ box-shadow:0 12px 35px #3828160a;
+ transition:.3s;
+}
+.card:hover{transform:translateY(-7px);box-shadow:0 18px 35px #38281618}
+.card:before{
+ content:"";position:absolute;top:0;right:0;left:0;height:3px;
+ background:linear-gradient(90deg,#d9c18f,#9a7441,#d9c18f);
+}
+.card.vip{
+ background:linear-gradient(145deg,#211a14,#493725);
+ color:white;border-color:#b89559;
+}
+.card.vip h3{color:#f0d7a5}
+.level{font-size:11px;letter-spacing:3px;color:#a27c43;font-weight:700}
+.vip .level{color:#e2c58f}
+.level-mark{
+ width:48px;height:48px;border:1px solid #d5bd8c;
+ border-radius:50%;display:grid;place-items:center;
+ margin:18px auto;color:#a17c43;font-size:19px;
+}
+.vip .level-mark{color:#f0d7a5;border-color:#d6b77d}
+.card h3{font-size:20px;color:#6d502e;margin:12px 0}
+.card p{font-size:12px;color:#81766a;line-height:2.2;margin:0}
+.vip p{color:#d8c8ae}
+.card-tag{font-size:10px;color:#b48e50;margin-top:18px}
+.benefits{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.benefit{
+ background:#fff;padding:30px 23px;text-align:center;
+ border:1px solid #e8dfd0;border-radius:5px;
+}
+.benefit-icon{
+ width:52px;height:52px;border:1px solid #d8c49c;
+ color:#a17b42;border-radius:50%;display:grid;
+ place-items:center;margin:0 auto 17px;font-size:21px;
+}
+.benefit h3{color:#6e512f;font-size:16px}
+.benefit p{color:#82786d;font-size:12px;line-height:2.2}
+.membership{
+ margin:85px auto 70px;max-width:760px;
+ padding:45px 48px;background:#fff;
+ border:1px solid #e3d6bf;
+ box-shadow:0 20px 55px #30251d12;
+ position:relative;
+}
+.membership:before{
+ content:"";position:absolute;top:0;right:0;left:0;height:4px;
+ background:linear-gradient(90deg,#98703d,#e1c991,#98703d);
+}
+.membership h2{text-align:center;color:#59432b;font-size:24px}
+.membership .sub{text-align:center;color:#938675;font-size:13px;line-height:2}
+input{
+ display:block;width:100%;padding:15px 17px;margin:14px 0;
+ border:1px solid #e6ddce;background:#fcfaf6;
+ border-radius:3px;font:inherit;font-size:13px;outline:none;
+}
+input:focus{border-color:#b9975d;box-shadow:0 0 0 3px #c6a66b18}
+button{
+ width:100%;padding:16px;margin-top:12px;
+ background:linear-gradient(110deg,#72532e,#b38d50,#72532e);
+ border:0;color:white;font:inherit;font-weight:600;
+ cursor:pointer;border-radius:3px;transition:.3s;
+}
+button:hover{filter:brightness(1.12)}
+.notice{text-align:center;color:#968a79;font-size:11px;line-height:2.2;margin-top:20px}
+#message.success{color:#7a673e}
+footer{
+ background:var(--dark);color:#d2c2a5;text-align:center;
+ padding:30px 15px;font-size:12px;line-height:2;
+ border-top:2px solid #9d7c48;
+}
+@media(max-width:800px){
  .cards{grid-template-columns:repeat(2,1fr)}
- .rewards{grid-template-columns:1fr}
- .form-box{padding:22px 17px}
- header{padding:18px 5%}
+ .hero h1{font-size:32px}
+ .benefits{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+ header{padding:15px 5%}
+ .brand{font-size:21px}
+ header a{font-size:11px}
+ .hero{padding:72px 18px}
+ .hero h1{font-size:27px}
+ .hero p{font-size:13px}
+ .container{padding:0 14px}
+ .section-title{margin:55px 0 25px}
+ .section-title h2{font-size:23px}
+ .cards{gap:10px}
+ .card{padding:27px 9px 23px}
+ .card h3{font-size:17px}
+ .card p{font-size:11px}
+ .membership{padding:32px 19px;margin:60px auto}
 }
 </style>
 </head>
 <body>
 
 <header>
-<div class="brand">مِهرآئین</div>
-<a href="/">بازگشت به صفحه اصلی</a>
+ <div class="brand">مِهرآئین</div>
+ <a href="/">بازگشت به صفحه اصلی</a>
 </header>
 
 <section class="hero">
-<small>MEHRAYIN CUSTOMER CLUB</small>
-<h1>باشگاه مشتریان <span class="gold">مهرآئین</span></h1>
-<p>عضوی از خانواده مهرآئین باشید؛<br>
-تجربه‌ای شایسته، همراه با امتیازها و مزایای ویژه.</p>
+ <div class="eyebrow">MEHRAYIN PRIVATE CLUB</div>
+ <h1>باشگاه مشتریان <span>مهرآئین</span></h1>
+ <div class="hero-line"></div>
+ <p>فراتر از یک همراهی معمولی؛<br>
+ تجربه‌ای از احترام، امتیاز و توجهی ویژه به شما.</p>
+ <div class="hero-label">عضویت در خانواده ارزشمند مهرآئین</div>
 </section>
 
 <main class="container">
 
-<div class="section-title">
-<h2>سطوح عضویت</h2>
-<p>هر همراهی، ارزشی ویژه دارد.</p>
-</div>
+ <div class="section-title">
+  <small>MEMBERSHIP PRIVILEGES</small>
+  <h2>سطوح اختصاصی عضویت</h2>
+  <p>هر سطح، نشانی از همراهی ارزشمند شماست.</p>
+ </div>
 
-<div class="cards">
-<div class="card">
-<div class="level">BRONZE</div>
-<h3>برنزی</h3>
-<p>ویژه اعضای تازه‌وارد باشگاه</p>
-</div>
-<div class="card">
-<div class="level">SILVER</div>
-<h3>نقره‌ای</h3>
-<p>مزایای بیشتر برای همراهان وفادار</p>
-</div>
-<div class="card">
-<div class="level">GOLD</div>
-<h3>طلایی</h3>
-<p>تجربه خدمات و امتیازهای اختصاصی</p>
-</div>
-<div class="card">
-<div class="level">VIP</div>
-<h3>ویژه</h3>
-<p>سطح ممتاز همراهی با مهرآئین</p>
-</div>
-</div>
+ <div class="cards">
+  <div class="card">
+   <div class="level">BRONZE</div>
+   <div class="level-mark">◇</div>
+   <h3>عضویت برنزی</h3>
+   <p>آغاز تجربه همراهی با خانواده مهرآئین</p>
+   <div class="card-tag">اولین گام همراهی</div>
+  </div>
 
-<div class="section-title">
-<h2>مزایای همراهی با مهرآئین</h2>
-</div>
+  <div class="card">
+   <div class="level">SILVER</div>
+   <div class="level-mark">✧</div>
+   <h3>عضویت نقره‌ای</h3>
+   <p>توجه بیشتر و بهره‌مندی از پیشنهادهای ویژه</p>
+   <div class="card-tag">همراهی ارزشمند</div>
+  </div>
 
-<div class="rewards">
-<div class="reward">
-<h3>امتیاز وفاداری</h3>
-<p>دریافت امتیاز بابت همراهی و استفاده از خدمات</p>
-</div>
-<div class="reward">
-<h3>پیشنهادهای ویژه</h3>
-<p>آشنایی با تخفیف‌ها و پیشنهادهای اختصاصی</p>
-</div>
-<div class="reward">
-<h3>هدایای مناسبتی</h3>
-<p>تجربه پیشنهادها و هدایای ویژه مناسبت‌ها</p>
-</div>
-</div>
+  <div class="card">
+   <div class="level">GOLD</div>
+   <div class="level-mark">✦</div>
+   <h3>عضویت طلایی</h3>
+   <p>تجربه مزایا و امتیازهای اختصاصی</p>
+   <div class="card-tag">انتخابی درخشان</div>
+  </div>
 
-<div class="form-box">
-<h2>فرم عضویت نمایشی</h2>
-<p style="text-align:center;color:#807568;font-size:13px">به خانواده مهرآئین خوش آمدید</p>
-<form id="demoForm">
-<input type="text" placeholder="نام و نام خانوادگی" required>
-<input type="tel" placeholder="شماره موبایل" required pattern="09[0-9]{9}">
-<button type="submit">نمایش عضویت</button>
-</form>
-<p class="notice" id="message">این نسخه صرفاً نمایشی است؛ اطلاعات شما ذخیره یا ارسال نمی‌شود.</p>
-</div>
+  <div class="card vip">
+   <div class="level">PRIVATE VIP</div>
+   <div class="level-mark">♛</div>
+   <h3>عضویت ویژه</h3>
+   <p>تجربه‌ای ممتاز از توجه و خدمات اختصاصی</p>
+   <div class="card-tag">ممتاز و خاص</div>
+  </div>
+ </div>
+
+ <div class="section-title">
+  <small>EXCLUSIVE BENEFITS</small>
+  <h2>امتیازهای همراهی با مهرآئین</h2>
+  <p>توجه به جزئیاتی که تجربه شما را متمایز می‌کند.</p>
+ </div>
+
+ <div class="benefits">
+  <div class="benefit">
+   <div class="benefit-icon">✧</div>
+   <h3>امتیاز وفاداری</h3>
+   <p>در نظر گرفتن امتیازهای ویژه برای همراهی و استفاده از خدمات مهرآئین</p>
+  </div>
+  <div class="benefit">
+   <div class="benefit-icon">◇</div>
+   <h3>پیشنهادهای اختصاصی</h3>
+   <p>آشنایی با پیشنهادها و فرصت‌های ویژه اعضای باشگاه</p>
+  </div>
+  <div class="benefit">
+   <div class="benefit-icon">♕</div>
+   <h3>هدایای مناسبتی</h3>
+   <p>توجهی صمیمانه و پیشنهادهای ویژه در مناسبت‌های ارزشمند شما</p>
+  </div>
+ </div>
+
+ <section class="membership">
+  <h2>دعوت به عضویت</h2>
+  <p class="sub">خوشحال می‌شویم شما نیز عضوی از خانواده مهرآئین باشید.</p>
+
+  <form id="demoForm">
+   <input type="text" placeholder="نام و نام خانوادگی" required>
+   <input type="tel" placeholder="شماره موبایل" required pattern="09[0-9]{9}" maxlength="11">
+   <button type="submit">نمایش عضویت در باشگاه</button>
+  </form>
+
+  <p class="notice" id="message">این صفحه در حال حاضر نمایشی است و اطلاعات واردشده ذخیره یا ارسال نمی‌شود.</p>
+ </section>
 
 </main>
 
 <footer>
-تشریفات مهرآئین · همراه شما در لحظه‌های مهم زندگی
+ تشریفات مهرآئین
+ <br>
+ همراه شما در لحظه‌های مهم زندگی
 </footer>
 
 <script>
 document.getElementById("demoForm").addEventListener("submit",function(e){
  e.preventDefault();
- document.getElementById("message").textContent=
- "درخواست عضویت نمایشی شما با موفقیت ثبت آزمایشی شد. این اطلاعات ذخیره نشده است.";
+ const message=document.getElementById("message");
+ message.textContent="درخواست عضویت نمایشی شما با موفقیت ثبت آزمایشی شد؛ اطلاعات ذخیره یا ارسال نشده است.";
+ message.classList.add("success");
  this.reset();
 });
 </script>
