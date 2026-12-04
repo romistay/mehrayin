@@ -261,6 +261,41 @@ function renderRequests(){
 }
 
 
+$("#loginBtn").onclick=async()=>{
+ const btn=$("#loginBtn");
+ const message=$("#adminMessage");
+
+ btn.disabled=true;
+ btn.textContent="در حال ورود...";
+
+ try{
+  const r=await fetch("/api/admin/login",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    username:$("#username").value.trim(),
+    password:$("#password").value
+   })
+  });
+
+  const d=await r.json();
+
+  if(!r.ok){
+   message.textContent=d.error||"نام کاربری یا رمز عبور صحیح نیست.";
+   return;
+  }
+
+  message.textContent="ورود موفقیت‌آمیز بود.";
+  await check();
+
+ }catch(e){
+  message.textContent="ارتباط با سرور برقرار نشد.";
+ }finally{
+  btn.disabled=false;
+  btn.textContent="ورود به مدیریت";
+ }
+};
+
 $("#refreshBtn").onclick=loadRequests;
 
 $("#logoutBtn").onclick=async()=>{
