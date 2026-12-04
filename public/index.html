@@ -570,7 +570,7 @@ function jalaliToGregorian(value){
     "چهارشنبه","پنجشنبه","جمعه"
   ];
 
-  const fa=n=>new Intl.NumberFormat("fa-IR").format(n);
+  const fa=n=>new Intl.NumberFormat("fa-IR",{useGrouping:false}).format(n);
 
   const latin=s=>String(s)
     .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
