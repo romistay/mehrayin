@@ -644,6 +644,75 @@ document.getElementById("demoForm").addEventListener("submit",function(e){
   block:"center"
  });
 });
+ document.getElementById("downloadCardBtn").addEventListener("click",function(){
+
+ const name=document.getElementById("cardName").textContent;
+
+ const canvas=document.createElement("canvas");
+ canvas.width=1200;
+ canvas.height=700;
+
+ const ctx=canvas.getContext("2d");
+
+ const bg=ctx.createLinearGradient(0,0,1200,700);
+ bg.addColorStop(0,"#624a2e");
+ bg.addColorStop(.55,"#302319");
+ bg.addColorStop(1,"#191511");
+
+ ctx.fillStyle=bg;
+ ctx.fillRect(0,0,1200,700);
+
+ ctx.strokeStyle="#c6a66b";
+ ctx.lineWidth=4;
+ ctx.strokeRect(25,25,1150,650);
+
+ ctx.strokeStyle="#c6a66b70";
+ ctx.lineWidth=1;
+ ctx.strokeRect(42,42,1116,616);
+
+ ctx.textAlign="center";
+ ctx.direction="ltr";
+
+ ctx.fillStyle="#d9bd82";
+ ctx.font="26px Arial";
+ ctx.fillText("MEHRAYIN EXCLUSIVE CLUB",600,125);
+
+ ctx.fillStyle="#e7cc96";
+ ctx.font="55px Arial";
+ ctx.fillText("✦",600,220);
+
+ ctx.direction="rtl";
+ ctx.fillStyle="#f0d7a5";
+ ctx.font="bold 48px Vazirmatn, Arial";
+ ctx.fillText("باشگاه مشتریان مهرآئین",600,320);
+
+ ctx.fillStyle="#d8c8ae";
+ ctx.font="30px Vazirmatn, Arial";
+ ctx.fillText("عضو ارزشمند خانواده مهرآئین",600,390);
+
+ ctx.strokeStyle="#b89559";
+ ctx.beginPath();
+ ctx.moveTo(250,435);
+ ctx.lineTo(950,435);
+ ctx.stroke();
+
+ ctx.fillStyle="#fff1d2";
+ ctx.font="bold 42px Vazirmatn, Arial";
+ ctx.fillText(name,600,510);
+
+ ctx.direction="ltr";
+ ctx.fillStyle="#d9bd82";
+ ctx.font="22px Arial";
+ ctx.fillText("MEMBER · MEHRAYIN",600,590);
+
+ ctx.direction="rtl";
+ ctx.fillText("همراهی با مهر و احترام",600,635);
+
+ const link=document.createElement("a");
+ link.download="Mehrayin-Membership.png";
+ link.href=canvas.toDataURL("image/png");
+ link.click();
+});
 </script>
 </body>
 </html>
