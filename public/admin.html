@@ -298,15 +298,27 @@ $("#loginBtn").onclick=async()=>{
 
 $("#refreshBtn").onclick=loadRequests;
 
+
 $("#logoutBtn").onclick=async()=>{
+ const btn=$("#logoutBtn");
+ btn.disabled=true;
+ btn.textContent="در حال خروج...";
+
  try{
   const r=await fetch("/api/admin/logout",{method:"POST"});
   if(!r.ok)throw new Error();
+
   $("#password").value="";
   $("#adminMessage").textContent="از پنل مدیریت خارج شدید.";
-  await check();
+
+  $("#adminBox").classList.add("hidden");
+  $("#loginBox").classList.remove("hidden");
+
  }catch(e){
   $("#adminMessage").textContent="خروج انجام نشد.";
+ }finally{
+  btn.disabled=false;
+  btn.textContent="خروج";
  }
 };
 
