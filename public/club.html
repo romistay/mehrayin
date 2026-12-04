@@ -124,6 +124,39 @@ header a:hover{color:var(--gold)}
  border-radius:50%;display:grid;place-items:center;
  margin:18px auto;color:#a17c43;font-size:19px;
 }
+ .level-mark{
+ width:58px;
+ height:58px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ margin:20px auto;
+ font-size:23px;
+ background:linear-gradient(145deg,#ffffff90,#d8c29a35);
+ box-shadow:0 5px 18px #38281618;
+ position:relative;
+}
+
+.card:nth-child(1) .level-mark{
+ background:linear-gradient(145deg,#f3dfc5,#c99b6b);
+ color:#704523;
+}
+
+.card:nth-child(2) .level-mark{
+ background:linear-gradient(145deg,#f4f6f7,#b8c2ca);
+ color:#53616c;
+}
+
+.card:nth-child(3) .level-mark{
+ background:linear-gradient(145deg,#fff1bd,#d5ad55);
+ color:#76551e;
+}
+
+.card.vip .level-mark{
+ background:linear-gradient(145deg,#f7e5b7,#a98243);
+ color:#382817;
+ box-shadow:0 0 20px #d6b77d45;
+}
 .vip .level-mark{color:#f0d7a5;border-color:#d6b77d}
 .card h3{font-size:20px;color:#6d502e;margin:12px 0}
 .card p{font-size:12px;color:#81766a;line-height:2.2;margin:0}
