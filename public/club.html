@@ -71,7 +71,24 @@ header a:hover{color:var(--gold)}
 .container{max-width:1120px;margin:auto;padding:0 22px}
 .section-title{text-align:center;margin:75px 0 35px}
 .section-title small{color:#a27e45;letter-spacing:2px;font-size:10px}
-.section-title h2{font-size:27px;color:#443326;margin:10px 0}
+.section-title h2{
+ font-size:27px;
+ color:#72532e;
+ margin:10px 0;
+ position:relative;
+ display:inline-block;
+ padding-bottom:13px;
+}
+.section-title h2:after{
+ content:"";
+ position:absolute;
+ width:48px;
+ height:2px;
+ background:linear-gradient(90deg,#c6a66b,#ead8ae);
+ bottom:0;
+ right:50%;
+ transform:translateX(50%);
+}
 .section-title p{font-size:13px;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
 .card{
@@ -81,7 +98,16 @@ header a:hover{color:var(--gold)}
  box-shadow:0 12px 35px #3828160a;
  transition:.3s;
 }
-.card:hover{transform:translateY(-7px);box-shadow:0 18px 35px #38281618}
+.card{
+ transition:transform .35s ease,box-shadow .35s ease;
+}
+.card:hover{
+ transform:translateY(-9px) scale(1.015);
+ box-shadow:0 22px 45px #38281625;
+}
+.card.vip:hover{
+ box-shadow:0 22px 45px #9b784b35;
+}
 .card:before{
  content:"";position:absolute;top:0;right:0;left:0;height:3px;
  background:linear-gradient(90deg,#d9c18f,#9a7441,#d9c18f);
