@@ -122,7 +122,32 @@ h1{
   margin:20px auto;
   border-radius:5px;
 }
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
 
+.admin-link{
+  color:#d9b879;
+  text-decoration:none;
+  font-size:12px;
+  border:1px solid #d9b87966;
+  padding:5px 13px;
+  border-radius:20px;
+  transition:.2s;
+}
+
+.admin-link:hover{
+  background:#d9b879;
+  color:#211b17;
+}
+
+@media(max-width:600px){
+  .header-actions{gap:10px}
+  .header-note{font-size:11px}
+  .admin-link{font-size:11px;padding:4px 9px}
+}
 footer{
   background:#211b17;
   color:#d6c9b8;
@@ -150,7 +175,10 @@ footer{
 
 <header>
   <div class="brand">مِهرآئین</div>
-  <div class="header-note">تشریفات و همراهی با احترام</div>
+  <div class="header-actions">
+    <a class="admin-link" href="/admin.html">ورود مدیریت</a>
+    <div class="header-note">تشریفات و همراهی با احترام</div>
+  </div>
 </header>
 
 <main>
