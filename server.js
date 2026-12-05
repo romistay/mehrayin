@@ -25,7 +25,24 @@ app.set("trust proxy", 1);
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "30kb" }));
 app.use(express.urlencoded({ extended: false, limit: "30kb" }));
+// اجازه ارتباط فرم کربلا از سایت GitHub Pages
+app.use((req, res, next) => {
+  const allowedOrigin = "https://romistay.github.io";
+  const origin = req.headers.origin;
 
+  if (origin === allowedOrigin) {
+    res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, PATCH, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  }
+
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
 app.use(session({
   store: new PgSession({
     pool,
@@ -245,6 +262,141 @@ app.patch("/api/admin/requests/:id", requireAdmin, async (req, res) => {
 });
 
 
+// ===== ثبت‌نام سفر زیارتی کربلا =====
+const karbalaTableReady = pool.query(`
+  CREATE TABLE IF NOT EXISTS karbala_registrations (
+    id BIGSERIAL PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    phone VARCHAR(30) NOT NULL,
+    people INTEGER NOT NULL DEFAULT 1,
+    travel_type VARCHAR(40) NOT NULL,
+    trip_date DATE,
+    notes TEXT DEFAULT '',
+    tracking_code VARCHAR(60) UNIQUE NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'جدید',
+    payment_status VARCHAR(30) NOT NULL DEFAULT 'پرداخت نشده',
+    internal_note TEXT DEFAULT '',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )
+`);
+
+// ثبت‌نام عمومی زائر
+app.post("/api/karbala/registrations", async (req, res) => {
+  try {
+    await karbalaTableReady;
+
+    const {
+      fullName, phone, people, travelType, tripDate, notes
+    } = req.body || {};
+
+    const count = Number(people);
+    const allowedTypes = [
+      "ثبت‌نام سفر اعلام‌شده",
+      "پیش‌ثبت‌نام سفر آینده"
+    ];
+
+    if (!fullName || !phone || !allowedTypes.includes(travelType) ||
+        !Number.isInteger(count) || count < 1 || count > 10) {
+      return res.status(400).json({
+        error: "لطفاً اطلاعات ضروری را صحیح وارد کنید."
+      });
+    }
+
+    if (String(fullName).trim().length > 100 ||
+        String(phone).trim().length > 30 ||
+        String(notes || "").length > 2000) {
+      return res.status(400).json({
+        error: "طول یکی از فیلدها بیش از حد مجاز است."
+      });
+    }
+
+    const trackingCode =
+      "KRB-" + Date.now().toString(36).toUpperCase() +
+      "-" + crypto.randomBytes(3).toString("hex").toUpperCase();
+
+    const date = tripDate ? String(tripDate) : null;
+
+    if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return res.status(400).json({ error: "تاریخ واردشده معتبر نیست." });
+    }
+
+    const result = await pool.query(
+      `INSERT INTO karbala_registrations
+       (full_name, phone, people, travel_type, trip_date, notes, tracking_code)
+       VALUES ($1,$2,$3,$4,$5,$6,$7)
+       RETURNING tracking_code`,
+      [
+        String(fullName).trim(),
+        String(phone).trim(),
+        count,
+        travelType,
+        date,
+        String(notes || "").trim(),
+        trackingCode
+      ]
+    );
+
+    res.status(201).json({
+      ok: true,
+      tracking_code: result.rows[0].tracking_code
+    });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "ثبت‌نام انجام نشد. لطفاً دوباره تلاش کنید." });
+  }
+});
+
+// مشاهده ثبت‌نام‌های کربلا توسط مدیر
+app.get("/api/admin/karbala/registrations", requireAdmin, async (req, res) => {
+  try {
+    await karbalaTableReady;
+    const result = await pool.query(
+      `SELECT * FROM karbala_registrations
+       ORDER BY created_at DESC LIMIT 500`
+    );
+    res.json(result.rows);
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "دریافت ثبت‌نام‌ها انجام نشد." });
+  }
+});
+
+// تغییر وضعیت و وضعیت پرداخت توسط مدیر
+app.patch("/api/admin/karbala/registrations/:id", requireAdmin, async (req, res) => {
+  try {
+    await karbalaTableReady;
+    const { status, payment_status, internal_note } = req.body || {};
+    const allowedStatus = ["جدید", "در حال پیگیری", "تأییدشده", "لغوشده"];
+    const allowedPayment = ["پرداخت نشده", "بیعانه پرداخت شده", "تسویه شده"];
+
+    if (!allowedStatus.includes(status) || !allowedPayment.includes(payment_status)) {
+      return res.status(400).json({ error: "وضعیت واردشده معتبر نیست." });
+    }
+
+    const result = await pool.query(
+      `UPDATE karbala_registrations
+       SET status=$1, payment_status=$2, internal_note=$3
+       WHERE id=$4 RETURNING id`,
+      [
+        status,
+        payment_status,
+        String(internal_note || "").slice(0, 2000),
+        req.params.id
+      ]
+    );
+
+    if (!result.rowCount) {
+      return res.status(404).json({ error: "ثبت‌نام پیدا نشد." });
+    }
+
+    res.json({ ok: true });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "ذخیره تغییرات انجام نشد." });
+  }
+});
+// ===== پایان بخش کربلا =====
+
 app.use(express.static(path.join(__dirname, "public"), {
   maxAge: "1d",
   etag: true,
@@ -296,11 +448,13 @@ app.get("*", (req, res) =>
     ALTER COLUMN tracking_code SET NOT NULL
   `);
 
-  await pool.query(`
+    await pool.query(`
     CREATE UNIQUE INDEX IF NOT EXISTS
     requests_tracking_code_unique
     ON requests (tracking_code)
   `);
+
+  await karbalaTableReady;
 
   app.listen(PORT, () =>
     console.log(`Mehrayin listening on ${PORT}`)
