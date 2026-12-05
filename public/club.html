@@ -1,638 +1,380 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#191511">
 <title>باشگاه اختصاصی | تشریفات مهرآئین</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}
 :root{
- --dark:#191511;
- --brown:#30251d;
- --gold:#c6a66b;
- --lightgold:#ead8ae;
- --cream:#f7f3eb;
- --muted:#82786b;
+  --dark:#191511;
+  --brown:#493827;
+  --gold:#b18a50;
+  --light-gold:#e5d1a9;
+  --cream:#f7f3eb;
+  --white:#fff;
+  --text:#40372d;
+  --muted:#8a8176;
 }
-html{scroll-behavior:smooth}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
 body{
- margin:0;font-family:Vazirmatn,sans-serif;
- background:var(--cream);color:#302820;
+  font-family:'Vazirmatn',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.9;
 }
+
+button,input{
+  font-family:inherit;
+}
+
 header{
- min-height:76px;padding:15px 7%;
- background:var(--dark);color:white;
- display:flex;align-items:center;justify-content:space-between;
- border-bottom:1px solid #a88a55;
+  background:var(--dark);
+  color:white;
+  padding:22px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #9a7946;
 }
-.brand{font-size:25px;font-weight:800;color:var(--lightgold)}
-header a{color:#e7dcc9;text-decoration:none;font-size:13px}
-header a:hover{color:var(--gold)}
+
+.logo{
+  color:var(--light-gold);
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.header-label{
+  color:#d5c6aa;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
 .hero{
- position:relative;overflow:hidden;text-align:center;
- padding:95px 20px 105px;color:white;
- background:
- radial-gradient(ellipse at 50% 110%,#74553355,transparent 55%),
- linear-gradient(135deg,#17130f,#35291e 55%,#191511);
+  min-height:510px;
+  padding:85px 8%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  color:white;
+  background:
+    linear-gradient(90deg,rgba(23,18,15,.92),rgba(23,18,15,.48)),
+    url('https://images.unsplash.com/photo-1519225421980-888cb8b5a9e5?auto=format&fit=crop&w=1800&q=85');
+  background-size:cover;
+  background-position:center;
 }
-.hero:before,.hero:after{
- content:"";position:absolute;width:230px;height:230px;
- border:1px solid #c6a66b30;border-radius:50%;
+
+.eyebrow{
+  color:var(--light-gold);
+  letter-spacing:4px;
+  font-size:12px;
+  margin-bottom:18px;
 }
-.hero:before{top:-125px;right:-80px}
-.hero:after{bottom:-150px;left:-65px}
-.eyebrow{color:var(--lightgold);font-size:11px;letter-spacing:4px}
-.hero h1{font-size:42px;font-weight:700;margin:22px 0 15px}
-.hero h1 span{color:var(--lightgold)}
-.hero p{color:#e3d8c8;line-height:2.4;font-size:15px}
+
+.hero h1{
+  font-size:clamp(30px,5vw,52px);
+  font-weight:700;
+  margin-bottom:18px;
+}
+
+.hero h1 span{
+  color:var(--light-gold);
+}
+
 .hero-line{
- width:110px;
- height:2px;
- margin:30px auto;
- background:linear-gradient(90deg,transparent,#e9d4a3,#fff0c9,#e9d4a3,transparent);
- box-shadow:0 0 12px #d9bd8270;
- position:relative;
-}
-.hero-line:after{
- content:"✦";
- position:absolute;
- left:50%;
- top:50%;
- transform:translate(-50%,-50%);
- color:#f0d7a5;
- background:#30251d;
- padding:0 9px;
- font-size:13px;
-}
-.hero-label{font-size:12px;color:#cdbb9c}
-.container{max-width:1120px;margin:auto;padding:0 22px}
-.section-title{text-align:center;margin:75px 0 35px}
-.section-title small{color:#a27e45;letter-spacing:2px;font-size:10px}
-.section-title h2{
- font-size:27px;
- color:#72532e;
- margin:10px 0;
- position:relative;
- display:inline-block;
- padding-bottom:13px;
-}
-.section-title h2:after{
- content:"";
- position:absolute;
- width:48px;
- height:2px;
- background:linear-gradient(90deg,#c6a66b,#ead8ae);
- bottom:0;
- right:50%;
- transform:translateX(50%);
-}
-.section-title p{font-size:13px;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.card{
- position:relative;overflow:hidden;text-align:center;
- padding:34px 16px 30px;background:#fff;
- border:1px solid #e8dfd0;border-radius:5px;
- box-shadow:0 12px 35px #3828160a;
- transition:.3s;
-}
-.card{
- transition:transform .35s ease,box-shadow .35s ease;
-}
-.card:hover{
- transform:translateY(-9px) scale(1.015);
- box-shadow:0 22px 45px #38281625;
-}
-.card.vip:hover{
- box-shadow:0 22px 45px #9b784b35;
-}
- .card.vip{
- border:1px solid #d5b875;
- box-shadow:0 15px 40px #38281620;
+  width:90px;
+  height:2px;
+  background:var(--gold);
+  margin:10px 0 24px;
 }
 
-.card.vip:before{
- height:4px;
- background:linear-gradient(90deg,#80602e,#f4dfaa,#80602e);
+.hero p{
+  max-width:550px;
+  color:#eee5d8;
+  font-size:16px;
+  line-height:2.2;
 }
 
-.card.vip .level{
- letter-spacing:4px;
- text-shadow:0 0 12px #e6ca8b50;
+.hero-label{
+  margin-top:28px;
+  border:1px solid #b18a50;
+  padding:9px 22px;
+  color:var(--light-gold);
+  font-size:13px;
 }
 
-.card.vip h3{
- font-size:23px;
- text-shadow:0 2px 12px #d6b77d35;
+.container{
+  width:min(1120px,90%);
+  margin:auto;
 }
 
-.card.vip .card-tag{
- color:#f0d7a5;
-}
-.card:before{
- content:"";position:absolute;top:0;right:0;left:0;height:3px;
- background:linear-gradient(90deg,#d9c18f,#9a7441,#d9c18f);
-}
-.card.vip{
- background:linear-gradient(145deg,#211a14,#493725);
- color:white;border-color:#b89559;
-}
-.card.vip h3{color:#f0d7a5}
-.level{font-size:11px;letter-spacing:3px;color:#a27c43;font-weight:700}
-.vip .level{color:#e2c58f}
-.level-mark{
- width:48px;height:48px;border:1px solid #d5bd8c;
- border-radius:50%;display:grid;place-items:center;
- margin:18px auto;color:#a17c43;font-size:19px;
-}
- .level-mark{
- width:58px;
- height:58px;
- border-radius:50%;
- display:grid;
- place-items:center;
- margin:20px auto;
- font-size:23px;
- background:linear-gradient(145deg,#ffffff90,#d8c29a35);
- box-shadow:0 5px 18px #38281618;
- position:relative;
+.section{
+  padding:75px 0;
 }
 
-.card:nth-child(1) .level-mark{
- background:linear-gradient(145deg,#f3dfc5,#c99b6b);
- color:#704523;
+.section-heading{
+  text-align:center;
+  margin-bottom:42px;
 }
 
-.card:nth-child(2) .level-mark{
- background:linear-gradient(145deg,#f4f6f7,#b8c2ca);
- color:#53616c;
+.section-heading small{
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:11px;
 }
 
-.card:nth-child(3) .level-mark{
- background:linear-gradient(145deg,#fff1bd,#d5ad55);
- color:#76551e;
+.section-heading h2{
+  color:var(--brown);
+  font-size:28px;
+  margin:8px 0;
 }
 
-.card.vip .level-mark{
- background:linear-gradient(145deg,#f7e5b7,#a98243);
- color:#382817;
- box-shadow:0 0 20px #d6b77d45;
+.section-heading p{
+  color:var(--muted);
+  font-size:14px;
 }
-.vip .level-mark{color:#f0d7a5;border-color:#d6b77d}
-.card h3{font-size:20px;color:#6d502e;margin:12px 0}
-.card p{font-size:12px;color:#81766a;line-height:2.2;margin:0}
-.vip p{color:#d8c8ae}
- .card:nth-child(1){
- background:linear-gradient(145deg,#fffaf2,#e9d5bd);
- border-color:#bd9468;
+
+.levels{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
 }
-.card:nth-child(2){
- background:linear-gradient(145deg,#fff,#dce0e3);
- border-color:#aeb8c0;
+
+.level-card{
+  background:white;
+  border:1px solid #e8dfd1;
+  padding:28px 18px;
+  text-align:center;
+  box-shadow:0 10px 30px #4938270a;
+  transition:.25s;
 }
-.card:nth-child(3){
- background:linear-gradient(145deg,#fff9e9,#e8d4a0);
- border-color:#c5a45e;
+
+.level-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px #49382715;
 }
-.card:nth-child(1) h3{color:#80552f}
-.card:nth-child(2) h3{color:#66717c}
-.card:nth-child(3) h3{color:#8a692c}
-.card:nth-child(1) .level-mark{color:#966b42;border-color:#bd9468}
-.card:nth-child(2) .level-mark{color:#71808c;border-color:#aeb8c0}
-.card:nth-child(3) .level-mark{color:#a17b36;border-color:#c5a45e}
-.card-tag{font-size:10px;color:#b48e50;margin-top:18px}
+
+.level-icon{
+  font-size:32px;
+  color:var(--gold);
+  margin-bottom:10px;
+}
+
+.level-card h3{
+  color:var(--brown);
+  font-size:18px;
+  margin-bottom:7px;
+}
+
+.level-card p{
+  color:var(--muted);
+  font-size:12px;
+}
+
 .benefits{
- display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+  background:#eee8dc;
 }
- 
-.benefit{
- background:#fff;padding:30px 23px;text-align:center;
- border:1px solid #e8dfd0;border-radius:5px;
+
+.benefit-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
 }
- .benefit:nth-child(1){
- background:linear-gradient(145deg,#fffaf1,#eee0ca);
- border-color:#c8a77a;
+
+.benefit-card{
+  background:white;
+  padding:30px 22px;
+  text-align:center;
+  border-bottom:3px solid var(--gold);
 }
-.benefit:nth-child(2){
- background:linear-gradient(145deg,#fff,#eee8dc);
- border-color:#c6b99f;
+
+.benefit-card .icon{
+  font-size:32px;
+  color:var(--gold);
+  margin-bottom:12px;
 }
-.benefit:nth-child(3){
- background:linear-gradient(145deg,#f8f0df,#e5d1a9);
- border-color:#c5a45e;
+
+.benefit-card h3{
+  color:var(--brown);
+  margin-bottom:8px;
 }
-.benefit-icon{
- box-shadow:0 5px 16px #80602e18;
- background:#ffffff75;
+
+.benefit-card p{
+  color:var(--muted);
+  font-size:13px;
 }
-.benefit h3{
- font-size:17px;
- letter-spacing:-.3px;
+
+.invitation{
+  margin:70px auto;
+  padding:45px 25px;
+  text-align:center;
+  background:linear-gradient(120deg,#30251d,#59442d);
+  color:white;
 }
-.benefit:hover{
- transform:translateY(-6px);
- box-shadow:0 15px 30px #38281615;
- transition:.3s;
+
+.invitation h2{
+  color:var(--light-gold);
+  font-size:26px;
+  margin-bottom:12px;
 }
-.benefit-icon{
- width:52px;height:52px;border:1px solid #d8c49c;
- color:#a17b42;border-radius:50%;display:grid;
- place-items:center;margin:0 auto 17px;font-size:21px;
+
+.invitation p{
+  color:#e7ddcf;
+  font-size:14px;
 }
-.benefit h3{color:#6e512f;font-size:16px}
-.benefit p{color:#82786d;font-size:12px;line-height:2.2}
+
 .membership{
- margin:85px auto 70px;
- max-width:760px;
- padding:45px 48px;
- background:
-  radial-gradient(ellipse at top left,#f5ead5 0%,transparent 45%),
-  linear-gradient(145deg,#fffefa,#f8f2e7);
- border:1px solid #cbb487;
- border-radius:8px;
- box-shadow:0 20px 55px #30251d12;
- position:relative;
+  margin:75px auto;
+  max-width:760px;
+  padding:45px 48px;
+  background:#fff;
+  border:1px solid #e3d6bf;
+  box-shadow:0 20px 55px #30251d12;
+  position:relative;
 }
 
 .membership:before{
- content:"";
- position:absolute;
- top:0;
- right:0;
- left:0;
- height:4px;
- background:linear-gradient(90deg,#98703d,#e1c991,#98703d);
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  left:0;
+  height:4px;
+  background:linear-gradient(90deg,#98703d,#e6d1a6,#98703d);
 }
 
 .membership h2{
- font-size:27px;
- color:#72532e;
+  text-align:center;
+  color:var(--brown);
+  font-size:25px;
 }
 
-.membership input{
- border-radius:4px;
- transition:.3s;
+.membership .sub{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  margin:8px 0 28px;
 }
 
-.membership input:focus{
- background:#fff;
- border-color:#b89559;
- box-shadow:0 0 0 3px #c6a66b20;
+#demoForm{
+  display:grid;
+  gap:14px;
 }
 
-.membership button{
- border-radius:4px;
- letter-spacing:.3px;
- box-shadow:0 7px 18px #80602e25;
+#demoForm input{
+  width:100%;
+  padding:15px 17px;
+  border:1px solid #e5dccf;
+  outline:none;
+  background:#fcfaf7;
+  border-radius:4px;
+  font-size:14px;
+  color:var(--text);
 }
 
-.membership button:hover{
- transform:translateY(-2px);
-}
-.membership h2{text-align:center;color:#59432b;font-size:24px}
-.membership .sub{text-align:center;color:#938675;font-size:13px;line-height:2}
-input{
- display:block;width:100%;padding:15px 17px;margin:14px 0;
- border:1px solid #e6ddce;background:#fcfaf6;
- border-radius:3px;font:inherit;font-size:13px;outline:none;
-}
-input:focus{border-color:#b9975d;box-shadow:0 0 0 3px #c6a66b18}
-button{
- width:100%;padding:16px;margin-top:12px;
- background:linear-gradient(110deg,#72532e,#b38d50,#72532e);
- border:0;color:white;font:inherit;font-weight:600;
- cursor:pointer;border-radius:3px;transition:.3s;
-}
-button:hover{filter:brightness(1.12)}
-.notice{text-align:center;color:#968a79;font-size:11px;line-height:2.2;margin-top:20px}
-#message.success{color:#7a673e}
- .club-invitation{
- margin:75px auto 35px;
- padding:55px 25px;
- text-align:center;
- color:#fff;
- background:
-  radial-gradient(ellipse at center,#59432d 0%,transparent 75%),
-  linear-gradient(135deg,#191511,#35271c,#191511);
- border:1px solid #b89559;
- position:relative;
- overflow:hidden;
+#demoForm input:focus{
+  border-color:var(--gold);
 }
 
-.invitation-content{
- max-width:650px;
- margin:auto;
- position:relative;
+.primary-btn{
+  border:0;
+  padding:15px;
+  background:linear-gradient(110deg,#72532e,#b18a50);
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+  transition:.2s;
 }
 
-.invitation-content small{
- color:#d9bd82;
- letter-spacing:3px;
- font-size:10px;
+.primary-btn:hover{
+  filter:brightness(1.1);
 }
 
-.invitation-star{
- color:#e7cc96;
- font-size:25px;
- margin:22px 0;
+.notice{
+  text-align:center;
+  color:#998d7d;
+  font-size:11px;
+  margin-top:18px;
 }
 
-.invitation-content h2{
- font-size:26px;
- color:#f0d7a5;
+.notice.success{
+  color:#54764c;
+  font-weight:600;
 }
 
-.invitation-content p{
- color:#e2d6c5;
- font-size:13px;
- line-height:2.5;
-}
-
-.invitation-line{
- width:65px;
- height:1px;
- background:#c6a66b;
- margin:25px auto;
-}
-
-.invitation-content span{
- color:#d9bd82;
- font-size:12px;
-}
-
-@media(max-width:600px){
- .club-invitation{
-  margin:55px 8px 35px;
-  padding:42px 18px;
- }
- .invitation-content h2{
-  font-size:22px;
- }
-}
- .member-card{
- display:none;
- max-width:440px;
- margin:35px auto;
- padding:30px 25px;
- text-align:center;
- color:#f5e7c9;
- border:1px solid #c6a66b;
- border-radius:8px;
- background:
-  radial-gradient(ellipse at top right,#624a2e,#302319 65%,#191511);
- box-shadow:0 20px 50px #30251d25;
- position:relative;
- overflow:hidden;
+.member-card{
+  display:none;
+  margin-top:35px;
+  text-align:center;
+  background:#f9f6f0;
+  border:1px solid #dfcfb1;
+  padding:25px 18px;
 }
 
 .member-card-top{
- color:#d9bd82;
- font-size:10px;
- letter-spacing:3px;
+  color:#98713c;
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:bold;
 }
 
 .member-card-star{
- color:#e7cc96;
- font-size:30px;
- margin:20px 0;
+  color:#b18a50;
+  font-size:27px;
+  margin:8px 0;
 }
 
 .member-card h2{
- color:#f0d7a5;
- font-size:23px;
+  font-size:22px;
+  color:#493827;
 }
 
 .member-card p{
- color:#d8c8ae;
- font-size:12px;
+  color:#89765d;
+  font-size:12px;
+  margin:5px 0 15px;
 }
 
 .member-card-name{
- margin:25px 0;
- padding:14px;
- border-top:1px solid #b8955960;
- border-bottom:1px solid #b8955960;
- font-size:19px;
- color:#fff1d2;
+  font-size:21px;
+  font-weight:700;
+  color:#493827;
+  margin:12px 0;
 }
 
 .member-card-number{
- color:#d9bd82;
- font-size:10px;
- letter-spacing:3px;
+  font-size:11px;
+  color:#98713c;
+  letter-spacing:1px;
 }
 
 .member-card-bottom{
- margin-top:25px;
- color:#d9bd82;
- font-size:11px;
-}
-
-@media(max-width:600px){
- .member-card{
-  margin:25px 8px;
-  padding:25px 16px;
- }
-}
-footer{
- background:var(--dark);color:#d2c2a5;text-align:center;
- padding:30px 15px;font-size:12px;line-height:2;
- border-top:2px solid #9d7c48;
-}
-@media(max-width:800px){
- .cards{grid-template-columns:repeat(2,1fr)}
- .hero h1{font-size:32px}
- .benefits{grid-template-columns:1fr}
-}
-@media(max-width:480px){
- header{padding:15px 5%}
- .brand{font-size:21px}
- header a{font-size:11px}
- .hero{padding:72px 18px}
- .hero h1{font-size:27px}
- .hero p{font-size:13px}
- .container{padding:0 14px}
- .section-title{margin:55px 0 25px}
- .section-title h2{font-size:23px}
- .cards{gap:10px}
- .card{padding:27px 9px 23px}
- .card h3{font-size:17px}
- .card p{font-size:11px}
- .membership{padding:32px 19px;margin:60px auto}
-}
- @media(max-width:600px){
-
- .cards{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
- }
-
- .card{
-  padding:25px 10px;
- }
-
- .card h3{
-  font-size:17px;
- }
-
- .card p{
-  font-size:11px;
-  line-height:2;
- }
-
- .level-mark{
-  width:50px;
-  height:50px;
- }
-
- .level{
-  font-size:9px;
-  letter-spacing:2px;
- }
-
-}
- 
-.member-dashboard{
-  max-width:1050px;
-  margin:80px auto;
-  padding:55px 35px;
-  background:linear-gradient(145deg,#fffdf8,#f2eadb);
-  border:1px solid #d6bd91;
-  border-radius:24px;
-  color:#493827;
-  box-shadow:0 20px 55px #30251d12;
-  text-align:center;
-}
-.dashboard-heading span{
-  color:#c6a66b;
-  font-size:11px;
-  letter-spacing:3px;
-}
-
-.dashboard-heading h2{
-  margin:18px 0 12px;
-  font-size:30px;
-  color:#f0d7a5;
-}
-
-.dashboard-heading p{
-  color:#d5c4aa;
-  font-size:14px;
-}
-
-.dashboard-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-  margin:40px 0;
-}
-
-
-.dashboard-card{
-  padding:28px 15px;
-  border:1px solid #dfc99f;
-  border-radius:16px;
-  background:linear-gradient(145deg,#ffffff,#faf5e9);
-  box-shadow:0 8px 25px #8b704018;
-}
-
-
-
-.dashboard-card span,
-.dashboard-card small{
-  display:block;
-  color:#75634d;
-}
-
-.dashboard-card strong{
-  display:block;
-  margin:15px 0 8px;
-  color:#a78042;
-  font-size:32px;
-}
-
-
-.dashboard-card strong{
-  display:block;
-  margin:15px 0 8px;
-  color:#e4c487;
-  font-size:32px;
-}
-
-.dashboard-history{
-  max-width:720px;
-  margin:35px auto 0;
-  text-align:right;
-}
-
-
-.dashboard-history h3{
   color:#98713c;
-  margin-bottom:22px;
+  font-size:12px;
+  margin-top:12px;
 }
 
-.history-item{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  padding:17px 5px;
-  border-bottom:1px solid #e5d7bd;
-  color:#594936;
-  font-size:14px;
-}
-
-.history-item b{
-  color:#a78042;
-  white-space:nowrap;
-}
-
-.dashboard-note{
-  margin-top:30px;
-  color:#95836c;
+.member-card-date{
+  color:#8b7b68;
   font-size:11px;
+  margin-top:5px;
 }
 
-.history-item b{
-  color:#d9bd82;
-  white-space:nowrap;
-}
-
-.dashboard-note{
-  margin-top:30px;
-  color:#b9a990;
-  font-size:11px;
-}
-
-@media(max-width:650px){
-  .member-dashboard{
-    margin:50px 12px;
-    padding:35px 18px;
-  }
-
-  .dashboard-grid{
-    grid-template-columns:1fr;
-  }
-
-  .dashboard-heading h2{
-    font-size:24px;
-  }
-
-  .history-item{
-    font-size:12px;
-  }
-}
- .dashboard-card{
-  transition:all .3s ease;
-}
-
-.dashboard-card:hover{
-  transform:translateY(-5px);
-  box-shadow:0 14px 30px #8b704025;
-  border-color:#c6a66b;
-}
- .member-card-qr{
+.member-card-qr{
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -664,543 +406,615 @@ footer{
   display:block;
   max-width:100%;
 }
+
+.member-actions{
+  display:grid;
+  gap:10px;
+  margin-top:20px;
+}
+
+.member-actions button{
+  border:0;
+  padding:13px;
+  cursor:pointer;
+  background:#493827;
+  color:white;
+  font-size:13px;
+}
+
+.member-actions button:hover{
+  background:#80613b;
+}
+
+.member-dashboard{
+  display:none;
+  margin:35px auto;
+  padding:30px;
+  background:#f4efe5;
+  border:1px solid #dfcfb1;
+}
+
+.dashboard-heading{
+  text-align:center;
+  color:#493827;
+  margin-bottom:24px;
+}
+
+.dashboard-heading h2{
+  font-size:22px;
+}
+
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.dashboard-card{
+  background:white;
+  border:1px solid #e8dfd1;
+  padding:18px 10px;
+  text-align:center;
+}
+
+.dashboard-card span{
+  display:block;
+  color:#99866c;
+  font-size:12px;
+}
+
+.dashboard-card strong{
+  display:block;
+  color:#493827;
+  font-size:18px;
+  margin-top:5px;
+}
+
+footer{
+  background:#191511;
+  color:#c8b99f;
+  padding:30px 15px;
+  text-align:center;
+  font-size:12px;
+}
+
+@media(max-width:850px){
+  .levels{
+    grid-template-columns:repeat(2,1fr);
+  }
+  .benefit-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:560px){
+  header{
+    padding:17px 5%;
+  }
+  .logo{
+    font-size:17px;
+  }
+  .header-label{
+    font-size:9px;
+  }
+  .hero{
+    min-height:430px;
+    padding:65px 7%;
+  }
+  .section{
+    padding:55px 0;
+  }
+  .levels{
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .level-card{
+    padding:20px 10px;
+  }
+  .membership{
+    padding:35px 20px;
+  }
+  .dashboard-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media print{
+  body{
+    background:white;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="brand">مِهرآئین</div>
- <a href="/">بازگشت به صفحه اصلی</a>
+  <div class="logo">تشریفات مهرآئین</div>
+  <div class="header-label">MEHRAYIN PRIVATE CLUB</div>
 </header>
 
+<main>
+
 <section class="hero">
- <div class="eyebrow">MEHRAYIN PRIVATE CLUB</div>
- <h1>باشگاه مشتریان <span>مهرآئین</span></h1>
- <div class="hero-line"></div>
- <p>فراتر از یک همراهی معمولی؛<br>
- تجربه‌ای از احترام، امتیاز و توجهی ویژه به شما.</p>
- <div class="hero-label">عضویت در خانواده ارزشمند مهرآئین</div>
-</section>
-
-<main class="container">
-
- <div class="section-title">
-  <small>MEMBERSHIP PRIVILEGES</small>
-  <h2>سطوح اختصاصی عضویت</h2>
-  <p>هر سطح، نشانی از همراهی ارزشمند شماست.</p>
- </div>
-
- <div class="cards">
-  <div class="card">
-   <div class="level">BRONZE</div>
-   <div class="level-mark">◇</div>
-   <h3>عضویت برنزی</h3>
-   <p>آغاز تجربه همراهی با خانواده مهرآئین</p>
-   <div class="card-tag">اولین گام همراهی</div>
-  </div>
-
-  <div class="card">
-   <div class="level">SILVER</div>
-   <div class="level-mark">✧</div>
-   <h3>عضویت نقره‌ای</h3>
-   <p>توجه بیشتر و بهره‌مندی از پیشنهادهای ویژه</p>
-   <div class="card-tag">همراهی ارزشمند</div>
-  </div>
-
-  <div class="card">
-   <div class="level">GOLD</div>
-   <div class="level-mark">✦</div>
-   <h3>عضویت طلایی</h3>
-   <p>تجربه مزایا و امتیازهای اختصاصی</p>
-   <div class="card-tag">انتخابی درخشان</div>
-  </div>
-
-  <div class="card vip">
-   <div class="level">PRIVATE VIP</div>
-   <div class="level-mark">♛</div>
-   <h3>عضویت ویژه</h3>
-   <p>تجربه‌ای ممتاز از توجه و خدمات اختصاصی</p>
-   <div class="card-tag">ممتاز و خاص</div>
-  </div>
- </div>
-
- <div class="section-title">
-  <small>EXCLUSIVE BENEFITS</small>
-  <h2>امتیازهای همراهی با مهرآئین</h2>
-  <p>توجه به جزئیاتی که تجربه شما را متمایز می‌کند.</p>
- </div>
-
- <div class="benefits">
-  <div class="benefit">
-   <div class="benefit-icon">✧</div>
-   <h3>امتیاز وفاداری</h3>
-   <p>در نظر گرفتن امتیازهای ویژه برای همراهی و استفاده از خدمات مهرآئین</p>
-  </div>
-  <div class="benefit">
-   <div class="benefit-icon">◇</div>
-   <h3>پیشنهادهای اختصاصی</h3>
-   <p>آشنایی با پیشنهادها و فرصت‌های ویژه اعضای باشگاه</p>
-  </div>
-  <div class="benefit">
-   <div class="benefit-icon">♕</div>
-   <h3>هدایای مناسبتی</h3>
-   <p>توجهی صمیمانه و پیشنهادهای ویژه در مناسبت‌های ارزشمند شما</p>
-  </div>
- </div>
-<section class="club-invitation">
- <div class="invitation-content">
-  <small>AN INVITATION TO EXCELLENCE</small>
-  <div class="invitation-star">✦</div>
-  <h2>شایسته بهترین تجربه‌ها هستید</h2>
+  <div class="eyebrow">MEHRAYIN PRIVATE CLUB</div>
+  <h1>باشگاه مشتریان <span>مهرآئین</span></h1>
+  <div class="hero-line"></div>
   <p>
-   در مهرآئین، هر همراهی ارزشمند است.
-   به جمع همراهان ویژه ما بپیوندید و لحظه‌هایی متفاوت را تجربه کنید.
+    فراتر از یک همراهی معمولی؛
+    تجربه‌ای از احترام، امتیاز و توجهی ویژه به شما.
   </p>
-  <div class="invitation-line"></div>
-  <span>مهرآئین؛ همراهی با مهر و احترام</span>
- </div>
+  <div class="hero-label">عضویت در خانواده ارزشمند مهرآئین</div>
 </section>
- <section class="membership">
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <small>MEMBERSHIP LEVELS</small>
+      <h2>سطوح عضویت</h2>
+      <p>هر همراهی ارزشمند، شایسته توجهی ویژه است.</p>
+    </div>
+
+    <div class="levels">
+      <div class="level-card">
+        <div class="level-icon">✦</div>
+        <h3>BRONZE</h3>
+        <p>آغاز یک همراهی ارزشمند</p>
+      </div>
+
+      <div class="level-card">
+        <div class="level-icon">✧</div>
+        <h3>SILVER</h3>
+        <p>امتیازهای بیشتر برای شما</p>
+      </div>
+
+      <div class="level-card">
+        <div class="level-icon">❖</div>
+        <h3>GOLD</h3>
+        <p>تجربه‌ای ویژه و متمایز</p>
+      </div>
+
+      <div class="level-card">
+        <div class="level-icon">♛</div>
+        <h3>PRIVATE VIP</h3>
+        <p>تعریفی متفاوت از همراهی</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section benefits">
+  <div class="container">
+    <div class="section-heading">
+      <small>EXCLUSIVE BENEFITS</small>
+      <h2>امتیازهای همراهی</h2>
+      <p>توجهی فراتر از یک تجربه معمولی</p>
+    </div>
+
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div class="icon">✧</div>
+        <h3>امتیاز وفاداری</h3>
+        <p>قدردانی از همراهی و انتخاب دوباره شما.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="icon">◇</div>
+        <h3>پیشنهادهای اختصاصی</h3>
+        <p>دسترسی به پیشنهادهایی ویژه اعضای باشگاه.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="icon">❀</div>
+        <h3>هدایای مناسبتی</h3>
+        <p>توجهی صمیمانه در مناسبت‌های خاص شما.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container invitation">
+  <h2>شایسته بهترین تجربه‌ها هستید</h2>
+  <p>مهرآئین، همراهی با مهر و احترام</p>
+</section>
+
+<section class="membership">
   <h2>دعوت به عضویت</h2>
   <p class="sub">خوشحال می‌شویم شما نیز عضوی از خانواده مهرآئین باشید.</p>
 
- <form id="demoForm">
- <input id="memberName" type="text"
- placeholder="نام و نام خانوادگی" required>
+  <form id="demoForm">
+    <input id="memberName" type="text"
+      placeholder="نام و نام خانوادگی" required>
 
- <input id="memberPhone" type="tel"
- placeholder="شماره موبایل"
- required pattern="09[0-9]{9}" maxlength="11">
+    <input id="memberPhone" type="tel"
+      placeholder="شماره موبایل"
+      required pattern="09[0-9]{9}" maxlength="11">
 
- <button type="submit">نمایش کارت عضویت</button>
-</form>
+    <button class="primary-btn" type="submit">
+      نمایش کارت عضویت
+    </button>
+  </form>
 
-<p class="notice" id="message">
-این صفحه نمایشی است و اطلاعات واردشده ذخیره یا ارسال نمی‌شود.
-</p>
-
-<div id="memberCard" class="member-card">
- <div class="member-card-top">MEHRAYIN EXCLUSIVE CLUB</div>
- <div class="member-card-star">✦</div>
- <h2>باشگاه مشتریان مهرآئین</h2>
- <p>عضو ارزشمند خانواده مهرآئین</p>
- <div class="member-card-name" id="cardName"></div>
- <div class="member-card-number">
- MEMBER · MEHRAYIN
- <span id="memberNumber">MH-000001</span>
-</div>
- <div class="member-card-bottom">همراهی با مهر و احترام</div>
-<div class="member-card-date" id="memberDate"></div>
- <div class="member-card-qr" id="memberQR">
-  <div id="qrCode"></div>
-  <span>MEMBER QR</span>
-</div>
-<button type="button" id="downloadCardBtn">
-  دریافت تصویر کارت عضویت
-</button>
-
-<button type="button" id="downloadBackCardBtn">
-  دریافت تصویر پشت کارت
-</button>
-
-<button type="button" id="printBothCardsBtn">
-  چاپ کارت عضویت دوطرفه
-</button>
-</div>
-</section>
- 
-```html
-<section class="member-dashboard" id="memberDashboard" style="display:none;">
-
-  <div class="dashboard-heading">
-    <span>MEHRAYIN MEMBER EXPERIENCE</span>
-    <h2>داشبورد اختصاصی اعضا</h2>
-    <p>ارزش همراهی شما، برای ما فراتر از یک عضویت است.</p>
-  </div>
-
-  <div class="dashboard-member-info">
-    <span>عضو ارزشمند خانواده مهرآئین</span>
-
-    <h3 id="dashboardMemberName">هنوز عضوی ثبت نشده است</h3>
-
-    <p>
-      شماره عضویت:
-      <strong id="dashboardMemberNumber">---</strong>
-    </p>
-
-    <p>
-      تاریخ عضویت:
-      <strong id="dashboardMemberDate">---</strong>
-    </p>
-  </div>
-
-  <div class="dashboard-grid">
-
-    <div class="dashboard-card">
-      <span>امتیازهای شما</span>
-      <strong>۲٬۵۰۰</strong>
-      <small>امتیاز نمایشی</small>
-    </div>
-
-    <div class="dashboard-card">
-      <span>سطح عضویت</span>
-      <strong id="dashboardLevel">GOLD</strong>
-      <small>عضو طلایی</small>
-    </div>
-
-    <div class="dashboard-card">
-      <span>تجربه‌های ویژه</span>
-      <strong>۰۳</strong>
-      <small>مورد نمایشی</small>
-    </div>
-
-  </div>
-
-  <div class="dashboard-history">
-    <h3>آخرین فعالیت‌ها</h3>
-
-    <div class="history-item">
-      <span>خوش‌آمدگویی به خانواده مهرآئین</span>
-      <b>+۵۰۰ امتیاز</b>
-    </div>
-
-    <div class="history-item">
-      <span>ارتقای سطح عضویت به طلایی</span>
-      <b>GOLD</b>
-    </div>
-
-    <div class="history-item">
-      <span>هدیه ویژه اعضای باشگاه</span>
-      <b>+۲٬۰۰۰ امتیاز</b>
-    </div>
-  </div>
-
-  <p class="dashboard-note">
-    این داشبورد صرفاً نمایشی است و امتیازها و فعالیت‌ها واقعی نیستند.
+  <p class="notice" id="message">
+    این صفحه نمایشی است و اطلاعات واردشده ذخیره یا ارسال نمی‌شود.
   </p>
 
+  <div id="memberDashboard" class="member-dashboard">
+    <div class="dashboard-heading">
+      <h2>داشبورد عضویت مهرآئین</h2>
+      <p>خلاصه وضعیت عضویت نمایشی شما</p>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="dashboard-card">
+        <span>نام عضو</span>
+        <strong id="dashboardMemberName">---</strong>
+      </div>
+
+      <div class="dashboard-card">
+        <span>شماره عضویت</span>
+        <strong id="dashboardMemberNumber">---</strong>
+      </div>
+
+      <div class="dashboard-card">
+        <span>تاریخ عضویت</span>
+        <strong id="dashboardMemberDate">---</strong>
+      </div>
+
+      <div class="dashboard-card">
+        <span>امتیاز نمایشی</span>
+        <strong>۲۵۰۰</strong>
+      </div>
+
+      <div class="dashboard-card">
+        <span>سطح عضویت</span>
+        <strong id="dashboardLevel">GOLD</strong>
+      </div>
+    </div>
+  </div>
+
+  <div id="memberCard" class="member-card">
+
+    <div class="member-card-top">MEHRAYIN EXCLUSIVE CLUB</div>
+    <div class="member-card-star">✦</div>
+
+    <h2>باشگاه مشتریان مهرآئین</h2>
+    <p>عضو ارزشمند خانواده مهرآئین</p>
+
+    <div class="member-card-name" id="cardName"></div>
+
+    <div class="member-card-number">
+      MEMBER · MEHRAYIN
+      <span id="memberNumber">MH-000001</span>
+    </div>
+
+    <div class="member-card-bottom">همراهی با مهر و احترام</div>
+    <div class="member-card-date" id="memberDate"></div>
+
+    <div class="member-card-qr" id="memberQR">
+      <div id="qrCode"></div>
+      <span>MEMBER QR</span>
+    </div>
+
+    <div class="member-actions">
+      <button type="button" id="downloadCardBtn">
+        دریافت تصویر کارت عضویت
+      </button>
+
+      <button type="button" id="downloadBackCardBtn">
+        دریافت تصویر پشت کارت
+      </button>
+
+      <button type="button" id="printBothCardsBtn">
+        چاپ کارت عضویت دوطرفه
+      </button>
+    </div>
+  </div>
 </section>
 
 </main>
-```
- <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+<footer>
+  MEHRAYIN PRIVATE CLUB
+  <br>
+  همراهی با مهر و احترام
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
 <script>
-document.getElementById("demoForm").addEventListener("submit",function(e){
- e.preventDefault();
+(function(){
 
- const name=document.getElementById("memberName").value.trim();
- const card=document.getElementById("memberCard");
- const message=document.getElementById("message");
+  const form = document.getElementById("demoForm");
+  const card = document.getElementById("memberCard");
+  const message = document.getElementById("message");
 
-document.getElementById("cardName").textContent=name;
-const today = new Date().toLocaleDateString("fa-IR");
-document.getElementById("memberDate").textContent =
-  "تاریخ عضویت: " + today;
- document.getElementById("dashboardMemberDate").textContent = today;
-// تولید شماره عضویت نمایشی
-const memberNumber = "MH-" + Math.floor(100000 + Math.random() * 900000);
+  function createCardCanvas(){
+    const canvas = document.createElement("canvas");
+    canvas.width = 856;
+    canvas.height = 540;
 
-document.getElementById("memberNumber").textContent=memberNumber;
- const qrContainer = document.getElementById("qrCode");
-qrContainer.innerHTML = "";
+    const ctx = canvas.getContext("2d");
+    ctx.scale(856 / 1200, 540 / 700);
 
-if (typeof QRCode !== "undefined") {
-  new QRCode(qrContainer, {
-    text: "MEHRAYIN-MEMBER:" + memberNumber,
-    width: 90,
-    height: 90,
-    colorDark: "#493827",
-    colorLight: "#ffffff",
-    correctLevel: QRCode.CorrectLevel.H
-  });
-} else {
-  qrContainer.textContent = "QR موقتاً در دسترس نیست";
-}
-document.getElementById("dashboardMemberName").textContent=name;
-
-document.getElementById("dashboardMemberNumber").textContent=memberNumber;
- document.getElementById("memberDashboard").style.display="block";
- const points = 2500;
-
-let level = "BRONZE";
-
-if (points >= 1000) level = "SILVER";
-if (points >= 2000) level = "GOLD";
-if (points >= 5000) level = "PRIVATE VIP";
-
-document.getElementById("dashboardLevel").textContent = level;
-document.querySelector(".dashboard-card strong").textContent =
-  points.toLocaleString("fa-IR");
-card.style.display="block";
-
- message.textContent="کارت عضویت نمایشی شما آماده شد؛ اطلاعات ذخیره یا ارسال نشده است.";
- message.classList.add("success");
-
- card.scrollIntoView({
-  behavior:"smooth",
-  block:"center"
- });
-});
-
-
-document.getElementById("downloadCardBtn").addEventListener("click", function(){
-
-  const qrCanvas = document.querySelector("#qrCode canvas");
-  const qrImage = document.querySelector("#qrCode img");
-
-  const qrSource = qrCanvas || qrImage;
-
-  if (!qrSource) {
-    alert("ابتدا کارت عضویت را ایجاد کنید.");
-    return;
+    return {canvas, ctx};
   }
 
-  const canvas = document.createElement("canvas");
-  canvas.width = 856;
-canvas.height = 540;
+  function drawCardBackground(ctx){
+    const bg = ctx.createLinearGradient(0,0,1200,700);
+    bg.addColorStop(0,"#211912");
+    bg.addColorStop(.5,"#493827");
+    bg.addColorStop(1,"#211912");
 
-  const ctx = canvas.getContext("2d");
-ctx.scale(856 / 1200, 540 / 700);
-  const bg = ctx.createLinearGradient(0,0,1200,700);
-  bg.addColorStop(0,"#624a2e");
-  bg.addColorStop(.55,"#302319");
-  bg.addColorStop(1,"#191511");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0,0,1200,700);
 
- ctx.save();
+    ctx.strokeStyle = "#c6a66b";
+    ctx.lineWidth = 5;
 
-ctx.beginPath();
-ctx.roundRect(0, 0, 1200, 700, 45);
-ctx.clip();
+    ctx.beginPath();
+    ctx.roundRect(25,25,1150,650,35);
 
-ctx.fillStyle = bg;
-ctx.fillRect(0, 0, 1200, 700);
+    ctx.shadowColor = "#d9bd82";
+    ctx.shadowBlur = 12;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
 
-ctx.strokeStyle = "#c6a66b";
-ctx.lineWidth = 5;
+    ctx.strokeStyle = "#8c6b3f";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(42,42,1116,616,25);
+    ctx.stroke();
+  }
 
-ctx.beginPath();
-ctx.roundRect(25, 25, 1150, 650, 35);
-ctx.stroke();
+  function drawGoldSeal(ctx){
+    ctx.save();
+    ctx.translate(150,560);
 
-ctx.restore();;
+    ctx.beginPath();
+    ctx.arc(0,0,55,0,Math.PI*2);
+    ctx.strokeStyle = "#d9bd82";
+    ctx.lineWidth = 5;
+    ctx.shadowColor = "#d9bd82";
+    ctx.shadowBlur = 12;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
 
-  ctx.textAlign = "center";
+    ctx.beginPath();
+    ctx.arc(0,0,47,0,Math.PI*2);
+    ctx.lineWidth = 2;
+    ctx.stroke();
 
-  ctx.direction = "ltr";
-  ctx.fillStyle = "#d9bd82";
-  ctx.font = "26px Arial";
-  ctx.fillText("MEHRAYIN EXCLUSIVE CLUB",600,100);
+    ctx.fillStyle = "#e5d1a9";
+    ctx.font = "bold 30px serif";
+    ctx.textAlign = "center";
+    ctx.fillText("✦",0,10);
 
-  ctx.fillStyle = "#e7cc96";
-  ctx.font = "55px Arial";
-  ctx.fillText("✦",600,175);
-// مُهر طلایی اختصاصی مهرآئین
-ctx.save();
+    ctx.restore();
+  }
 
-ctx.translate(150, 560);
-ctx.beginPath();
-ctx.arc(0, 0, 55, 0, Math.PI * 2);
-ctx.strokeStyle = "#d9bd82";
-ctx.lineWidth = 5;
-ctx.stroke();
+  function drawCenteredText(ctx,text,y,size,color,weight){
+    ctx.fillStyle = color;
+    ctx.font = (weight || "normal") + " " + size + "px Vazirmatn, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(text,600,y);
+  }
 
-ctx.beginPath();
-ctx.arc(0, 0, 47, 0, Math.PI * 2);
-ctx.lineWidth = 2;
-ctx.stroke();
-
-ctx.fillStyle = "#f0d7a5";
-ctx.font = "bold 22px Arial";
-ctx.direction = "ltr";
-ctx.fillText("MEHRAYIN", 0, 5);
-
-ctx.fillStyle = "#d9bd82";
-ctx.font = "18px Arial";
-ctx.fillText("✦", 0, 35);
-
-ctx.restore();
-  ctx.direction = "rtl";
-  ctx.fillStyle = "#f0d7a5";
-  ctx.font = "bold 48px Vazirmatn, Arial";
-  ctx.fillText("باشگاه مشتریان مهرآئین",600,260);
-
-  ctx.fillStyle = "#d8c8ae";
-  ctx.font = "30px Vazirmatn, Arial";
-  ctx.fillText("عضو ارزشمند خانواده مهرآئین",600,320);
-
-  ctx.fillStyle = "#fff1d2";
-  ctx.font = "bold 42px Vazirmatn, Arial";
-  ctx.fillText(document.getElementById("cardName").textContent,600,405);
-
-  ctx.direction = "ltr";
-  ctx.fillStyle = "#d9bd82";
-  ctx.font = "22px Arial";
-  ctx.fillText("MEMBER · MEHRAYIN",600,460);
-  ctx.fillText(document.getElementById("memberNumber").textContent,600,500);
-
-  ctx.direction = "rtl";
-  ctx.fillStyle = "#d9bd82";
-  ctx.font = "22px Vazirmatn, Arial";
-  ctx.fillText(document.getElementById("memberDate").textContent,600,550);
-
-  ctx.fillStyle = "#fff1d2";
-  ctx.font = "25px Vazirmatn, Arial";
-  ctx.fillText("همراهی با مهر و احترام",600,620);
-
-  const qr = new Image();
-
-  qr.onload = function(){
-    ctx.fillStyle = "#fff";
-   ctx.fillRect(930, 520, 150, 150);
-ctx.drawImage(qr, 940, 530, 130, 130);
-window.mehrayinFrontCard = canvas.toDataURL("image/png");
-
-const link = document.createElement("a");
-link.download = "Mehrayin-Membership.png";
+  function downloadCanvas(canvas,filename){
+    const link = document.createElement("a");
+    link.download = filename;
     link.href = canvas.toDataURL("image/png");
     link.click();
-  };
-
-  qr.onerror = function(){
-    alert("بارگذاری QR ناموفق بود. لطفاً دوباره کارت بسازید.");
-  };
-
-  qr.src = qrSource.tagName === "CANVAS"
-    ? qrSource.toDataURL("image/png")
-    : qrSource.src;
-
-});
-document.getElementById("downloadBackCardBtn").addEventListener("click", function(){
-
-  const canvas = document.createElement("canvas");
-canvas.width = 856;
-canvas.height = 540;
-
-  const ctx = canvas.getContext("2d");
-ctx.scale(856 / 1200, 540 / 700);
- const bg = ctx.createLinearGradient(0,0,856,540);
-  bg.addColorStop(0,"#624a2e");
-  bg.addColorStop(.55,"#302319");
-  bg.addColorStop(1,"#191511");
-
-  ctx.fillStyle = bg;
-  ctx.fillRect(0,0,1200,700);
-
-  ctx.strokeStyle = "#c6a66b";
-  ctx.lineWidth = 5;
-  ctx.strokeRect(25,25,1150,650);
-
-  ctx.textAlign = "center";
-
-  ctx.direction = "ltr";
-  ctx.fillStyle = "#d9bd82";
-  ctx.font = "bold 38px Arial";
-  ctx.fillText("MEHRAYIN EXCLUSIVE CLUB",600,110);
-
-  ctx.direction = "rtl";
-  ctx.fillStyle = "#f0d7a5";
-  ctx.font = "bold 48px Vazirmatn, Arial";
-  ctx.fillText("امتیاز همراهی شماست",600,220);
-
-  ctx.fillStyle = "#e8d9bf";
-  ctx.font = "30px Vazirmatn, Arial";
-  ctx.fillText("فراتر از یک عضویت؛ تجربه‌ای از احترام و توجه ویژه",600,285);
-
-  ctx.fillStyle = "#f0d7a5";
-  ctx.font = "bold 32px Vazirmatn, Arial";
-
-  ctx.fillText("✦ امتیازهای وفاداری",600,380);
-  ctx.fillText("✦ پیشنهادهای اختصاصی",600,440);
-  ctx.fillText("✦ هدایای مناسبتی",600,500);
-  ctx.fillText("✦ تجربه‌های ویژه اعضا",600,560);
-
-  ctx.direction = "ltr";
-  ctx.fillStyle = "#d9bd82";
-  ctx.font = "24px Arial";
-  ctx.fillText("MEHRAYIN · WITH LOVE & RESPECT",600,630);
-window.mehrayinBackCard = canvas.toDataURL("image/png");
-  const link = document.createElement("a");
-  link.download = "Mehrayin-Back-Card.png";
-  link.href = canvas.toDataURL("image/png");
-  link.click();
-
-});
- document.getElementById("printBothCardsBtn").addEventListener("click", function(){
-
-  if (!window.mehrayinFrontCard || !window.mehrayinBackCard) {
-    alert("ابتدا تصویر روی کارت و پشت کارت را یک بار دانلود کنید.");
-    return;
   }
 
-  const printWindow = window.open("", "_blank");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
 
-  if (!printWindow) {
-    alert("لطفاً اجازه باز شدن پنجره چاپ را در مرورگر فعال کنید.");
-    return;
-  }
+    const name = document.getElementById("memberName").value.trim();
+    const phone = document.getElementById("memberPhone").value.trim();
 
+    if(!name || !/^09[0-9]{9}$/.test(phone)){
+      message.textContent = "لطفاً نام و شماره موبایل معتبر وارد کنید.";
+      message.classList.remove("success");
+      return;
+    }
 
-printWindow.document.write(`
-  <!DOCTYPE html>
-  <html lang="fa" dir="rtl">
-  <head>
-    <meta charset="UTF-8">
-    <title>چاپ کارت عضویت مهرآئین</title>
-    <style>
-      @page {
-        size: 8.56cm 5.4cm;
-        margin: 0;
+    document.getElementById("cardName").textContent = name;
+
+    const today = new Date().toLocaleDateString("fa-IR");
+
+    document.getElementById("memberDate").textContent =
+      "تاریخ عضویت: " + today;
+
+    document.getElementById("dashboardMemberDate").textContent = today;
+
+    const memberNumber =
+      "MH-" + Math.floor(100000 + Math.random() * 900000);
+
+    document.getElementById("memberNumber").textContent = memberNumber;
+
+    const qrContainer = document.getElementById("qrCode");
+    qrContainer.innerHTML = "";
+
+    try{
+      if(typeof QRCode !== "undefined"){
+        new QRCode(qrContainer,{
+          text:"MEHRAYIN-MEMBER:" + memberNumber,
+          width:90,
+          height:90,
+          colorDark:"#493827",
+          colorLight:"#ffffff",
+          correctLevel:QRCode.CorrectLevel.H
+        });
+      }else{
+        qrContainer.textContent = "QR موقتاً در دسترس نیست";
+      }
+    }catch(error){
+      qrContainer.textContent = "QR موقتاً در دسترس نیست";
+    }
+
+    document.getElementById("dashboardMemberName").textContent = name;
+    document.getElementById("dashboardMemberNumber").textContent = memberNumber;
+    document.getElementById("memberDashboard").style.display = "block";
+
+    const points = 2500;
+    let level = "BRONZE";
+
+    if(points >= 1000) level = "SILVER";
+    if(points >= 2000) level = "GOLD";
+    if(points >= 5000) level = "PRIVATE VIP";
+
+    document.getElementById("dashboardLevel").textContent = level;
+
+    document.querySelector(".dashboard-card strong").textContent =
+      points.toLocaleString("fa-IR");
+
+    card.style.display = "block";
+
+    message.textContent =
+      "کارت عضویت نمایشی شما آماده شد؛ اطلاعات ذخیره یا ارسال نشده است.";
+
+    message.classList.add("success");
+
+    card.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+
+  document.getElementById("downloadCardBtn").addEventListener("click",function(){
+
+    const name = document.getElementById("cardName").textContent;
+    const number = document.getElementById("memberNumber").textContent;
+    const date = document.getElementById("memberDate").textContent;
+
+    const {canvas,ctx} = createCardCanvas();
+
+    drawCardBackground(ctx);
+
+    drawCenteredText(ctx,"MEHRAYIN EXCLUSIVE CLUB",155,34,"#e5d1a9","bold");
+    drawCenteredText(ctx,"✦",235,65,"#d9bd82","bold");
+    drawCenteredText(ctx,"باشگاه مشتریان مهرآئین",330,48,"#ffffff","bold");
+    drawCenteredText(ctx,"عضو ارزشمند خانواده مهرآئین",385,25,"#e5d1a9","normal");
+    drawCenteredText(ctx,name,465,37,"#ffffff","bold");
+    drawCenteredText(ctx,"MEMBER · MEHRAYIN  " + number,520,22,"#e5d1a9","bold");
+    drawCenteredText(ctx,date,565,18,"#d7c6a7","normal");
+    drawCenteredText(ctx,"همراهی با مهر و احترام",635,22,"#e5d1a9","normal");
+
+    drawGoldSeal(ctx);
+
+    const qrImage = qrContainerImage();
+
+    function finishDownload(){
+      if(qrImage){
+        try{
+          ctx.drawImage(qrImage,940,510,145,145);
+        }catch(error){}
       }
 
-      html, body {
-        margin: 0;
-        padding: 0;
-      }
+      window.mehrayinFrontCard = canvas.toDataURL("image/png");
+      downloadCanvas(canvas,"Mehrayin-Membership-Card.png");
+    }
 
-      .card-page {
-        width: 8.56cm;
-        height: 5.4cm;
-        page-break-after: always;
-        break-after: page;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-      }
+    if(qrImage && !qrImage.complete){
+      qrImage.onload = finishDownload;
+      qrImage.onerror = finishDownload;
+    }else{
+      finishDownload();
+    }
 
-      img {
-        width: 8.56cm;
-        height: 5.4cm;
-        object-fit: fill;
-      }
+    function qrContainerImage(){
+      const container = document.getElementById("qrCode");
+      return container.querySelector("img");
+    }
+  });
 
-      @media print {
-        .card-page:last-child {
-          page-break-after: auto;
-          break-after: auto;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="card-page">
-      <img src="${window.mehrayinFrontCard}">
-    </div>
-    <div class="card-page">
-      <img src="${window.mehrayinBackCard}">
-    </div>
-    <script>
-      window.onload = function() {
-        window.print();
-      };
-    <\/script>
-  </body>
-  </html>
-`);
+  document.getElementById("downloadBackCardBtn").addEventListener("click",function(){
 
-printWindow.document.close();
+    const {canvas,ctx} = createCardCanvas();
 
-});
+    drawCardBackground(ctx);
+
+    drawCenteredText(ctx,"MEHRAYIN EXCLUSIVE CLUB",145,34,"#e5d1a9","bold");
+    drawCenteredText(ctx,"امتیاز همراهی شماست",260,48,"#ffffff","bold");
+    drawCenteredText(ctx,"فراتر از یک عضویت؛ تجربه‌ای از احترام و توجه ویژه",325,25,"#e5d1a9","normal");
+
+    drawCenteredText(ctx,"✧  امتیاز وفاداری",405,25,"#ffffff","normal");
+    drawCenteredText(ctx,"✧  پیشنهادهای اختصاصی",460,25,"#ffffff","normal");
+    drawCenteredText(ctx,"✧  هدایای مناسبتی",515,25,"#ffffff","normal");
+
+    drawCenteredText(ctx,"MEHRAYIN · WITH LOVE & RESPECT",615,21,"#e5d1a9","bold");
+
+    window.mehrayinBackCard = canvas.toDataURL("image/png");
+
+    downloadCanvas(canvas,"Mehrayin-Back-Card.png");
+  });
+
+  document.getElementById("printBothCardsBtn").addEventListener("click",function(){
+
+    if(!window.mehrayinFrontCard || !window.mehrayinBackCard){
+      alert("ابتدا تصویر روی کارت و پشت کارت را یک بار دانلود کنید.");
+      return;
+    }
+
+    const printWindow = window.open("","_blank");
+
+    if(!printWindow){
+      alert("لطفاً اجازه باز شدن پنجره چاپ را در مرورگر فعال کنید.");
+      return;
+    }
+
+    printWindow.document.write(`
+      <!DOCTYPE html>
+      <html lang="fa" dir="rtl">
+      <head>
+        <meta charset="UTF-8">
+        <title>چاپ کارت عضویت مهرآئین</title>
+        <style>
+          @page { size: 8.56cm 5.4cm; margin: 0; }
+          html,body { margin:0; padding:0; }
+          .card-page {
+            width:8.56cm;
+            height:5.4cm;
+            page-break-after:always;
+            break-after:page;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            overflow:hidden;
+          }
+          img {
+            width:8.56cm;
+            height:5.4cm;
+            object-fit:fill;
+          }
+          @media print {
+            .card-page:last-child {
+              page-break-after:auto;
+              break-after:auto;
+            }
+          }
+        </style>
+      </head>
+      <body>
+        <div class="card-page">
+          <img src="${window.mehrayinFrontCard}">
+        </div>
+        <div class="card-page">
+          <img src="${window.mehrayinBackCard}">
+        </div>
+        <script>
+          window.onload = function(){
+            window.print();
+          };
+        <\/script>
+      </body>
+      </html>
+    `);
+
+    printWindow.document.close();
+  });
+
+})();
 </script>
+
 </body>
 </html>
