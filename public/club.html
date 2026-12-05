@@ -675,6 +675,114 @@ footer{
   margin-top:22px;
 }
 
+/* پیشنهادهای اختصاصی مهرآئین */
+.profile-offers{
+  margin-top:28px;
+  padding:25px;
+  background:linear-gradient(145deg,#493827,#30251d);
+  border:1px solid #b9965b;
+  border-radius:12px;
+  box-shadow:0 15px 35px #49382720;
+}
+
+.offers-heading{
+  text-align:center;
+  padding-bottom:20px;
+  border-bottom:1px solid #ffffff25;
+  margin-bottom:12px;
+}
+
+.offers-heading span{
+  color:#d9bd87;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+.offers-heading h3{
+  color:#f3dfb9;
+  font-size:19px;
+  margin:12px 0 8px;
+}
+
+.offers-heading p{
+  color:#d0c0a7;
+  font-size:12px;
+}
+
+.offer-card{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:17px 0;
+  border-bottom:1px solid #ffffff20;
+}
+
+.offer-card:last-child{
+  border-bottom:none;
+}
+
+.offer-icon{
+  width:42px;
+  height:42px;
+  min-width:42px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:linear-gradient(145deg,#f3dfb9,#bd9657);
+  color:#493827;
+  font-size:20px;
+}
+
+.offer-card strong{
+  display:block;
+  color:#f5e8d1;
+  font-size:13px;
+}
+
+.offer-card p{
+  color:#c8b99f;
+  font-size:11px;
+  margin:6px 0 0;
+}
+
+.offer-label{
+  margin-right:auto;
+  color:#e4c58e;
+  border:1px solid #98713c;
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:9px;
+  white-space:nowrap;
+}
+
+/* موبایل */
+@media(max-width:560px){
+  .profile-offers{
+    padding:17px 13px;
+  }
+
+  .offer-card{
+    gap:9px;
+  }
+
+  .offer-icon{
+    width:35px;
+    height:35px;
+    min-width:35px;
+  }
+
+  .offer-card strong{
+    font-size:11px;
+  }
+
+  .offer-label{
+    font-size:8px;
+    padding:5px 6px;
+  }
+}
+
 
 @media(max-width:560px){
   .member-profile-panel{
@@ -950,6 +1058,41 @@ footer{
       <p>سطح اختصاصی نمایشی شما</p>
     </div>
     <span class="history-status">ویژه</span>
+  </div>
+</div>
+
+<div class="profile-offers">
+  <div class="offers-heading">
+    <span>MEHRAYIN EXCLUSIVE</span>
+    <h3>پیشنهادهای اختصاصی شما</h3>
+    <p>تجربه‌هایی ویژه برای اعضای خانواده مهرآئین</p>
+  </div>
+
+  <div class="offer-card">
+    <div class="offer-icon">♛</div>
+    <div>
+      <strong>پیشنهاد اقامت ویژه</strong>
+      <p>تجربه‌ای متفاوت از اقامت و میزبانی</p>
+    </div>
+    <span class="offer-label">اختصاصی</span>
+  </div>
+
+  <div class="offer-card">
+    <div class="offer-icon">✦</div>
+    <div>
+      <strong>خدمات تشریفاتی ویژه</strong>
+      <p>توجهی فراتر از انتظار در خدمات منتخب</p>
+    </div>
+    <span class="offer-label">ویژه اعضا</span>
+  </div>
+
+  <div class="offer-card">
+    <div class="offer-icon">◇</div>
+    <div>
+      <strong>هدیه مناسبتی</strong>
+      <p>لحظه‌هایی به‌یادماندنی در مناسبت‌های خاص</p>
+    </div>
+    <span class="offer-label">مناسبتی</span>
   </div>
 </div>
 
