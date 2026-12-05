@@ -896,14 +896,18 @@ document.getElementById("memberNumber").textContent=memberNumber;
  const qrContainer = document.getElementById("qrCode");
 qrContainer.innerHTML = "";
 
-new QRCode(qrContainer, {
-  text: "MEHRAYIN-MEMBER:" + memberNumber,
-  width: 90,
-  height: 90,
-  colorDark: "#493827",
-  colorLight: "#ffffff",
-  correctLevel: QRCode.CorrectLevel.H
-});
+if (typeof QRCode !== "undefined") {
+  new QRCode(qrContainer, {
+    text: "MEHRAYIN-MEMBER:" + memberNumber,
+    width: 90,
+    height: 90,
+    colorDark: "#493827",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+} else {
+  qrContainer.textContent = "QR موقتاً در دسترس نیست";
+}
 document.getElementById("dashboardMemberName").textContent=name;
 
 document.getElementById("dashboardMemberNumber").textContent=memberNumber;
