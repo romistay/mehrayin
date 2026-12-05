@@ -1643,6 +1643,22 @@ document.getElementById("profileMemberDate").textContent = today;
   transform:translateY(-2px);
   box-shadow:0 6px 16px rgba(213,183,126,.25);
 }
+       /* جلوه ورود لوکس پنجره پیشنهاد */
+
+.offer-modal-content{
+  animation:mehrayinModalIn .35s ease-out;
+}
+
+@keyframes mehrayinModalIn{
+  from{
+    opacity:0;
+    transform:translateY(18px) scale(.96);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+} 
         </style>
       </head>
       <body>
