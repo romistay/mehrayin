@@ -1229,7 +1229,7 @@ footer{
 <div class="offer-card">
   <div class="offer-icon">♛</div>
   <div class="offer-content">
-    <strong>گل‌آرایی طبیعی و دیزاین ویژه</strong>
+    <strong>گل‌آرایی طبیعی و دیزاین اختصاصی</strong>
   <p>زیباسازی فضای مراسم با گل‌آرایی طبیعی و دیزاین اختصاصی</p>
     <button type="button" class="offer-detail-btn"
       onclick="showOfferDetail(1)">مشاهده جزئیات</button>
@@ -1775,6 +1775,9 @@ document.getElementById("profileMemberDate").textContent = today;
 })();
   
 
+
+<script>
+
 function showOfferDetail(id){
 
   const title = document.getElementById("offerModalTitle");
@@ -1787,47 +1790,80 @@ function showOfferDetail(id){
     ? levelElement.textContent.trim().toUpperCase()
     : "BRONZE";
 
-  const levelMessages = {
-    "BRONZE":
-      "همراه ارزشمند مهرآئین، از پیشنهادهای ویژه باشگاه بهره‌مند شوید.",
+  const offersByLevel = {
 
-    "SILVER":
-      "عضو گرامی سطح SILVER، پیشنهادهایی ویژه برای تجربه‌ای متمایز پیش روی شماست.",
-
-    "GOLD":
-      "عضو ارزشمند سطح GOLD، این پیشنهاد با توجهی ویژه به جایگاه شما ارائه شده است.",
-
-    "PRIVATE VIP":
-      "عضو ممتاز PRIVATE VIP، به دنیایی از توجه و تجربه‌های اختصاصی مهرآئین خوش آمدید."
-  };
-
-  const offers = {
-
-    1:{
-      title:"گل‌آرایی طبیعی و دیزاین ویژه",
-      description:"خلق فضایی چشم‌نواز و ماندگار با گل‌آرایی طبیعی، طراحی دکور و دیزاین اختصاصی متناسب با سبک، سلیقه و شکوه مراسم شما."
+    "BRONZE":{
+      1:{
+        title:"آشنایی با گل‌آرایی طبیعی",
+        description:"با ایده‌های زیبا و چشم‌نواز گل‌آرایی طبیعی، جلوه‌ای دلنشین به مراسم خود ببخشید."
+      },
+      2:{
+        title:"آشنایی با خدمات تشریفاتی",
+        description:"با خدمات و امکانات تشریفاتی مهرآئین بیشتر آشنا شوید."
+      },
+      3:{
+        title:"هدیه مناسبتی",
+        description:"در مناسبت‌های خاص، مهرآئین با هدایای نمادین و پیشنهادهای مناسبتی همراه شما خواهد بود."
+      }
     },
 
-    2:{
-      title:"خدمات تشریفاتی ویژه",
-      description:"تجربه‌ای اختصاصی از توجه، احترام و خدمات منتخب تشریفاتی برای اعضای ارزشمند مهرآئین."
+    "SILVER":{
+      1:{
+        title:"گل‌آرایی و دیزاین منتخب",
+        description:"ایده‌های ویژه گل‌آرایی طبیعی و طراحی دکور متناسب با سبک و سلیقه شما."
+      },
+      2:{
+        title:"خدمات تشریفاتی منتخب",
+        description:"آشنایی با مجموعه‌ای از خدمات تشریفاتی و جزئیات ویژه برای مراسم شما."
+      },
+      3:{
+        title:"هدیه مناسبتی",
+        description:"هدایای نمادین و پیشنهادهای مناسبتی برای ثبت لحظه‌هایی خاطره‌انگیز."
+      }
     },
 
-    3:{
-      title:"هدیه مناسبتی",
-      description:"در مناسبت‌های خاص، مهرآئین با هدایای نمادین و پیشنهادهای مناسبتی همراه شما خواهد بود."
+    "GOLD":{
+      1:{
+        title:"گل‌آرایی طبیعی و دیزاین اختصاصی",
+        description:"خلق فضایی چشم‌نواز با گل‌آرایی طبیعی، طراحی دکور و دیزاین اختصاصی متناسب با سبک، سلیقه و شکوه مراسم شما."
+      },
+      2:{
+        title:"خدمات تشریفاتی ویژه",
+        description:"تجربه‌ای اختصاصی از توجه، احترام و خدمات منتخب تشریفاتی برای اعضای ارزشمند مهرآئین."
+      },
+      3:{
+        title:"هدیه مناسبتی",
+        description:"در مناسبت‌های خاص، مهرآئین با هدایای نمادین و پیشنهادهای ویژه همراه شما خواهد بود."
+      }
+    },
+
+    "PRIVATE VIP":{
+      1:{
+        title:"طراحی و دیزاین اختصاصی مراسم",
+        description:"پیشنهاد طراحی فضای مراسم با گل‌آرایی طبیعی و دیزاین متناسب با سلیقه و خواسته‌های اختصاصی شما."
+      },
+      2:{
+        title:"تجربه تشریفاتی ممتاز",
+        description:"معرفی خدمات تشریفاتی منتخب مهرآئین با توجه ویژه به جزئیات و سبک مراسم شما."
+      },
+      3:{
+        title:"هدیه اختصاصی مناسبتی",
+        description:"پیشنهاد هدایای نمادین و مناسبتی با رویکردی ویژه و متناسب با مناسبت‌های ارزشمند شما."
+      }
     }
 
   };
 
-  if(!offers[id]) return;
+  const selectedOffers =
+    offersByLevel[memberLevel] || offersByLevel["BRONZE"];
 
-  title.textContent = offers[id].title;
+  if(!selectedOffers[id]) return;
+
+  title.textContent = selectedOffers[id].title;
 
   description.textContent =
-    (levelMessages[memberLevel] || levelMessages["BRONZE"])
-    + " "
-    + offers[id].description;
+    selectedOffers[id].description
+    + " این پیشنهاد در حال حاضر به‌صورت نمایشی ارائه شده است.";
 
   modal.classList.add("show");
 }
