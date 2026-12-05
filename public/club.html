@@ -1110,7 +1110,16 @@ footer{
     <input id="memberPhone" type="tel"
       placeholder="شماره موبایل"
       required pattern="09[0-9]{9}" maxlength="11">
+<label for="memberTier" class="tier-label">
+  انتخاب سطح عضویت آزمایشی
+</label>
 
+<select id="memberTier" class="tier-select">
+  <option value="500">BRONZE</option>
+  <option value="1500">SILVER</option>
+  <option value="2500" selected>GOLD</option>
+  <option value="5000">PRIVATE VIP</option>
+</select>
     <button class="primary-btn" type="submit">
       نمایش کارت عضویت
     </button>
