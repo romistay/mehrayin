@@ -758,29 +758,40 @@ footer{
  <span id="memberNumber">MH-000001</span>
 </div>
  <div class="member-card-bottom">همراهی با مهر و احترام</div>
-
+<div class="member-card-date" id="memberDate"></div>
  <button type="button" id="downloadCardBtn">
   دریافت تصویر کارت عضویت
  </button>
 </div>
 </section>
  
+```html
 <section class="member-dashboard" id="memberDashboard" style="display:none;">
+
   <div class="dashboard-heading">
     <span>MEHRAYIN MEMBER EXPERIENCE</span>
     <h2>داشبورد اختصاصی اعضا</h2>
     <p>ارزش همراهی شما، برای ما فراتر از یک عضویت است.</p>
   </div>
-<div class="dashboard-member-info">
-  <span>عضو ارزشمند خانواده مهرآئین</span>
-  <h3 id="dashboardMemberName">هنوز عضوی ثبت نشده است</h3>
-  <p>
-    شماره عضویت:
-    <strong id="dashboardMemberNumber">---</strong>
-  </p>
-</div>
+
+  <div class="dashboard-member-info">
+    <span>عضو ارزشمند خانواده مهرآئین</span>
+
+    <h3 id="dashboardMemberName">هنوز عضوی ثبت نشده است</h3>
+
+    <p>
+      شماره عضویت:
+      <strong id="dashboardMemberNumber">---</strong>
+    </p>
+
+    <p>
+      تاریخ عضویت:
+      <strong id="dashboardMemberDate">---</strong>
+    </p>
+  </div>
 
   <div class="dashboard-grid">
+
     <div class="dashboard-card">
       <span>امتیازهای شما</span>
       <strong>۲٬۵۰۰</strong>
@@ -789,7 +800,7 @@ footer{
 
     <div class="dashboard-card">
       <span>سطح عضویت</span>
-     <strong id="dashboardLevel">GOLD</strong>
+      <strong id="dashboardLevel">GOLD</strong>
       <small>عضو طلایی</small>
     </div>
 
@@ -798,6 +809,7 @@ footer{
       <strong>۰۳</strong>
       <small>مورد نمایشی</small>
     </div>
+
   </div>
 
   <div class="dashboard-history">
@@ -822,10 +834,11 @@ footer{
   <p class="dashboard-note">
     این داشبورد صرفاً نمایشی است و امتیازها و فعالیت‌ها واقعی نیستند.
   </p>
+
 </section>
 
 </main>
-
+```
 <script>
 document.getElementById("demoForm").addEventListener("submit",function(e){
  e.preventDefault();
@@ -835,7 +848,10 @@ document.getElementById("demoForm").addEventListener("submit",function(e){
  const message=document.getElementById("message");
 
 document.getElementById("cardName").textContent=name;
-
+const today = new Date().toLocaleDateString("fa-IR");
+document.getElementById("memberDate").textContent =
+  "تاریخ عضویت: " + today;
+ document.getElementById("dashboardMemberDate").textContent = today;
 // تولید شماره عضویت نمایشی
 const memberNumber = "MH-" + Math.floor(100000 + Math.random() * 900000);
 
