@@ -87,8 +87,15 @@
         <option value="پیش‌ثبت‌نام سفر آینده">پیش‌ثبت‌نام سفر آینده</option>
       </select>
 
-      <label for="tripDate">تاریخ سفر (در صورت مشخص بودن)</label>
-      <input id="tripDate" name="tripDate" type="date">
+      <label for="desiredTime">زمان موردنظر برای اعزام</label>
+<select id="desiredTime" name="desiredTime" required>
+  <option value="">انتخاب کنید</option>
+  <option value="اولین سفر ممکن">اولین سفر ممکن</option>
+  <option value="تا یک ماه آینده">تا یک ماه آینده</option>
+  <option value="یک تا سه ماه آینده">یک تا سه ماه آینده</option>
+  <option value="زمان خاصی مدنظرم نیست">زمان خاصی مدنظرم نیست</option>
+  <option value="سایر موارد">سایر موارد</option>
+</select>
 
       <label for="notes">توضیحات تکمیلی</label>
       <textarea id="notes" name="notes" maxlength="2000"
@@ -102,51 +109,52 @@
   </main>
 
   <script>
-    const form = document.getElementById("karbalaForm");
-    const result = document.getElementById("result");
-    const button = document.getElementById("submitBtn");
+  
+const form = document.getElementById("karbalaForm");
+const result = document.getElementById("result");
+const button = document.getElementById("submitBtn");
 
-    form.addEventListener("submit", async function(event) {
-      event.preventDefault();
-      result.className = "";
-      result.style.display = "none";
-      button.disabled = true;
-      button.textContent = "در حال ثبت...";
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  result.className = "";
+  result.style.display = "none";
+  button.disabled = true;
+  button.textContent = "در حال ثبت...";
 
-      const data = Object.fromEntries(new FormData(form).entries());
+  const data = Object.fromEntries(new FormData(form).entries());
 
-      try {
-        const response = await fetch("https://mehrayin.onrender.com/api/karbala/registrations", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            ...data,
-            people: Number(data.people),
-            tripDate: data.tripDate || null
-          })
-        });
-
-        const answer = await response.json();
-
-        if (!response.ok) {
-          throw new Error(answer.error || "ثبت درخواست انجام نشد.");
-        }
-
-        result.className = "success";
-        result.textContent =
-          "درخواست شما با موفقیت ثبت شد. کد پیگیری: " +
-          answer.tracking_code +
-          " ـ این کد را نزد خود نگه دارید.";
-        form.reset();
-      } catch (error) {
-        result.className = "error";
-        result.textContent = error.message ||
-          "ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.";
-      } finally {
-        button.disabled = false;
-        button.textContent = "ثبت درخواست";
-      }
+  try {
+    const response = await fetch("https://mehrayin.onrender.com/api/karbala/registrations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...data,
+        people: Number(data.people),
+        desiredTime: data.desiredTime
+      })
     });
+
+    const answer = await response.json();
+
+    if (!response.ok) {
+      throw new Error(answer.error || "ثبت درخواست انجام نشد.");
+    }
+
+    result.className = "success";
+    result.textContent =
+      "درخواست شما با موفقیت ثبت شد. کد پیگیری: " +
+      answer.tracking_code +
+      " ـ این کد را نزد خود نگه دارید.";
+    form.reset();
+  } catch (error) {
+    result.className = "error";
+    result.textContent = error.message ||
+      "ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "ثبت درخواست";
+  }
+});
   </script>
 </body>
 </html>
