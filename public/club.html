@@ -1200,7 +1200,13 @@ footer{
       <div class="profile-welcome">
         <span class="profile-label">MEHRAYIN PRIVATE EXPERIENCE</span>
         <h2>خوش آمدید، <span id="profileMemberName">عضو ارزشمند مهرآئین</span></h2>
-        <p>حضور شما، ارزشمندترین بخش خانواده مهرآئین است.</p>
+       <p id="profileWelcomeMessage">
+  حضور شما، ارزشمندترین بخش خانواده مهرآئین است.
+</p>
+
+<div id="vipWelcomeBadge" class="vip-welcome-badge" style="display:none;">
+  ♛ PRIVATE VIP · EXCLUSIVE EXPERIENCE
+</div>
       </div>
 
      
@@ -1532,6 +1538,23 @@ footer{
     document.getElementById("profileMemberName").textContent = name;
 
     document.getElementById("profileMemberLevel").textContent = level;
+    const welcomeMessage =
+  document.getElementById("profileWelcomeMessage");
+
+const vipBadge =
+  document.getElementById("vipWelcomeBadge");
+
+if(level === "PRIVATE VIP"){
+  welcomeMessage.textContent =
+    "به جمع ممتازترین اعضای خانواده مهرآئین خوش آمدید؛ تجربه‌ای فراتر از انتظار در انتظار شماست.";
+
+  vipBadge.style.display = "inline-block";
+}else{
+  welcomeMessage.textContent =
+    "حضور شما، ارزشمندترین بخش خانواده مهرآئین است.";
+
+  vipBadge.style.display = "none";
+}
 document.getElementById("profileMemberDate").textContent = today;
     document.getElementById("profileMemberPoints").textContent =
       points.toLocaleString("fa-IR") + " امتیاز";
@@ -1791,6 +1814,30 @@ document.getElementById("profileMemberDate").textContent = today;
     min-width:125px;
     padding:10px 20px;
     font-size:12px;
+  }
+}
+/* نشان اختصاصی اعضای PRIVATE VIP */
+.vip-welcome-badge{
+  display:inline-block;
+  margin-top:18px;
+  padding:11px 20px;
+  border:1px solid #E5D1A9;
+  border-radius:30px;
+  background:linear-gradient(135deg,#D5B77E,#B18A50,#E5D1A9);
+  color:#30251d;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1px;
+  box-shadow:0 5px 20px rgba(213,183,126,.25);
+  animation:vipGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes vipGlow{
+  0%,100%{
+    box-shadow:0 5px 15px rgba(213,183,126,.2);
+  }
+  50%{
+    box-shadow:0 5px 25px rgba(213,183,126,.55);
   }
 }
         </style>
