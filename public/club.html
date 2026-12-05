@@ -765,7 +765,7 @@ footer{
 </div>
 </section>
  
-<section class="member-dashboard">
+<section class="member-dashboard" id="memberDashboard" style="display:none;">
   <div class="dashboard-heading">
     <span>MEHRAYIN MEMBER EXPERIENCE</span>
     <h2>داشبورد اختصاصی اعضا</h2>
@@ -843,6 +843,7 @@ document.getElementById("memberNumber").textContent=memberNumber;
 document.getElementById("dashboardMemberName").textContent=name;
 
 document.getElementById("dashboardMemberNumber").textContent=memberNumber;
+ document.getElementById("memberDashboard").style.display="block";
  const points = 2500;
 
 let level = "BRONZE";
