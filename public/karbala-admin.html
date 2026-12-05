@@ -192,7 +192,7 @@ function render(){
   statusLabel.textContent="وضعیت پیگیری";
 
   const statusSelect=document.createElement("select");
-  ["جدید","در حال پیگیری","تأییدشده","لغوشده"].forEach(s=>{
+  ["جدید","در حال بررسی","تأییدشده","انجام‌شده","لغوشده"]
    const o=document.createElement("option");
    o.value=s;o.textContent=s;o.selected=x.status===s;
    statusSelect.append(o);
