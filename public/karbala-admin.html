@@ -1,0 +1,312 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211b17">
+<title>مدیریت ثبت‌نام کربلا | مهرآئین</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top right,#e9dcc8 0%,transparent 42%),#f4efe7;color:#302820;font-family:Vazirmatn,Tahoma,sans-serif;line-height:2}
+header{background:linear-gradient(110deg,#17120f,#30231a);padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #b18a57}
+.brand{color:#e0c18a;font-size:23px;font-weight:800}
+header a{color:#e0c18a;text-decoration:none;border:1px solid #b18a5766;padding:6px 15px;border-radius:25px;font-size:13px}
+main{max-width:1100px;margin:auto;padding:35px 18px 60px}
+h1{font-size:clamp(25px,5vw,36px);color:#49372d}
+h2{font-size:21px;color:#9a7545}
+p{color:#716457}
+.panel{background:#fffdf9;border:1px solid #dfcba9;border-radius:20px;padding:25px;margin:20px 0;box-shadow:0 12px 35px #392a1b12}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label{display:block;color:#70563a;font-size:13px;font-weight:700;margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px;border-radius:11px;border:1px solid #dfd0ba;background:#fffefa;color:#302820;font:14px Vazirmatn}
+textarea{min-height:75px;resize:vertical}
+.btn{background:linear-gradient(135deg,#e5ce9c,#b58a4c);color:#211b17;border:1px solid #b18a57;padding:9px 20px;border-radius:25px;font:700 14px Vazirmatn;cursor:pointer}
+.btn.secondary{background:#eee5d8;border-color:#d8c6a9}
+.btn:disabled{opacity:.55;cursor:wait}
+.hidden{display:none!important}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row h2{margin-left:auto}
+.toolbar{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:20px 0}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#f1e7d6;border:1px solid #dfcba9;border-radius:13px;padding:9px 16px;color:#735432;font-weight:700}
+.request{padding:22px 5px;border-bottom:1px solid #e8dccb}
+.request:last-child{border:0}
+.request strong{color:#76552f;font-size:16px}
+.request p{font-size:14px;overflow-wrap:anywhere;margin:7px 0}
+.code{display:inline-block;background:#30231a;color:#e5ce9c;padding:2px 11px;border-radius:20px;font-size:12px;direction:ltr}
+.request select,.request input,.request textarea{margin:5px 0 10px}
+.request-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.message{min-height:28px;font-size:14px;color:#795b35;font-weight:600}
+.empty{text-align:center;padding:35px;color:#88745e}
+footer{text-align:center;padding:22px;background:#211b17;color:#d6c9b8;font-size:13px;border-top:2px solid #b18a57}
+@media(max-width:600px){
+ header{padding:14px}
+ .brand{font-size:18px}
+ main{padding:22px 12px}
+ .panel{padding:18px 13px}
+ .toolbar{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">مِهرآئین · مدیریت کربلا</div>
+ <a href="./index.html">بازگشت به سایت</a>
+</header>
+
+<main>
+ <h1>پنل ثبت‌نام سفر زیارتی کربلا</h1>
+ <p>مشاهده، پیگیری و مدیریت درخواست زائران</p>
+
+ <section id="loginBox" class="panel">
+  <h2>ورود مدیر</h2>
+  <div class="fields">
+   <div>
+    <label for="username">نام کاربری</label>
+    <input id="username" autocomplete="username">
+   </div>
+   <div>
+    <label for="password">رمز عبور</label>
+    <input id="password" type="password" autocomplete="current-password">
+   </div>
+  </div>
+  <button class="btn" id="loginBtn" style="margin-top:16px">ورود به مدیریت</button>
+ </section>
+
+ <section id="adminBox" class="panel hidden">
+  <div class="row">
+   <h2>فهرست ثبت‌نام زائران</h2>
+   <button class="btn secondary" id="refreshBtn">به‌روزرسانی</button>
+   <button class="btn" id="logoutBtn">خروج</button>
+  </div>
+
+  <div class="toolbar">
+   <div>
+    <label for="searchInput">جست‌وجو</label>
+    <input id="searchInput" placeholder="نام، شماره تماس یا کد پیگیری">
+   </div>
+   <div>
+    <label for="statusFilter">فیلتر وضعیت</label>
+    <select id="statusFilter">
+     <option value="">همه وضعیت‌ها</option>
+     <option>جدید</option>
+     <option>در حال پیگیری</option>
+     <option>تأییدشده</option>
+     <option>لغوشده</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="stats">
+   <div class="stat" id="totalCount">تعداد ثبت‌نام: ۰</div>
+   <div class="stat" id="peopleCount">تعداد زائران: ۰</div>
+  </div>
+
+  <div id="registrationsList"></div>
+ </section>
+
+ <p id="message" class="message" role="status"></p>
+</main>
+
+<footer>تشریفات مهرآئین · مشهد مقدس</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+let registrations=[];
+
+async function checkLogin(){
+ try{
+  const r=await fetch("/api/admin/me");
+  const d=await r.json();
+  $("#loginBox").classList.toggle("hidden",d.authenticated);
+  $("#adminBox").classList.toggle("hidden",!d.authenticated);
+  if(d.authenticated)await loadRegistrations();
+ }catch(e){
+  $("#message").textContent="ارتباط با سرور برقرار نشد.";
+ }
+}
+
+async function loadRegistrations(){
+ $("#registrationsList").textContent="در حال دریافت ثبت‌نام‌ها...";
+ try{
+  const r=await fetch("/api/admin/karbala/registrations");
+  const d=await r.json();
+  if(!r.ok){
+   $("#message").textContent=d.error||"دریافت اطلاعات انجام نشد.";
+   return;
+  }
+  registrations=Array.isArray(d)?d:[];
+  render();
+ }catch(e){
+  $("#registrationsList").textContent="خطا در دریافت اطلاعات.";
+ }
+}
+
+function render(){
+ const q=$("#searchInput").value.trim().toLowerCase();
+ const status=$("#statusFilter").value;
+
+ const filtered=registrations.filter(x=>{
+  const hay=[x.full_name,x.phone,x.tracking_code].join(" ").toLowerCase();
+  return (!q||hay.includes(q))&&(!status||x.status===status);
+ });
+
+ $("#totalCount").textContent="تعداد ثبت‌نام: "+registrations.length;
+ $("#peopleCount").textContent="تعداد زائران: "+
+  registrations.reduce((sum,x)=>sum+Number(x.people||0),0);
+
+ const list=$("#registrationsList");
+ list.innerHTML="";
+
+ if(!filtered.length){
+  list.innerHTML='<div class="empty">ثبت‌نامی برای نمایش پیدا نشد.</div>';
+  return;
+ }
+
+ filtered.forEach(x=>{
+  const el=document.createElement("article");
+  el.className="request";
+
+  const code=document.createElement("div");
+  code.className="code";
+  code.textContent=x.tracking_code||"بدون کد";
+
+  const title=document.createElement("strong");
+  title.textContent=(x.full_name||"بدون نام")+" · "+(x.phone||"بدون تلفن");
+
+  const info=document.createElement("p");
+  info.textContent="تعداد زائر: "+x.people+
+   " · نوع درخواست: "+x.travel_type+
+   " · زمان موردنظر: "+(x.desired_time||"ثبت نشده");
+
+  const date=document.createElement("p");
+  date.textContent="زمان ثبت درخواست: "+
+   (x.created_at?new Date(x.created_at).toLocaleString("fa-IR"):"نامشخص");
+
+  const notes=document.createElement("p");
+  notes.textContent="توضیحات زائر: "+(x.notes||"بدون توضیحات");
+
+  const statusLabel=document.createElement("label");
+  statusLabel.textContent="وضعیت پیگیری";
+
+  const statusSelect=document.createElement("select");
+  ["جدید","در حال پیگیری","تأییدشده","لغوشده"].forEach(s=>{
+   const o=document.createElement("option");
+   o.value=s;o.textContent=s;o.selected=x.status===s;
+   statusSelect.append(o);
+  });
+
+  const paymentLabel=document.createElement("label");
+  paymentLabel.textContent="وضعیت پرداخت";
+
+  const paymentSelect=document.createElement("select");
+  ["پرداخت نشده","بیعانه پرداخت شده","تسویه شده"].forEach(s=>{
+   const o=document.createElement("option");
+   o.value=s;o.textContent=s;o.selected=x.payment_status===s;
+   paymentSelect.append(o);
+  });
+
+  const noteLabel=document.createElement("label");
+  noteLabel.textContent="یادداشت داخلی مدیر";
+
+  const note=document.createElement("textarea");
+  note.placeholder="نتیجه تماس، هماهنگی یا توضیحات داخلی...";
+  note.value=x.internal_note||"";
+
+  const save=document.createElement("button");
+  save.className="btn";
+  save.textContent="ذخیره تغییرات";
+
+  save.onclick=async()=>{
+   save.disabled=true;
+   save.textContent="در حال ذخیره...";
+   try{
+    const rr=await fetch("/api/admin/karbala/registrations/"+encodeURIComponent(x.id),{
+     method:"PATCH",
+     headers:{"Content-Type":"application/json"},
+     body:JSON.stringify({
+      status:statusSelect.value,
+      payment_status:paymentSelect.value,
+      internal_note:note.value
+     })
+    });
+    const answer=await rr.json();
+    if(!rr.ok)throw new Error(answer.error||"ذخیره تغییرات انجام نشد.");
+
+    x.status=statusSelect.value;
+    x.payment_status=paymentSelect.value;
+    x.internal_note=note.value;
+    $("#message").textContent="تغییرات این ثبت‌نام ذخیره شد.";
+   }catch(e){
+    $("#message").textContent=e.message||"ارتباط با سرور برقرار نشد.";
+   }finally{
+    save.disabled=false;
+    save.textContent="ذخیره تغییرات";
+   }
+  };
+
+  const actions=document.createElement("div");
+  actions.className="request-actions";
+  actions.append(save);
+
+  el.append(code,title,info,date,notes,statusLabel,statusSelect,
+   paymentLabel,paymentSelect,noteLabel,note,actions);
+  list.append(el);
+ });
+}
+
+$("#loginBtn").onclick=async()=>{
+ const btn=$("#loginBtn");
+ btn.disabled=true;
+ btn.textContent="در حال ورود...";
+ try{
+  const r=await fetch("/api/admin/login",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    username:$("#username").value.trim(),
+    password:$("#password").value
+   })
+  });
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||"ورود انجام نشد.");
+
+  $("#loginBox").classList.add("hidden");
+  $("#adminBox").classList.remove("hidden");
+  $("#message").textContent="ورود موفقیت‌آمیز بود.";
+  await loadRegistrations();
+ }catch(e){
+  $("#message").textContent=e.message||"ارتباط با سرور برقرار نشد.";
+ }finally{
+  btn.disabled=false;
+  btn.textContent="ورود به مدیریت";
+ }
+};
+
+$("#refreshBtn").onclick=loadRegistrations;
+$("#searchInput").oninput=render;
+$("#statusFilter").onchange=render;
+
+$("#logoutBtn").onclick=async()=>{
+ const btn=$("#logoutBtn");
+ btn.disabled=true;
+ try{
+  const r=await fetch("/api/admin/logout",{method:"POST"});
+  if(!r.ok)throw new Error();
+  $("#password").value="";
+  $("#adminBox").classList.add("hidden");
+  $("#loginBox").classList.remove("hidden");
+  $("#message").textContent="از پنل خارج شدید.";
+ }catch(e){
+  $("#message").textContent="خروج انجام نشد.";
+ }finally{
+  btn.disabled=false;
+ }
+};
+
+checkLogin();
+</script>
+</body>
+</html>
