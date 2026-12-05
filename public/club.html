@@ -956,11 +956,11 @@ document.getElementById("downloadCardBtn").addEventListener("click", function(){
   }
 
   const canvas = document.createElement("canvas");
-  canvas.width = 1200;
-  canvas.height = 700;
+  canvas.width = 856;
+canvas.height = 540;
 
   const ctx = canvas.getContext("2d");
-
+ctx.scale(856 / 1200, 540 / 700);
   const bg = ctx.createLinearGradient(0,0,1200,700);
   bg.addColorStop(0,"#624a2e");
   bg.addColorStop(.55,"#302319");
@@ -1040,8 +1040,8 @@ ctx.restore();
 
   qr.onload = function(){
     ctx.fillStyle = "#fff";
-    ctx.fillRect(930,520,150,150);
-    ctx.drawImage(qr,940,530,130,130);
+   ctx.fillRect(930, 520, 150, 150);
+ctx.drawImage(qr, 940, 530, 130, 130);
 window.mehrayinFrontCard = canvas.toDataURL("image/png");
 
 const link = document.createElement("a");
@@ -1062,12 +1062,12 @@ link.download = "Mehrayin-Membership.png";
 document.getElementById("downloadBackCardBtn").addEventListener("click", function(){
 
   const canvas = document.createElement("canvas");
-  canvas.width = 1200;
-  canvas.height = 700;
+canvas.width = 856;
+canvas.height = 540;
 
   const ctx = canvas.getContext("2d");
-
-  const bg = ctx.createLinearGradient(0,0,1200,700);
+ctx.scale(856 / 1200, 540 / 700);
+ const bg = ctx.createLinearGradient(0,0,856,540);
   bg.addColorStop(0,"#624a2e");
   bg.addColorStop(.55,"#302319");
   bg.addColorStop(1,"#191511");
@@ -1128,56 +1128,66 @@ window.mehrayinBackCard = canvas.toDataURL("image/png");
     return;
   }
 
-  printWindow.document.write(`
-    <!DOCTYPE html>
-    <html lang="fa" dir="rtl">
-    <head>
-      <meta charset="UTF-8">
-      <title>چاپ کارت عضویت مهرآئین</title>
-      <style>
-        @page {
-          size: 12cm 7cm;
-          margin: 0;
-        }
 
-        body {
-          margin: 0;
-          padding: 0;
-        }
+printWindow.document.write(`
+  <!DOCTYPE html>
+  <html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <title>چاپ کارت عضویت مهرآئین</title>
+    <style>
+      @page {
+        size: 8.56cm 5.4cm;
+        margin: 0;
+      }
 
-        .card-page {
-          width: 12cm;
-          height: 7cm;
-          page-break-after: always;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
 
-        img {
-          width: 12cm;
-          height: 7cm;
-          object-fit: fill;
-        }
-      </style>
-    </head>
-    <body>
-      <div class="card-page">
-        <img src="${window.mehrayinFrontCard}">
-      </div>
-      <div class="card-page">
-        <img src="${window.mehrayinBackCard}">
-      </div>
-      <script>
-        window.onload = function() {
-          window.print();
-        };
-      <\/script>
-    </body>
-    </html>
-  `);
+      .card-page {
+        width: 8.56cm;
+        height: 5.4cm;
+        page-break-after: always;
+        break-after: page;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
 
-  printWindow.document.close();
+      img {
+        width: 8.56cm;
+        height: 5.4cm;
+        object-fit: fill;
+      }
+
+      @media print {
+        .card-page:last-child {
+          page-break-after: auto;
+          break-after: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card-page">
+      <img src="${window.mehrayinFrontCard}">
+    </div>
+    <div class="card-page">
+      <img src="${window.mehrayinBackCard}">
+    </div>
+    <script>
+      window.onload = function() {
+        window.print();
+      };
+    <\/script>
+  </body>
+  </html>
+`);
+
+printWindow.document.close();
 
 });
 </script>
