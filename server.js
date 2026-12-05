@@ -281,30 +281,55 @@ const karbalaTableReady = pool.query(`
 `);
 
 // ثبت‌نام عمومی زائر
+
 app.post("/api/karbala/registrations", async (req, res) => {
   try {
     await karbalaTableReady;
 
+    // افزودن ستون زمان موردنظر، در صورت نبودن
+    await pool.query(`
+      ALTER TABLE karbala_registrations
+      ADD COLUMN IF NOT EXISTS desired_time TEXT
+    `);
+
     const {
-      fullName, phone, people, travelType, tripDate, notes
+      fullName, phone, people, travelType, desiredTime, notes
     } = req.body || {};
 
     const count = Number(people);
+
     const allowedTypes = [
       "ثبت‌نام سفر اعلام‌شده",
       "پیش‌ثبت‌نام سفر آینده"
     ];
 
-    if (!fullName || !phone || !allowedTypes.includes(travelType) ||
-        !Number.isInteger(count) || count < 1 || count > 10) {
+    const allowedTimes = [
+      "اولین سفر ممکن",
+      "تا یک ماه آینده",
+      "یک تا سه ماه آینده",
+      "زمان خاصی مدنظرم نیست",
+      "سایر موارد"
+    ];
+
+    if (
+      !fullName ||
+      !phone ||
+      !allowedTypes.includes(travelType) ||
+      !allowedTimes.includes(desiredTime) ||
+      !Number.isInteger(count) ||
+      count < 1 ||
+      count > 10
+    ) {
       return res.status(400).json({
         error: "لطفاً اطلاعات ضروری را صحیح وارد کنید."
       });
     }
 
-    if (String(fullName).trim().length > 100 ||
-        String(phone).trim().length > 30 ||
-        String(notes || "").length > 2000) {
+    if (
+      String(fullName).trim().length > 100 ||
+      String(phone).trim().length > 30 ||
+      String(notes || "").length > 2000
+    ) {
       return res.status(400).json({
         error: "طول یکی از فیلدها بیش از حد مجاز است."
       });
@@ -314,23 +339,17 @@ app.post("/api/karbala/registrations", async (req, res) => {
       "KRB-" + Date.now().toString(36).toUpperCase() +
       "-" + crypto.randomBytes(3).toString("hex").toUpperCase();
 
-    const date = tripDate ? String(tripDate) : null;
-
-    if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-      return res.status(400).json({ error: "تاریخ واردشده معتبر نیست." });
-    }
-
     const result = await pool.query(
       `INSERT INTO karbala_registrations
-       (full_name, phone, people, travel_type, trip_date, notes, tracking_code)
-       VALUES ($1,$2,$3,$4,$5,$6,$7)
+       (full_name, phone, people, travel_type, desired_time, trip_date, notes, tracking_code)
+       VALUES ($1,$2,$3,$4,$5,NULL,$6,$7)
        RETURNING tracking_code`,
       [
         String(fullName).trim(),
         String(phone).trim(),
         count,
         travelType,
-        date,
+        desiredTime,
         String(notes || "").trim(),
         trackingCode
       ]
@@ -342,7 +361,9 @@ app.post("/api/karbala/registrations", async (req, res) => {
     });
   } catch (e) {
     console.error(e);
-    res.status(500).json({ error: "ثبت‌نام انجام نشد. لطفاً دوباره تلاش کنید." });
+    res.status(500).json({
+      error: "ثبت‌نام انجام نشد. لطفاً دوباره تلاش کنید."
+    });
   }
 });
 
