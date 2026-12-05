@@ -1068,31 +1068,56 @@ footer{
     <p>تجربه‌هایی ویژه برای اعضای خانواده مهرآئین</p>
   </div>
 
-  <div class="offer-card">
-    <div class="offer-icon">♛</div>
-    <div>
-      <strong>پیشنهاد اقامت ویژه</strong>
-      <p>تجربه‌ای متفاوت از اقامت و میزبانی</p>
-    </div>
-    <span class="offer-label">اختصاصی</span>
-  </div>
 
-  <div class="offer-card">
-    <div class="offer-icon">✦</div>
-    <div>
-      <strong>خدمات تشریفاتی ویژه</strong>
-      <p>توجهی فراتر از انتظار در خدمات منتخب</p>
-    </div>
-    <span class="offer-label">ویژه اعضا</span>
+<div class="offer-card">
+  <div class="offer-icon">♛</div>
+  <div class="offer-content">
+    <strong>پیشنهاد اقامت ویژه</strong>
+    <p>تجربه‌ای متفاوت از اقامت و میزبانی</p>
+    <button type="button" class="offer-detail-btn"
+      onclick="showOfferDetail(1)">مشاهده جزئیات</button>
   </div>
+  <span class="offer-label">اختصاصی</span>
+</div>
 
-  <div class="offer-card">
-    <div class="offer-icon">◇</div>
-    <div>
-      <strong>هدیه مناسبتی</strong>
-      <p>لحظه‌هایی به‌یادماندنی در مناسبت‌های خاص</p>
+<div class="offer-card">
+  <div class="offer-icon">✦</div>
+  <div class="offer-content">
+    <strong>خدمات تشریفاتی ویژه</strong>
+    <p>توجهی فراتر از انتظار در خدمات منتخب</p>
+    <button type="button" class="offer-detail-btn"
+      onclick="showOfferDetail(2)">مشاهده جزئیات</button>
+  </div>
+  <span class="offer-label">ویژه اعضا</span>
+</div>
+
+<div class="offer-card">
+  <div class="offer-icon">◇</div>
+  <div class="offer-content">
+    <strong>هدیه مناسبتی</strong>
+    <p>لحظه‌هایی به‌یادماندنی در مناسبت‌های خاص</p>
+    <button type="button" class="offer-detail-btn"
+      onclick="showOfferDetail(3)">مشاهده جزئیات</button>
+  </div>
+  <span class="offer-label">مناسبتی</span>
+</div>
+
+
+<div id="offerDetailModal" class="offer-modal">
+  <div class="offer-modal-content">
+    <button type="button" class="offer-modal-close"
+      onclick="closeOfferDetail()">×</button>
+
+    <span class="offer-modal-label">MEHRAYIN EXCLUSIVE</span>
+    <h3 id="offerModalTitle">پیشنهاد اختصاصی</h3>
+    <p id="offerModalDescription"></p>
+
+    <div class="offer-modal-note">
+      این پیشنهاد در حال حاضر به‌صورت نمایشی ارائه شده است.
     </div>
-    <span class="offer-label">مناسبتی</span>
+
+    <button type="button" class="offer-modal-confirm"
+      onclick="closeOfferDetail()">متوجه شدم</button>
   </div>
 </div>
 
@@ -1430,6 +1455,115 @@ document.getElementById("profileMemberDate").textContent = today;
               break-after:auto;
             }
           }
+          
+/* پنجره جزئیات پیشنهادهای مهرآئین */
+.offer-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:#191511c9;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.offer-modal.show{
+  display:flex;
+}
+
+.offer-modal-content{
+  position:relative;
+  width:100%;
+  max-width:430px;
+  padding:38px 28px;
+  text-align:center;
+  background:linear-gradient(145deg,#fffdf8,#f2e7d4);
+  border:1px solid #c5a36a;
+  border-radius:15px;
+  box-shadow:0 25px 70px #0005;
+  animation:offerAppear .3s ease;
+}
+
+@keyframes offerAppear{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.offer-modal-close{
+  position:absolute;
+  top:12px;
+  left:15px;
+  border:none;
+  background:none;
+  color:#98713c;
+  font-size:28px;
+  cursor:pointer;
+}
+
+.offer-modal-label{
+  color:#98713c;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+.offer-modal-content h3{
+  color:#493827;
+  font-size:21px;
+  margin:18px 0;
+}
+
+.offer-modal-content p{
+  color:#78664f;
+  font-size:14px;
+  line-height:2.2;
+}
+
+.offer-modal-note{
+  margin:22px 0;
+  padding:13px;
+  background:#eee2ce;
+  color:#80643b;
+  border-radius:8px;
+  font-size:11px;
+  line-height:2;
+}
+
+.offer-modal-confirm{
+  width:100%;
+  padding:13px;
+  border:none;
+  border-radius:8px;
+  background:linear-gradient(120deg,#98713c,#493827);
+  color:#fff5e5;
+  font-family:inherit;
+  cursor:pointer;
+}
+
+.offer-detail-btn{
+  margin-top:10px;
+  padding:7px 13px;
+  border:1px solid #b9965b;
+  border-radius:20px;
+  background:transparent;
+  color:#e4c58e;
+  font-family:inherit;
+  font-size:10px;
+  cursor:pointer;
+}
+
+.offer-detail-btn:hover{
+  background:#98713c;
+  color:white;
+}
+
         </style>
       </head>
       <body>
@@ -1452,6 +1586,43 @@ document.getElementById("profileMemberDate").textContent = today;
   });
 
 })();
+  
+function showOfferDetail(id){
+  const title = document.getElementById("offerModalTitle");
+  const description = document.getElementById("offerModalDescription");
+  const modal = document.getElementById("offerDetailModal");
+
+  const offers = {
+    1:{
+      title:"پیشنهاد اقامت ویژه",
+      description:"اعضای باشگاه مهرآئین می‌توانند از پیشنهادهای ویژه اقامت و تجربه‌ای متفاوت از میزبانی بهره‌مند شوند."
+    },
+    2:{
+      title:"خدمات تشریفاتی ویژه",
+      description:"تجربه‌ای اختصاصی از توجه، احترام و خدمات منتخب تشریفاتی برای اعضای ارزشمند مهرآئین."
+    },
+    3:{
+      title:"هدیه مناسبتی",
+      description:"در مناسبت‌های خاص، مهرآئین با هدایای نمادین و پیشنهادهای مناسبتی همراه شما خواهد بود."
+    }
+  };
+
+  if(!offers[id]) return;
+
+  title.textContent = offers[id].title;
+  description.textContent = offers[id].description;
+  modal.classList.add("show");
+}
+
+function closeOfferDetail(){
+  document.getElementById("offerDetailModal").classList.remove("show");
+}
+
+document.getElementById("offerDetailModal").addEventListener("click",function(event){
+  if(event.target === this){
+    closeOfferDetail();
+  }
+});
 </script>
 
 </body>
