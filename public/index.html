@@ -631,6 +631,17 @@ transform-origin: center;
     animation:none;
   }
 }
+  .wheel-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    #f5d98e 0deg 180deg,
+    #78501d 180deg 360deg
+  );
+  transition: transform 4s cubic-bezier(.15,.75,.2,1);
+  z-index: 1;
+}
 </style>
 </head>
 
@@ -939,6 +950,7 @@ src="./mehrayin-wedding-service.png"
 </script>
   
 
+
 <section class="raffle-box">
   <div class="raffle-decoration">✦ مهرآئین ✦</div>
   <div class="raffle-title">قرعه‌کشی بزرگ مهرآئین</div>
@@ -946,11 +958,13 @@ src="./mehrayin-wedding-service.png"
 
   <div class="raffle-wheel">
     <div class="wheel-pointer">▼</div>
+    <div class="wheel-disc">
+      <div class="wheel-prize">سفر رایگان کربلا</div>
+    </div>
     <div class="wheel-center">
       🕋
       <span>جایزه ویژه</span>
     </div>
-    <div class="wheel-prize">سفر رایگان کربلا</div>
   </div>
 
   <p class="raffle-note">
@@ -960,6 +974,14 @@ src="./mehrayin-wedding-service.png"
   <div class="raffle-coming">
     🎁 قرعه‌کشی به‌زودی برگزار می‌شود
   </div>
+
+  <button type="button" id="spinRaffle" class="raffle-spin">
+    🎡 چرخاندن گردونه
+  </button>
+
+  <p id="raffleMessage" class="raffle-note">
+    این چرخش صرفاً نمایشی است
+  </p>
 </section>
 
 <style>
@@ -1075,6 +1097,77 @@ src="./mehrayin-wedding-service.png"
     height: 220px;
   }
 }
+  
+.wheel-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    #f5d98e 0deg 180deg,
+    #78501d 180deg 360deg
+  );
+  transition: transform 4s cubic-bezier(.15,.75,.2,1);
+  z-index: 1;
+}
+
+.wheel-center {
+  position: relative;
+  z-index: 3;
+}
+
+.wheel-prize {
+  position: absolute;
+  top: 72%;
+  width: 100%;
+  text-align: center;
+  color: #fff8e6;
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.raffle-spin {
+  margin-top: 15px;
+  padding: 13px 28px;
+  border: 1px solid #fff0c0;
+  border-radius: 14px;
+  background: linear-gradient(100deg,#b88b32,#ffe5a0,#b88b32);
+  color: #392712;
+  font-weight: 900;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.raffle-spin:disabled {
+  opacity: .6;
+  cursor: wait;
+}
 </style>
+  
+<script>
+const spinButton = document.getElementById("spinRaffle");
+const wheelDisc = document.querySelector(".wheel-disc");
+const raffleMessage = document.getElementById("raffleMessage");
+
+let spinning = false;
+let rotation = 0;
+
+spinButton.addEventListener("click", function () {
+  if (spinning) return;
+
+  spinning = true;
+  spinButton.disabled = true;
+  raffleMessage.textContent = "گردونه در حال چرخش است...";
+
+  rotation += 360 * 5 + Math.floor(Math.random() * 360);
+  wheelDisc.style.transform = `rotate(${rotation}deg)`;
+
+  setTimeout(function () {
+    spinning = false;
+    spinButton.disabled = false;
+    raffleMessage.textContent =
+      "این چرخش نمایشی بود؛ قرعه‌کشی رسمی به‌زودی برگزار می‌شود.";
+  }, 4200);
+});
+</script>
 </body>
 </html>
