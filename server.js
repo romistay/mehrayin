@@ -434,7 +434,7 @@ app.patch("/api/admin/karbala/registrations/:id", requireAdmin, async (req, res)
   try {
     await karbalaTableReady;
     const { status, payment_status, internal_note } = req.body || {};
-    const allowedStatus = ["جدید", "در حال پیگیری", "تأییدشده", "لغوشده"];
+const allowedStatus = ["جدید", "در حال بررسی", "تأییدشده", "انجام‌شده", "لغوشده"];
     const allowedPayment = ["پرداخت نشده", "بیعانه پرداخت شده", "تسویه شده"];
 
     if (!allowedStatus.includes(status) || !allowedPayment.includes(payment_status)) {
