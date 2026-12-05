@@ -938,9 +938,11 @@ src="./mehrayin-wedding-service.png"
   }
 </script>
   
+
 <section class="raffle-box">
-  <div class="raffle-title">🎁 قرعه‌کشی بزرگ مهرآئین</div>
-  <div class="raffle-subtitle">به‌زودی...</div>
+  <div class="raffle-decoration">✦ مهرآئین ✦</div>
+  <div class="raffle-title">قرعه‌کشی بزرگ مهرآئین</div>
+  <div class="raffle-subtitle">شانس برنده شدن یک سفر رؤیایی</div>
 
   <div class="raffle-wheel">
     <div class="wheel-pointer">▼</div>
@@ -952,69 +954,89 @@ src="./mehrayin-wedding-service.png"
   </div>
 
   <p class="raffle-note">
-    فرصت برنده شدن یک سفر رایگان به کربلا
+    برنده خوش‌شانس، مهمان سفر زیارتی کربلا خواهد بود
   </p>
-  <div class="raffle-coming">قرعه‌کشی به‌زودی برگزار می‌شود</div>
+
+  <div class="raffle-coming">
+    🎁 قرعه‌کشی به‌زودی برگزار می‌شود
+  </div>
 </section>
 
 <style>
 .raffle-box {
-  max-width: 520px;
-  margin: 30px auto;
-  padding: 25px 15px;
+  box-sizing: border-box;
+  width: calc(100% - 24px);
+  max-width: 560px;
+  margin: 40px auto;
+  padding: 32px 18px;
   text-align: center;
-  background: #fffaf0;
-  border: 2px solid #d5ad55;
-  border-radius: 22px;
-  box-shadow: 0 8px 25px #8c6b241c;
   direction: rtl;
+  color: #fff3d4;
+  background:
+    radial-gradient(ellipse at top, #594027 0%, transparent 58%),
+    linear-gradient(145deg, #17131b, #302016 55%, #17131b);
+  border: 2px solid #d5ad55;
+  border-radius: 28px;
+  box-shadow: 0 15px 45px #0004, inset 0 0 25px #d5ad5520;
+}
+.raffle-decoration {
+  color: #e8c77d;
+  font-size: 14px;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
 }
 .raffle-title {
-  color: #94701e;
-  font-size: 23px;
-  font-weight: bold;
+  color: #f5d991;
+  font-size: 25px;
+  font-weight: 900;
 }
 .raffle-subtitle {
-  color: #9b3028;
-  font-weight: bold;
-  margin: 8px;
+  color: #e8c77d;
+  font-size: 14px;
+  margin: 12px 0;
 }
 .raffle-wheel {
-  width: 230px;
-  height: 230px;
-  margin: 25px auto;
+  box-sizing: border-box;
+  width: 250px;
+  height: 250px;
+  max-width: 85vw;
+  margin: 32px auto;
   border-radius: 50%;
-  border: 9px solid #d5ad55;
+  border: 10px solid #d5ad55;
+  outline: 2px solid #fff0c0;
+  outline-offset: 4px;
   background: conic-gradient(
-    #f6df9e 0deg 180deg,
-    #b88b32 180deg 360deg
+    #f5d98e 0deg 180deg,
+    #78501d 180deg 360deg
   );
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 5px 15px #8c6b2440;
+  box-shadow: 0 0 28px #d5ad5570, inset 0 0 18px #fff8;
 }
 .wheel-pointer {
   position: absolute;
-  top: -19px;
-  color: #9b3028;
-  font-size: 30px;
+  top: -24px;
+  color: #f8df9b;
+  font-size: 34px;
   z-index: 2;
+  text-shadow: 0 3px 8px #000;
 }
 .wheel-center {
-  width: 100px;
-  height: 100px;
+  width: 108px;
+  height: 108px;
   border-radius: 50%;
-  background: #fffaf0;
-  border: 4px solid #d5ad55;
+  background: linear-gradient(145deg, #fff4d5, #d5ad55);
+  border: 5px solid #fff0c0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #94701e;
-  font-size: 23px;
-  font-weight: bold;
+  color: #493016;
+  font-size: 27px;
+  font-weight: 900;
+  box-shadow: 0 0 20px #0005;
 }
 .wheel-center span {
   font-size: 12px;
@@ -1022,21 +1044,36 @@ src="./mehrayin-wedding-service.png"
 .wheel-prize {
   position: absolute;
   bottom: 30px;
-  color: #fff;
-  font-weight: bold;
+  color: #fff8e6;
+  font-weight: 900;
   font-size: 13px;
-  text-shadow: 0 1px 3px #553900;
+  text-shadow: 0 2px 5px #39230c;
 }
 .raffle-note {
-  color: #72551c;
+  color: #f3dfb2;
+  font-size: 15px;
   font-weight: bold;
+  line-height: 2;
 }
 .raffle-coming {
-  background: #94701e;
-  color: white;
-  padding: 11px;
-  border-radius: 12px;
-  font-weight: bold;
+  max-width: 340px;
+  margin: 18px auto 0;
+  padding: 13px;
+  color: #392712;
+  background: linear-gradient(100deg, #b88b32, #ffe5a0, #b88b32);
+  border: 1px solid #fff0c0;
+  border-radius: 14px;
+  font-weight: 900;
+  box-shadow: 0 5px 18px #0004;
+}
+@media (max-width: 400px) {
+  .raffle-title {
+    font-size: 21px;
+  }
+  .raffle-wheel {
+    width: 220px;
+    height: 220px;
+  }
 }
 </style>
 </body>
