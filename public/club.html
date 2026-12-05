@@ -479,6 +479,7 @@ footer{
 }
 
 .member-profile-panel{
+  display:none;
   margin:28px auto 10px;
   padding:30px;
   background:linear-gradient(145deg,#fffdf8,#f1e7d5);
@@ -804,6 +805,10 @@ footer{
           <strong id="profileMemberLevel">GOLD</strong>
         </div>
         <div>
+          <div>
+  <span>تاریخ عضویت</span>
+  <strong id="profileMemberDate">---</strong>
+</div>
           <span>اعتبار وفاداری</span>
           <strong id="profileMemberPoints">۲۵۰۰ امتیاز</strong>
         </div>
@@ -1023,7 +1028,7 @@ footer{
     document.getElementById("profileMemberName").textContent = name;
 
     document.getElementById("profileMemberLevel").textContent = level;
-
+document.getElementById("profileMemberDate").textContent = today;
     document.getElementById("profileMemberPoints").textContent =
       points.toLocaleString("fa-IR") + " امتیاز";
 
