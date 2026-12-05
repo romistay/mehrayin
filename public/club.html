@@ -1278,8 +1278,13 @@ footer{
 <div class="offer-card">
   <div class="offer-icon">♛</div>
   <div class="offer-content">
-    <strong>گل‌آرایی طبیعی و دیزاین اختصاصی</strong>
-  <p>زیباسازی فضای مراسم با گل‌آرایی طبیعی و دیزاین اختصاصی</p>
+   <strong id="offerCardTitle1">
+  گل‌آرایی طبیعی و دیزاین اختصاصی
+</strong>
+
+<p id="offerCardDesc1">
+  زیباسازی فضای مراسم با گل‌آرایی طبیعی و دیزاین اختصاصی
+</p>
     <button type="button" class="offer-detail-btn"
       onclick="showOfferDetail(1)">مشاهده جزئیات</button>
   </div>
@@ -1289,8 +1294,13 @@ footer{
 <div class="offer-card">
   <div class="offer-icon">✦</div>
   <div class="offer-content">
-    <strong>خدمات تشریفاتی ویژه</strong>
-    <p>توجهی فراتر از انتظار در خدمات منتخب</p>
+<strong id="offerCardTitle2">
+  خدمات تشریفاتی ویژه
+</strong>
+
+<p id="offerCardDesc2">
+  توجهی فراتر از انتظار در خدمات منتخب
+</p>
     <button type="button" class="offer-detail-btn"
       onclick="showOfferDetail(2)">مشاهده جزئیات</button>
   </div>
@@ -1300,8 +1310,13 @@ footer{
 <div class="offer-card">
   <div class="offer-icon">◇</div>
   <div class="offer-content">
-    <strong>هدیه مناسبتی</strong>
-    <p>لحظه‌هایی به‌یادماندنی در مناسبت‌های خاص</p>
+    <strong id="offerCardTitle3">
+  هدیه مناسبتی
+</strong>
+
+<p id="offerCardDesc3">
+  لحظه‌هایی به‌یادماندنی در مناسبت‌های خاص
+</p>
     <button type="button" class="offer-detail-btn"
       onclick="showOfferDetail(3)">مشاهده جزئیات</button>
   </div>
@@ -1579,6 +1594,43 @@ document.getElementById("benefit1").textContent = selectedBenefits[0];
 document.getElementById("benefit2").textContent = selectedBenefits[1];
 document.getElementById("benefit3").textContent = selectedBenefits[2];
 document.getElementById("benefit4").textContent = selectedBenefits[3];
+    const cardOffersByLevel = {
+  "BRONZE": [
+    ["آشنایی با گل‌آرایی طبیعی", "ایده‌های ساده و دلنشین برای زیباسازی مراسم"],
+    ["آشنایی با خدمات تشریفاتی", "معرفی خدمات و امکانات تشریفاتی مهرآئین"],
+    ["هدیه مناسبتی", "آشنایی با هدایای نمادین و پیشنهادهای مناسبتی"]
+  ],
+
+  "SILVER": [
+    ["گل‌آرایی و دیزاین منتخب", "ایده‌های ویژه گل‌آرایی و طراحی دکور متناسب با سلیقه شما"],
+    ["خدمات تشریفاتی منتخب", "معرفی خدمات منتخب برای مراسم شما"],
+    ["هدیه مناسبتی", "پیشنهادهای مناسبتی برای ثبت لحظه‌های خاطره‌انگیز"]
+  ],
+
+  "GOLD": [
+    ["گل‌آرایی طبیعی و دیزاین اختصاصی", "زیباسازی فضای مراسم با گل‌آرایی طبیعی و دیزاین اختصاصی"],
+    ["خدمات تشریفاتی ویژه", "توجهی فراتر از انتظار در خدمات منتخب"],
+    ["هدیه مناسبتی", "لحظه‌هایی به‌یادماندنی در مناسبت‌های خاص"]
+  ],
+
+  "PRIVATE VIP": [
+    ["طراحی و دیزاین اختصاصی مراسم", "طراحی فضای مراسم متناسب با سلیقه و خواسته‌های اختصاصی شما"],
+    ["تجربه تشریفاتی ممتاز", "معرفی خدمات تشریفاتی منتخب با توجه ویژه به جزئیات"],
+    ["هدیه اختصاصی مناسبتی", "پیشنهاد هدایای نمادین و اختصاصی برای مناسبت‌های ارزشمند شما"]
+  ]
+};
+
+const selectedCardOffers = cardOffersByLevel[level];
+
+selectedCardOffers.forEach((offer, index) => {
+  const number = index + 1;
+
+  document.getElementById("offerCardTitle" + number).textContent =
+    offer[0];
+
+  document.getElementById("offerCardDesc" + number).textContent =
+    offer[1];
+});
     const welcomeMessage =
   document.getElementById("profileWelcomeMessage");
 
@@ -1984,7 +2036,7 @@ function showOfferDetail(id){
 
   const selectedOffers =
     offersByLevel[memberLevel] || offersByLevel["BRONZE"];
-
+if (!selectedOffers[id]) return;
   if(!selectedOffers[id]) return;
 
   title.textContent = selectedOffers[id].title;
