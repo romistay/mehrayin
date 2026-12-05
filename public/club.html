@@ -1774,68 +1774,111 @@ document.getElementById("profileMemberDate").textContent = today;
 
 })();
   
+
 function showOfferDetail(id){
+
   const title = document.getElementById("offerModalTitle");
   const description = document.getElementById("offerModalDescription");
   const modal = document.getElementById("offerDetailModal");
 
+  const levelElement = document.getElementById("profileMemberLevel");
+
+  const memberLevel = levelElement
+    ? levelElement.textContent.trim().toUpperCase()
+    : "BRONZE";
+
+  const levelMessages = {
+    "BRONZE":
+      "همراه ارزشمند مهرآئین، از پیشنهادهای ویژه باشگاه بهره‌مند شوید.",
+
+    "SILVER":
+      "عضو گرامی سطح SILVER، پیشنهادهایی ویژه برای تجربه‌ای متمایز پیش روی شماست.",
+
+    "GOLD":
+      "عضو ارزشمند سطح GOLD، این پیشنهاد با توجهی ویژه به جایگاه شما ارائه شده است.",
+
+    "PRIVATE VIP":
+      "عضو ممتاز PRIVATE VIP، به دنیایی از توجه و تجربه‌های اختصاصی مهرآئین خوش آمدید."
+  };
+
   const offers = {
-1:{
-  title:"گل‌آرایی طبیعی و دیزاین ویژه",
-  description:"خلق فضایی چشم‌نواز و ماندگار با گل‌آرایی طبیعی، طراحی دکور و دیزاین اختصاصی متناسب با سبک، سلیقه و شکوه مراسم شما."
-},
+
+    1:{
+      title:"گل‌آرایی طبیعی و دیزاین ویژه",
+      description:"خلق فضایی چشم‌نواز و ماندگار با گل‌آرایی طبیعی، طراحی دکور و دیزاین اختصاصی متناسب با سبک، سلیقه و شکوه مراسم شما."
+    },
+
     2:{
       title:"خدمات تشریفاتی ویژه",
       description:"تجربه‌ای اختصاصی از توجه، احترام و خدمات منتخب تشریفاتی برای اعضای ارزشمند مهرآئین."
     },
+
     3:{
       title:"هدیه مناسبتی",
       description:"در مناسبت‌های خاص، مهرآئین با هدایای نمادین و پیشنهادهای مناسبتی همراه شما خواهد بود."
     }
+
   };
 
   if(!offers[id]) return;
 
   title.textContent = offers[id].title;
-  description.textContent = offers[id].description;
+
+  description.textContent =
+    (levelMessages[memberLevel] || levelMessages["BRONZE"])
+    + " "
+    + offers[id].description;
+
   modal.classList.add("show");
 }
 
+
 function closeOfferDetail(){
-  document.getElementById("offerDetailModal").classList.remove("show");
+
+  document.getElementById("offerDetailModal")
+    .classList.remove("show");
+
 }
 
-document.getElementById("offerDetailModal").addEventListener("click",function(event){
-  if(event.target === this){
-    closeOfferDetail();
-  }
-});
-  
-document.getElementById("exitProfileBtn").addEventListener("click",function(){
 
-  document.getElementById("memberDashboard").style.display = "none";
+document.getElementById("offerDetailModal")
+  .addEventListener("click",function(event){
 
-  document.querySelector(".member-profile-panel").style.display = "none";
+    if(event.target === this){
+      closeOfferDetail();
+    }
 
-  document.getElementById("memberCard").style.display = "none";
-
-  document.getElementById("demoForm").style.display = "block";
-
-  document.getElementById("demoForm").reset();
-
-  document.getElementById("cardName").textContent = "";
-  document.getElementById("memberNumber").textContent = "MH-000001";
-
-  document.getElementById("qrCode").innerHTML = "";
-
-  document.getElementById("message").textContent = "";
-
-  document.getElementById("demoForm").scrollIntoView({
-    behavior:"smooth",
-    block:"center"
   });
 
-});
+
+document.getElementById("exitProfileBtn")
+  .addEventListener("click",function(){
+
+    document.getElementById("memberDashboard").style.display = "none";
+
+    document.querySelector(".member-profile-panel").style.display = "none";
+
+    document.getElementById("memberCard").style.display = "none";
+
+    document.getElementById("demoForm").style.display = "block";
+
+    document.getElementById("demoForm").reset();
+
+    document.getElementById("cardName").textContent = "";
+
+    document.getElementById("memberNumber").textContent = "MH-000001";
+
+    document.getElementById("qrCode").innerHTML = "";
+
+    document.getElementById("message").textContent = "";
+
+    document.getElementById("demoForm").scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+
+  });
+
 </script>
 
 </body>
