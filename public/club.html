@@ -1110,6 +1110,72 @@ window.mehrayinBackCard = canvas.toDataURL("image/png");
   link.click();
 
 });
+ document.getElementById("printBothCardsBtn").addEventListener("click", function(){
+
+  if (!window.mehrayinFrontCard || !window.mehrayinBackCard) {
+    alert("ابتدا تصویر روی کارت و پشت کارت را یک بار دانلود کنید.");
+    return;
+  }
+
+  const printWindow = window.open("", "_blank");
+
+  if (!printWindow) {
+    alert("لطفاً اجازه باز شدن پنجره چاپ را در مرورگر فعال کنید.");
+    return;
+  }
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html lang="fa" dir="rtl">
+    <head>
+      <meta charset="UTF-8">
+      <title>چاپ کارت عضویت مهرآئین</title>
+      <style>
+        @page {
+          size: 12cm 7cm;
+          margin: 0;
+        }
+
+        body {
+          margin: 0;
+          padding: 0;
+        }
+
+        .card-page {
+          width: 12cm;
+          height: 7cm;
+          page-break-after: always;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        img {
+          width: 12cm;
+          height: 7cm;
+          object-fit: fill;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="card-page">
+        <img src="${window.mehrayinFrontCard}">
+      </div>
+      <div class="card-page">
+        <img src="${window.mehrayinBackCard}">
+      </div>
+      <script>
+        window.onload = function() {
+          window.print();
+        };
+      <\/script>
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
+
+});
 </script>
 </body>
 </html>
