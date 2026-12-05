@@ -795,9 +795,13 @@ footer{
   <div id="qrCode"></div>
   <span>MEMBER QR</span>
 </div>
- <button type="button" id="downloadCardBtn">
+<button type="button" id="downloadCardBtn">
   دریافت تصویر کارت عضویت
- </button>
+</button>
+
+<button type="button" id="downloadBackCardBtn">
+  دریافت تصویر پشت کارت
+</button>
 </div>
 </section>
  
@@ -1050,7 +1054,61 @@ ctx.restore();
     : qrSource.src;
 
 });
+document.getElementById("downloadBackCardBtn").addEventListener("click", function(){
 
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 700;
+
+  const ctx = canvas.getContext("2d");
+
+  const bg = ctx.createLinearGradient(0,0,1200,700);
+  bg.addColorStop(0,"#624a2e");
+  bg.addColorStop(.55,"#302319");
+  bg.addColorStop(1,"#191511");
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(0,0,1200,700);
+
+  ctx.strokeStyle = "#c6a66b";
+  ctx.lineWidth = 5;
+  ctx.strokeRect(25,25,1150,650);
+
+  ctx.textAlign = "center";
+
+  ctx.direction = "ltr";
+  ctx.fillStyle = "#d9bd82";
+  ctx.font = "bold 38px Arial";
+  ctx.fillText("MEHRAYIN EXCLUSIVE CLUB",600,110);
+
+  ctx.direction = "rtl";
+  ctx.fillStyle = "#f0d7a5";
+  ctx.font = "bold 48px Vazirmatn, Arial";
+  ctx.fillText("امتیاز همراهی شماست",600,220);
+
+  ctx.fillStyle = "#e8d9bf";
+  ctx.font = "30px Vazirmatn, Arial";
+  ctx.fillText("فراتر از یک عضویت؛ تجربه‌ای از احترام و توجه ویژه",600,285);
+
+  ctx.fillStyle = "#f0d7a5";
+  ctx.font = "bold 32px Vazirmatn, Arial";
+
+  ctx.fillText("✦ امتیازهای وفاداری",600,380);
+  ctx.fillText("✦ پیشنهادهای اختصاصی",600,440);
+  ctx.fillText("✦ هدایای مناسبتی",600,500);
+  ctx.fillText("✦ تجربه‌های ویژه اعضا",600,560);
+
+  ctx.direction = "ltr";
+  ctx.fillStyle = "#d9bd82";
+  ctx.font = "24px Arial";
+  ctx.fillText("MEHRAYIN · WITH LOVE & RESPECT",600,630);
+
+  const link = document.createElement("a");
+  link.download = "Mehrayin-Back-Card.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+
+});
 </script>
 </body>
 </html>
