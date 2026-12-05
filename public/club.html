@@ -843,7 +843,17 @@ document.getElementById("memberNumber").textContent=memberNumber;
 document.getElementById("dashboardMemberName").textContent=name;
 
 document.getElementById("dashboardMemberNumber").textContent=memberNumber;
- document.getElementById("dashboardLevel").textContent="GOLD";
+ const points = 2500;
+
+let level = "BRONZE";
+
+if (points >= 1000) level = "SILVER";
+if (points >= 2000) level = "GOLD";
+if (points >= 5000) level = "PRIVATE VIP";
+
+document.getElementById("dashboardLevel").textContent = level;
+document.querySelector(".dashboard-card strong").textContent =
+  points.toLocaleString("fa-IR");
 card.style.display="block";
 
  message.textContent="کارت عضویت نمایشی شما آماده شد؛ اطلاعات ذخیره یا ارسال نشده است.";
