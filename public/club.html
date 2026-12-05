@@ -1543,6 +1543,42 @@ footer{
   points.toLocaleString("fa-IR") + " امتیاز وفاداری نمایشی";
     document.getElementById("historyLevel").textContent =
   "سطح عضویت " + level;
+    const benefitsByLevel = {
+  "BRONZE": [
+    "✦ عضویت در باشگاه مهرآئین",
+    "✦ دریافت امتیاز وفاداری",
+    "✦ اطلاع از پیشنهادهای مناسبتی",
+    "✦ تجربه میزبانی مهرآئین"
+  ],
+
+  "SILVER": [
+    "✦ پیشنهادهای ویژه اعضا",
+    "✦ اولویت در دریافت خدمات منتخب",
+    "✦ هدایای مناسبتی",
+    "✦ امتیازهای وفاداری بیشتر"
+  ],
+
+  "GOLD": [
+    "✦ پیشنهادهای اختصاصی طلایی",
+    "✦ اولویت در خدمات تشریفاتی",
+    "✦ هدایای ویژه مناسبت‌ها",
+    "✦ تجربه میزبانی ممتاز"
+  ],
+
+  "PRIVATE VIP": [
+    "✦ تجربه‌های اختصاصی و شخصی‌سازی‌شده",
+    "✦ اولویت ویژه در خدمات تشریفاتی",
+    "✦ هدایای ممتاز و اختصاصی",
+    "✦ تجربه میزبانی PRIVATE VIP"
+  ]
+};
+
+const selectedBenefits = benefitsByLevel[level];
+
+document.getElementById("benefit1").textContent = selectedBenefits[0];
+document.getElementById("benefit2").textContent = selectedBenefits[1];
+document.getElementById("benefit3").textContent = selectedBenefits[2];
+document.getElementById("benefit4").textContent = selectedBenefits[3];
     const welcomeMessage =
   document.getElementById("profileWelcomeMessage");
 
