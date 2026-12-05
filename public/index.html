@@ -366,6 +366,7 @@ footer{
   display: none;
 }
 
+
 @media(max-width:600px) {
   .mobile-contact {
     display: flex;
@@ -376,35 +377,49 @@ footer{
     z-index: 9999;
     gap: 12px;
     padding: 12px 16px;
-    background: #fffaf0;
+    background: rgba(255,250,240,.97);
     border-top: 1px solid #c5a15b;
-    box-shadow: 0 -5px 18px rgba(0,0,0,.10);
+    box-shadow: 0 -6px 22px rgba(80,55,20,.14);
+    backdrop-filter: blur(10px);
   }
 
   .mobile-contact a {
     flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    box-sizing: border-box;
     text-align: center;
-    padding: 13px 8px;
-    border-radius: 25px;
+    border-radius: 16px;
     text-decoration: none;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 15px;
+    box-shadow: 0 5px 13px rgba(0,0,0,.13);
+    transition: transform .2s ease, filter .2s ease;
+  }
+
+  .mobile-contact a:active {
+    transform: scale(.96);
+    filter: brightness(.92);
   }
 
   .mobile-contact a:first-child {
-    background: #98733b;
-    color: white;
+    background: linear-gradient(135deg,#b89555,#80602e);
+    color: #fff;
   }
 
   .mobile-contact a:last-child {
-    background: #23865a;
-    color: white;
+    background: linear-gradient(135deg,#2da66d,#187447);
+    color: #fff;
   }
 
   body {
-    padding-bottom: 75px;
+    padding-bottom: 82px;
   }
 }
+
+
 .services {
   padding: 65px 6%;
   margin: 35px 0;
