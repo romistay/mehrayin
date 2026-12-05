@@ -572,26 +572,30 @@ footer{
   border-bottom:1px solid #ffffff18;
 }
 
-/* سوابق و فعالیت‌های عضویت */
 
+/* سوابق و فعالیت‌های عضویت */
 .profile-history{
   margin-top:28px;
-  padding:22px;
-  background:#fffaf1;
-  border:1px solid #e5d4b7;
+  padding:25px;
+  background:linear-gradient(145deg,#fffdf8,#f5eddf);
+  border:1px solid #dfc99f;
+  border-radius:12px;
+  box-shadow:0 12px 30px #4938270c;
 }
 
 .profile-history h3{
   color:#493827;
-  font-size:17px;
-  margin:0 0 18px;
+  font-size:18px;
+  margin:0 0 22px;
+  padding-bottom:15px;
+  border-bottom:1px solid #e8dcc8;
 }
 
 .history-item{
   display:flex;
   align-items:center;
-  gap:12px;
-  padding:14px 0;
+  gap:14px;
+  padding:17px 0;
   border-bottom:1px solid #eadfce;
 }
 
@@ -600,16 +604,18 @@ footer{
 }
 
 .history-icon{
-  width:38px;
-  height:38px;
-  min-width:38px;
+  width:42px;
+  height:42px;
+  min-width:42px;
   display:flex;
   align-items:center;
   justify-content:center;
   border-radius:50%;
-  background:#eee2ce;
-  color:#98713c;
-  font-size:19px;
+  background:linear-gradient(145deg,#f3e5c9,#e6d0a6);
+  border:1px solid #d6b879;
+  color:#89642e;
+  font-size:20px;
+  box-shadow:0 4px 10px #98713c18;
 }
 
 .history-item strong{
@@ -619,7 +625,7 @@ footer{
 }
 
 .history-item p{
-  margin:5px 0 0;
+  margin:6px 0 0;
   color:#887965;
   font-size:11px;
 }
@@ -627,25 +633,39 @@ footer{
 .history-status{
   margin-right:auto;
   color:#98713c;
+  background:#f0e5d1;
+  padding:6px 10px;
+  border-radius:20px;
   font-size:10px;
   white-space:nowrap;
 }
 
 /* نمایش در موبایل */
-
 @media(max-width:560px){
   .profile-history{
-    padding:15px;
+    padding:16px;
   }
 
   .history-item{
-    gap:8px;
+    gap:9px;
+  }
+
+  .history-icon{
+    width:35px;
+    height:35px;
+    min-width:35px;
+  }
+
+  .history-item strong{
+    font-size:12px;
   }
 
   .history-status{
     font-size:9px;
+    padding:5px 7px;
   }
 }
+
 
 .profile-footer{
   text-align:center;
