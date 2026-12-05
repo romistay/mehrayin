@@ -1251,7 +1251,7 @@ footer{
     <span class="history-icon">◇</span>
     <div>
       <strong>دریافت امتیاز اولیه</strong>
-      <p>۲۵۰۰ امتیاز وفاداری نمایشی</p>
+   <p id="historyPoints">۲۵۰۰ امتیاز وفاداری نمایشی</p>
     </div>
     <span class="history-status">فعال</span>
   </div>
@@ -1259,7 +1259,7 @@ footer{
   <div class="history-item">
     <span class="history-icon">♛</span>
     <div>
-      <strong>سطح عضویت GOLD</strong>
+     <strong id="historyLevel">سطح عضویت GOLD</strong>
       <p>سطح اختصاصی نمایشی شما</p>
     </div>
     <span class="history-status">ویژه</span>
@@ -1538,6 +1538,10 @@ footer{
     document.getElementById("profileMemberName").textContent = name;
 
     document.getElementById("profileMemberLevel").textContent = level;
+    document.getElementById("historyPoints").textContent =
+  points.toLocaleString("fa-IR") + " امتیاز وفاداری نمایشی";
+    document.getElementById("historyLevel").textContent =
+  "سطح عضویت " + level;
     const welcomeMessage =
   document.getElementById("profileWelcomeMessage");
 
