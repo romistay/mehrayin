@@ -6,130 +6,221 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ثبت‌نام سفر زیارتی کربلا | مهرآئین</title>
 
-  <style>
-    * { box-sizing: border-box; }
 
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 35px 15px;
+    background:
+      radial-gradient(circle at top right, #e9dfca 0, transparent 35%),
+      linear-gradient(145deg, #f8f5ed, #eee7d9);
+    color: #39352c;
+    font-family: Tahoma, Arial, sans-serif;
+  }
+
+  .container {
+    position: relative;
+    max-width: 570px;
+    margin: 15px auto;
+    padding: 34px 27px;
+    background: #fffefa;
+    border: 1px solid #e8dcc5;
+    border-radius: 24px;
+    box-shadow: 0 18px 55px rgba(65, 48, 22, .10);
+    overflow: hidden;
+  }
+
+  .container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #80602e, #d5b16b, #80602e);
+  }
+
+  h1 {
+    margin: 12px 0 15px;
+    color: #8b6835;
+    font-size: 25px;
+    line-height: 1.8;
+    text-align: center;
+  }
+
+  .intro {
+    margin: 0 0 28px;
+    padding: 16px;
+    border-radius: 14px;
+    background: #f8f4e9;
+    color: #74664f;
+    font-size: 14px;
+    line-height: 2.2;
+    text-align: center;
+  }
+
+  label {
+    display: block;
+    margin: 19px 0 9px;
+    color: #51432f;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  input, select, textarea {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dfd3bf;
+    border-radius: 12px;
+    outline: none;
+    background: #fffdf8;
+    color: #39352c;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: #b18b4d;
+    box-shadow: 0 0 0 3px rgba(177, 139, 77, .12);
+  }
+
+  textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.9;
+  }
+
+  button {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #a78346, #80602e);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 7px 17px rgba(128, 96, 46, .18);
+    transition: transform .2s, opacity .2s;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+  }
+
+  button:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+  }
+
+  .message {
+    display: none;
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 12px;
+    line-height: 2.1;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .success {
+    display: block;
+    background: #edf6ed;
+    border: 1px solid #cfe5cf;
+    color: #245c2a;
+  }
+
+  .error {
+    display: block;
+    background: #fff0ed;
+    border: 1px solid #f1d0c9;
+    color: #9a3025;
+  }
+
+  .tracking-section {
+    margin-top: 35px;
+    padding: 23px 20px;
+    background: linear-gradient(145deg, #faf6eb, #f4eddd);
+    border: 1px solid #e6d8bc;
+    border-radius: 18px;
+  }
+
+  .tracking-section h2 {
+    margin: 0 0 12px;
+    color: #856331;
+    font-size: 19px;
+    text-align: center;
+  }
+
+  .tracking-section p {
+    color: #766b5b;
+    font-size: 13px;
+    line-height: 2.1;
+    text-align: center;
+  }
+
+  #trackingCode {
+    direction: ltr;
+    text-align: center;
+    letter-spacing: .5px;
+  }
+
+  #trackBtn {
+    background: linear-gradient(135deg, #536b4b, #344d37);
+    box-shadow: 0 7px 17px rgba(52, 77, 55, .15);
+  }
+
+  .back {
+    display: block;
+    margin-top: 27px;
+    color: #8b6835;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .back:hover {
+    color: #59401e;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
     body {
-      margin: 0;
-      padding: 24px 14px;
-      background: #f8f4ec;
-      color: #403326;
-      font-family: Tahoma, Arial, sans-serif;
+      padding: 14px 10px;
     }
 
     .container {
-      max-width: 560px;
-      margin: 25px auto;
-      padding: 28px 22px;
-      background: white;
-      border: 1px solid #e8dcc5;
-      border-radius: 20px;
-      box-shadow: 0 12px 35px #49351b12;
+      margin: 8px auto;
+      padding: 27px 17px;
+      border-radius: 19px;
     }
 
     h1 {
-      color: #98733e;
-      font-size: 23px;
-      text-align: center;
+      font-size: 21px;
     }
 
     .intro {
-      text-align: center;
-      line-height: 2;
-      color: #776b5c;
-    }
-
-    label {
-      display: block;
-      margin: 17px 0 8px;
-      font-weight: bold;
-    }
-
-    input, select, textarea {
-      width: 100%;
       padding: 13px;
-      border: 1px solid #d9cbb4;
-      border-radius: 10px;
-      background: #fffdf9;
-      font: inherit;
-    }
-
-    textarea {
-      min-height: 90px;
-      resize: vertical;
-    }
-
-    button {
-      width: 100%;
-      margin-top: 23px;
-      padding: 15px;
-      border: 0;
-      border-radius: 11px;
-      background: #98733e;
-      color: white;
-      font: inherit;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
-
-    .message {
-      display: none;
-      margin-top: 18px;
-      padding: 15px;
-      border-radius: 10px;
-      line-height: 2;
-      overflow-wrap: anywhere;
-    }
-
-    .success {
-      display: block;
-      background: #edf7ed;
-      color: #245c2a;
-    }
-
-    .error {
-      display: block;
-      background: #fff0ed;
-      color: #9a3025;
+      font-size: 13px;
     }
 
     .tracking-section {
-      margin-top: 30px;
-      padding: 20px;
-      background: #fffaf0;
-      border: 1px solid #e8dcc5;
-      border-radius: 14px;
+      padding: 19px 14px;
     }
+  }
+</style>
 
-    .tracking-section h2 {
-      text-align: center;
-      color: #98733e;
-      font-size: 20px;
-    }
-
-    .tracking-section p {
-      text-align: center;
-      line-height: 2;
-      color: #776b5c;
-    }
-
-    #trackingCode {
-      direction: ltr;
-      text-align: center;
-    }
-
-    .back {
-      display: block;
-      margin-top: 22px;
-      text-align: center;
-      color: #98733e;
-    }
-  </style>
 </head>
 
 <body>
