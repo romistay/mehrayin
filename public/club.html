@@ -1103,7 +1103,7 @@ document.getElementById("downloadBackCardBtn").addEventListener("click", functio
   ctx.fillStyle = "#d9bd82";
   ctx.font = "24px Arial";
   ctx.fillText("MEHRAYIN · WITH LOVE & RESPECT",600,630);
-
+window.mehrayinBackCard = canvas.toDataURL("image/png");
   const link = document.createElement("a");
   link.download = "Mehrayin-Back-Card.png";
   link.href = canvas.toDataURL("image/png");
