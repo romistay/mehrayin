@@ -49,13 +49,25 @@ main{
 
 .hero-image{
   min-height:380px;
+  height:380px;
   border-radius:26px;
   padding:0;
   display:block;
-background:
-  url('./Mehrayin_ Elegance in Every Detail.png.png') center/cover no-repeat;
-box-shadow:0 20px 50px #392a1b22;
+  background:
+    url('./Mehrayin_ Elegance in Every Detail.png.png') center/contain no-repeat;
+  background-color:#211b17;
+  box-shadow:0 20px 50px #392a1b22;
   margin-bottom:30px;
+}
+
+@media (max-width:600px){
+  .hero-image{
+    min-height:0;
+    height:220px;
+    border-radius:18px;
+    background-size:contain;
+    margin-bottom:20px;
+  }
 }
 .hero-content{
   text-align:center;
