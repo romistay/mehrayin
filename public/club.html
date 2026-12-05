@@ -1038,9 +1038,10 @@ ctx.restore();
     ctx.fillStyle = "#fff";
     ctx.fillRect(930,520,150,150);
     ctx.drawImage(qr,940,530,130,130);
+window.mehrayinFrontCard = canvas.toDataURL("image/png");
 
-    const link = document.createElement("a");
-    link.download = "Mehrayin-Membership.png";
+const link = document.createElement("a");
+link.download = "Mehrayin-Membership.png";
     link.href = canvas.toDataURL("image/png");
     link.click();
   };
