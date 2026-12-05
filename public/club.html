@@ -1121,6 +1121,12 @@ footer{
   </div>
 </div>
 
+<div class="profile-exit">
+  <button type="button" id="exitProfileBtn">
+    خروج از پروفایل
+  </button>
+</div>
+
 <div class="profile-footer">
   MEHRAYIN · WITH LOVE & RESPECT
 </div>
@@ -1564,6 +1570,33 @@ document.getElementById("profileMemberDate").textContent = today;
   color:white;
 }
 
+/* دکمه خروج از پروفایل */
+.profile-exit{
+  text-align:center;
+  margin-top:28px;
+  padding-top:20px;
+  border-top:1px solid #e5d7bf;
+}
+
+#exitProfileBtn{
+  min-width:190px;
+  padding:12px 25px;
+  background:transparent;
+  border:1px solid #98713c;
+  border-radius:30px;
+  color:#98713c;
+  font-family:inherit;
+  font-size:12px;
+  cursor:pointer;
+  transition:all .3s ease;
+}
+
+#exitProfileBtn:hover{
+  background:#493827;
+  color:#f5e8d1;
+  border-color:#493827;
+  box-shadow:0 7px 18px #49382720;
+}
         </style>
       </head>
       <body>
@@ -1622,6 +1655,32 @@ document.getElementById("offerDetailModal").addEventListener("click",function(ev
   if(event.target === this){
     closeOfferDetail();
   }
+});
+  
+document.getElementById("exitProfileBtn").addEventListener("click",function(){
+
+  document.getElementById("memberDashboard").style.display = "none";
+
+  document.querySelector(".member-profile-panel").style.display = "none";
+
+  document.getElementById("memberCard").style.display = "none";
+
+  document.getElementById("demoForm").style.display = "block";
+
+  document.getElementById("demoForm").reset();
+
+  document.getElementById("cardName").textContent = "";
+  document.getElementById("memberNumber").textContent = "MH-000001";
+
+  document.getElementById("qrCode").innerHTML = "";
+
+  document.getElementById("message").textContent = "";
+
+  document.getElementById("demoForm").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+
 });
 </script>
 
