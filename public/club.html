@@ -771,6 +771,14 @@ footer{
     <h2>داشبورد اختصاصی اعضا</h2>
     <p>ارزش همراهی شما، برای ما فراتر از یک عضویت است.</p>
   </div>
+<div class="dashboard-member-info">
+  <span>عضو ارزشمند خانواده مهرآئین</span>
+  <h3 id="dashboardMemberName">هنوز عضوی ثبت نشده است</h3>
+  <p>
+    شماره عضویت:
+    <strong id="dashboardMemberNumber">---</strong>
+  </p>
+</div>
 
   <div class="dashboard-grid">
     <div class="dashboard-card">
@@ -781,7 +789,7 @@ footer{
 
     <div class="dashboard-card">
       <span>سطح عضویت</span>
-      <strong>GOLD</strong>
+     <strong id="dashboardLevel">GOLD</strong>
       <small>عضو طلایی</small>
     </div>
 
@@ -832,7 +840,9 @@ document.getElementById("cardName").textContent=name;
 const memberNumber = "MH-" + Math.floor(100000 + Math.random() * 900000);
 
 document.getElementById("memberNumber").textContent=memberNumber;
+document.getElementById("dashboardMemberName").textContent=name;
 
+document.getElementById("dashboardMemberNumber").textContent=memberNumber;
 card.style.display="block";
 
  message.textContent="کارت عضویت نمایشی شما آماده شد؛ اطلاعات ذخیره یا ارسال نشده است.";
