@@ -1659,6 +1659,98 @@ document.getElementById("profileMemberDate").textContent = today;
     transform:translateY(0) scale(1);
   }
 } 
+/* دکمه بستن پنجره پیشنهاد */
+.offer-modal-close{
+  transition:all .3s ease;
+}
+
+.offer-modal-close:hover{
+  color:#E5D1A9;
+  transform:rotate(90deg) scale(1.15);
+  text-shadow:0 0 10px rgba(213,183,126,.6);
+}
+/* جلوه دکمه تأیید پیشنهاد */
+.offer-modal-confirm{
+  transition:all .3s ease;
+  box-shadow:0 4px 12px rgba(213,183,126,.18);
+}
+
+.offer-modal-confirm:hover{
+  background:linear-gradient(145deg,#E5D1A9,#D5B77E);
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(213,183,126,.3);
+}
+/* افکت لوکس کارت‌های پیشنهاد */
+.profile-offers .offer-card{
+  transition:all .3s ease;
+}
+
+.profile-offers .offer-card:hover{
+  transform:translateY(-5px);
+  border-color:#D5B77E;
+  box-shadow:0 12px 25px rgba(213,183,126,.18);
+}
+/* درخشش عنوان کارت پیشنهاد */
+.profile-offers .offer-card:hover strong{
+  color:#E5D1A9 !important;
+  text-shadow:0 0 8px rgba(213,183,126,.35);
+  transition:all .3s ease;
+}
+/* بهینه‌سازی پنجره پیشنهاد برای موبایل */
+@media (max-width:480px){
+
+  .offer-modal{
+    padding:12px;
+  }
+
+  .offer-modal-content{
+    width:100%;
+    max-width:100%;
+    max-height:85vh;
+    overflow-y:auto;
+    padding:35px 20px;
+  }
+
+  .offer-modal-content h3{
+    font-size:20px;
+  }
+
+  .offer-modal-content p{
+    font-size:14px;
+    line-height:2.1;
+  }
+
+  .offer-modal-note{
+    font-size:12px;
+  }
+}
+/* فاصله‌گذاری کارت‌های پیشنهاد در موبایل */
+@media (max-width:480px){
+
+  .profile-offers{
+    padding:18px 14px;
+  }
+
+  .profile-offers .offer-card{
+    margin-bottom:14px;
+    padding:18px 15px;
+    border-radius:12px;
+  }
+
+  .profile-offers .offers-heading{
+    margin-bottom:20px;
+  }
+}
+/* بهینه‌سازی دکمه پیشنهاد در موبایل */
+@media (max-width:480px){
+
+  .profile-offers .offer-detail-btn{
+    min-height:42px;
+    min-width:125px;
+    padding:10px 20px;
+    font-size:12px;
+  }
+}
         </style>
       </head>
       <body>
