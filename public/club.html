@@ -1461,14 +1461,14 @@ document.getElementById("profileMemberDate").textContent = today;
               break-after:auto;
             }
           }
-          
+   
 /* پنجره جزئیات پیشنهادهای مهرآئین */
 .offer-modal{
   display:none;
   position:fixed;
   inset:0;
-  z-index:9999;
-  background:#191511c9;
+  z-index:99999;
+  background:rgba(20,14,9,.92);
   align-items:center;
   justify-content:center;
   padding:20px;
@@ -1478,18 +1478,16 @@ document.getElementById("profileMemberDate").textContent = today;
   display:flex;
 }
 
-
 .offer-modal-content{
   position:relative;
   width:100%;
   max-width:430px;
   padding:40px 28px;
   text-align:center;
-  background:linear-gradient(145deg,#493827,#30251d);
-  border:1px solid #c5a36a;
+  background:#30251d !important;
+  border:2px solid #d5b77e;
   border-radius:15px;
-  box-shadow:0 25px 70px #0007;
-  animation:offerAppear .3s ease;
+  box-shadow:0 25px 70px #0009;
 }
 
 .offer-modal-close{
@@ -1498,54 +1496,60 @@ document.getElementById("profileMemberDate").textContent = today;
   left:15px;
   border:none;
   background:none;
-  color:#e4c58e;
+  color:#ffdf9e !important;
   font-size:28px;
+  font-weight:bold;
   cursor:pointer;
 }
 
 .offer-modal-label{
-  color:#e4c58e;
-  font-size:10px;
+  color:#ffdf9e !important;
+  font-size:12px;
+  font-weight:900;
   letter-spacing:2px;
-  font-weight:bold;
 }
 
 .offer-modal-content h3{
-  color:#f5e8d1;
+  color:#ffe8bd !important;
   font-size:22px;
+  font-weight:900;
   margin:20px 0;
+  opacity:1 !important;
 }
 
 .offer-modal-content p{
-  color:#fff1dc;
-  font-size:14px;
+  color:#ffffff !important;
+  font-size:15px;
+  font-weight:700;
   line-height:2.3;
+  opacity:1 !important;
 }
 
 .offer-modal-note{
   margin:24px 0;
   padding:15px;
-  background:#5a4632;
-  border:1px solid #b9965b;
-  color:#f5dfb8;
+  background:#493827 !important;
+  border:1px solid #d5b77e;
+  color:#ffffff !important;
   border-radius:9px;
-  font-size:12px;
+  font-size:13px;
+  font-weight:800;
   line-height:2.2;
+  opacity:1 !important;
 }
 
 .offer-modal-confirm{
   width:100%;
   padding:13px;
-  border:1px solid #d5b77e;
+  border:1px solid #e8cb91;
   border-radius:8px;
-  background:linear-gradient(120deg,#d5b77e,#98713c);
-  color:#30251d;
+  background:#e2c184 !important;
+  color:#211912 !important;
   font-family:inherit;
-  font-size:13px;
-  font-weight:bold;
+  font-size:14px;
+  font-weight:900;
   cursor:pointer;
 }
-
 
 .offer-detail-btn{
   margin-top:10px;
@@ -1591,74 +1595,8 @@ document.getElementById("profileMemberDate").textContent = today;
   border-color:#493827;
   box-shadow:0 7px 18px #49382720;
 }
-/* اصلاح اجباری رنگ پنجره پیشنهادهای اختصاصی */
-#offerDetailModal .offer-modal-content{
-  background:linear-gradient(145deg,#493827,#30251d) !important;
-  border:1px solid #d5b77e !important;
-}
+       
 
-#offerDetailModal .offer-modal-label{
-  color:#e4c58e !important;
-}
-
-#offerDetailModal .offer-modal-content h3{
-  color:#f5e8d1 !important;
-}
-
-#offerDetailModal .offer-modal-content p{
-  color:#ffffff !important;
-  font-size:14px !important;
-  line-height:2.3 !important;
-}
-
-#offerDetailModal .offer-modal-note{
-  background:#5a4632 !important;
-  color:#fff0d2 !important;
-  border:1px solid #d5b77e !important;
-}
-
-#offerDetailModal .offer-modal-close{
-  color:#e4c58e !important;
-}
-/* بازطراحی کامل پنجره پیشنهادهای مهرآئین */
-
-#offerDetailModal.show{
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  background:rgba(20,14,9,0.88) !important;
-  z-index:99999 !important;
-}
-
-#offerDetailModal .offer-modal-content{
-  background:#30251d !important;
-  color:#fff1dc !important;
-  border:2px solid #c5a36a !important;
-  box-shadow:0 20px 70px rgba(0,0,0,.65) !important;
-}
-
-#offerDetailModal .offer-modal-label{
-  color:#e4c58e !important;
-}
-
-#offerDetailModal h3{
-  color:#f5dfb8 !important;
-}
-
-#offerDetailModal p{
-  color:#ffffff !important;
-}
-
-#offerDetailModal .offer-modal-note{
-  background:#493827 !important;
-  color:#ffe7bd !important;
-  border:1px solid #d5b77e !important;
-}
-
-#offerDetailModal .offer-modal-confirm{
-  background:#d5b77e !important;
-  color:#30251d !important;
-}
         </style>
       </head>
       <body>
