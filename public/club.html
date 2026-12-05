@@ -848,6 +848,154 @@ footer{
     background:white;
   }
 }
+  /* ساختار اصلی پنجره جزئیات پیشنهادها */
+
+.offer-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:rgba(20,14,9,.92);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.offer-modal.show{
+  display:flex;
+}
+
+.offer-modal-content{
+  position:relative;
+  width:100%;
+  max-width:430px;
+  padding:40px 28px;
+  text-align:center;
+  background:#30251d;
+  border:2px solid #d5b77e;
+  border-radius:15px;
+  box-shadow:0 25px 70px #0009;
+}
+
+.offer-modal-close{
+  position:absolute;
+  top:12px;
+  left:15px;
+  border:none;
+  background:none;
+  color:#ffdf9e;
+  font-size:28px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.offer-modal-label{
+  color:#FFD700;
+  font-size:12px;
+  font-weight:900;
+}
+
+.offer-modal-content h3{
+  color:#FFD700;
+  font-size:22px;
+  margin:20px 0;
+}
+
+.offer-modal-content p{
+  color:#fff;
+  font-size:15px;
+  font-weight:700;
+  line-height:2.3;
+}
+
+.offer-modal-note{
+  margin:24px 0;
+  padding:15px;
+  background:#493827;
+  border:1px solid #d5b77e;
+  color:#FFD700;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:800;
+  line-height:2.2;
+}
+
+.offer-modal-confirm{
+  width:100%;
+  padding:13px;
+  border:1px solid #e8cb91;
+  border-radius:8px;
+  background:#e2c184;
+  color:#211912;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:900;
+  cursor:pointer;
+}
+  /* اصلاح نهایی خوانایی پیشنهادهای مهرآئین */
+
+.profile-offers .offers-heading span{
+  color:#FFD700 !important;
+  font-weight:900 !important;
+}
+
+.profile-offers .offers-heading h3{
+  color:#FFE2A3 !important;
+  font-weight:900 !important;
+}
+
+.profile-offers .offers-heading p{
+  color:#FFFFFF !important;
+  font-weight:700 !important;
+}
+
+.profile-offers .offer-card strong{
+  color:#FFD700 !important;
+  font-weight:900 !important;
+}
+
+.profile-offers .offer-card p{
+  color:#FFFFFF !important;
+  font-weight:700 !important;
+}
+
+.profile-offers .offer-label{
+  color:#FFD700 !important;
+  border-color:#FFD700 !important;
+  font-weight:900 !important;
+}
+
+.profile-offers .offer-detail-btn{
+  color:#FFD700 !important;
+  border-color:#FFD700 !important;
+  font-weight:900 !important;
+}
+
+/* پنجره جزئیات پیشنهاد */
+
+#offerDetailModal .offer-modal-content{
+  background:#30251d !important;
+}
+
+#offerDetailModal .offer-modal-label{
+  color:#FFD700 !important;
+  opacity:1 !important;
+}
+
+#offerDetailModal h3{
+  color:#FFD700 !important;
+  opacity:1 !important;
+}
+
+#offerDetailModal p{
+  color:#FFFFFF !important;
+  opacity:1 !important;
+}
+
+#offerDetailModal .offer-modal-note{
+  color:#FFD700 !important;
+  opacity:1 !important;
+}
 </style>
 </head>
 
@@ -1462,229 +1610,7 @@ document.getElementById("profileMemberDate").textContent = today;
             }
           }
    
-/* پنجره جزئیات پیشنهادهای مهرآئین */
-.offer-modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:99999;
-  background:rgba(20,14,9,.92);
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
 
-.offer-modal.show{
-  display:flex;
-}
-
-.offer-modal-content{
-  position:relative;
-  width:100%;
-  max-width:430px;
-  padding:40px 28px;
-  text-align:center;
-  background:#30251d !important;
-  border:2px solid #d5b77e;
-  border-radius:15px;
-  box-shadow:0 25px 70px #0009;
-}
-
-.offer-modal-close{
-  position:absolute;
-  top:12px;
-  left:15px;
-  border:none;
-  background:none;
-  color:#ffdf9e !important;
-  font-size:28px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.offer-modal-label{
-  color:#ffdf9e !important;
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-
-.offer-modal-content h3{
-  color:#ffe8bd !important;
-  font-size:22px;
-  font-weight:900;
-  margin:20px 0;
-  opacity:1 !important;
-}
-
-.offer-modal-content p{
-  color:#ffffff !important;
-  font-size:15px;
-  font-weight:700;
-  line-height:2.3;
-  opacity:1 !important;
-}
-
-.offer-modal-note{
-  margin:24px 0;
-  padding:15px;
-  background:#493827 !important;
-  border:1px solid #d5b77e;
-  color:#ffffff !important;
-  border-radius:9px;
-  font-size:13px;
-  font-weight:800;
-  line-height:2.2;
-  opacity:1 !important;
-}
-
-.offer-modal-confirm{
-  width:100%;
-  padding:13px;
-  border:1px solid #e8cb91;
-  border-radius:8px;
-  background:#e2c184 !important;
-  color:#211912 !important;
-  font-family:inherit;
-  font-size:14px;
-  font-weight:900;
-  cursor:pointer;
-}
-
-.offer-detail-btn{
-  margin-top:10px;
-  padding:7px 13px;
-  border:1px solid #b9965b;
-  border-radius:20px;
-  background:transparent;
-  color:#e4c58e;
-  font-family:inherit;
-  font-size:10px;
-  cursor:pointer;
-}
-
-.offer-detail-btn:hover{
-  background:#98713c;
-  color:white;
-}
-
-/* دکمه خروج از پروفایل */
-.profile-exit{
-  text-align:center;
-  margin-top:28px;
-  padding-top:20px;
-  border-top:1px solid #e5d7bf;
-}
-
-#exitProfileBtn{
-  min-width:190px;
-  padding:12px 25px;
-  background:transparent;
-  border:1px solid #98713c;
-  border-radius:30px;
-  color:#98713c;
-  font-family:inherit;
-  font-size:12px;
-  cursor:pointer;
-  transition:all .3s ease;
-}
-
-#exitProfileBtn:hover{
-  background:#493827;
-  color:#f5e8d1;
-  border-color:#493827;
-  box-shadow:0 7px 18px #49382720;
-}
-   /* افزایش خوانایی بخش پیشنهادهای اختصاصی */
-
-.profile-offers,
-.profile-offers *{
-  opacity:1 !important;
-}
-
-.offers-heading span{
-  color:#ffe0a3 !important;
-  font-weight:900 !important;
-}
-
-.offers-heading h3{
-  color:#fff0d0 !important;
-  font-weight:900 !important;
-}
-
-.offers-heading p{
-  color:#ffffff !important;
-  font-weight:600 !important;
-}
-
-.offer-card strong{
-  color:#fff0d0 !important;
-  font-weight:900 !important;
-}
-
-.offer-card p{
-  color:#ffffff !important;
-  font-weight:600 !important;
-}
-
-.offer-label{
-  color:#ffe0a3 !important;
-  border-color:#d5b77e !important;
-  font-weight:800 !important;
-}
-
-.offer-detail-btn{
-  color:#fff0d0 !important;
-  border-color:#e4c58e !important;
-  font-weight:800 !important;
-}
-
-/* وضوح نوشته‌های پنجره جزئیات */
-#offerDetailModal,
-#offerDetailModal *{
-  opacity:1 !important;
-}
-
-#offerDetailModal .offer-modal-content h3{
-  color:#fff0d0 !important;
-  font-weight:900 !important;
-}
-
-#offerDetailModal .offer-modal-content p{
-  color:#ffffff !important;
-  font-weight:700 !important;
-}
-
-#offerDetailModal .offer-modal-note{
-  color:#ffffff !important;
-  font-weight:800 !important;
-}   
-/* طلایی پررنگ برای متن پنجره پیشنهادهای مهرآئین */
-
-#offerDetailModal .offer-modal-label{
-  color:#FFD700 !important;
-  font-weight:900 !important;
-  opacity:1 !important;
-  text-shadow:0 0 5px rgba(255,215,0,.25);
-}
-
-#offerDetailModal .offer-modal-content h3{
-  color:#FFD700 !important;
-  font-weight:900 !important;
-  opacity:1 !important;
-}
-
-#offerDetailModal .offer-modal-content p{
-  color:#FFE2A3 !important;
-  font-weight:700 !important;
-  opacity:1 !important;
-}
-
-#offerDetailModal .offer-modal-note{
-  color:#FFD700 !important;
-  font-weight:800 !important;
-  opacity:1 !important;
-}
         </style>
       </head>
       <body>
