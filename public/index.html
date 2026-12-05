@@ -439,7 +439,7 @@ footer{
 .review-track{
   display:flex;
   width:max-content;
-  gap:18px;
+   gap:0;
   direction:ltr;
   animation:reviewScroll 65s linear infinite;
 }
@@ -452,6 +452,7 @@ footer{
   display:flex;
   flex-shrink:0;
   gap:18px;
+  padding-left:18px;
 }
 
 .review-card{
@@ -961,5 +962,18 @@ footer{
   <a href="https://wa.me/989338399016?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AF%D8%B1%DB%8C%D8%A7%D9%81%D8%AA%20%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D9%85%D9%87%D8%B1%D8%A2%D8%A6%DB%8C%D9%86%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85."
      target="_blank" rel="noopener">واتساپ</a>
 </div>  
+  <script>
+  const reviewTrack = document.querySelector(".review-track");
+  const originalReviewGroup = reviewTrack?.querySelector(".review-group");
+
+  if (reviewTrack && originalReviewGroup) {
+    const duplicateReviewGroup = originalReviewGroup.cloneNode(true);
+
+    duplicateReviewGroup.setAttribute("aria-hidden", "true");
+    duplicateReviewGroup.dataset.reviewClone = "true";
+
+    reviewTrack.appendChild(duplicateReviewGroup);
+  }
+</script>
 </body>
 </html>
