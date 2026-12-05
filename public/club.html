@@ -966,12 +966,23 @@ ctx.scale(856 / 1200, 540 / 700);
   bg.addColorStop(.55,"#302319");
   bg.addColorStop(1,"#191511");
 
-  ctx.fillStyle = bg;
-  ctx.fillRect(0,0,1200,700);
+ ctx.save();
 
-  ctx.strokeStyle = "#c6a66b";
-  ctx.lineWidth = 4;
-  ctx.strokeRect(25,25,1150,650);
+ctx.beginPath();
+ctx.roundRect(0, 0, 1200, 700, 45);
+ctx.clip();
+
+ctx.fillStyle = bg;
+ctx.fillRect(0, 0, 1200, 700);
+
+ctx.strokeStyle = "#c6a66b";
+ctx.lineWidth = 5;
+
+ctx.beginPath();
+ctx.roundRect(25, 25, 1150, 650, 35);
+ctx.stroke();
+
+ctx.restore();;
 
   ctx.textAlign = "center";
 
