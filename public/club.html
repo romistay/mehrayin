@@ -478,6 +478,124 @@ footer{
   font-size:12px;
 }
 
+.member-profile-panel{
+  margin:28px auto 10px;
+  padding:30px;
+  background:linear-gradient(145deg,#fffdf8,#f1e7d5);
+  border:1px solid #d8bd8c;
+  box-shadow:0 12px 35px rgba(73,56,39,.08);
+  position:relative;
+  overflow:hidden;
+}
+
+.member-profile-panel:before{
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  left:0;
+  height:4px;
+  background:linear-gradient(90deg,#8b6535,#d8b46e,#8b6535);
+}
+
+.profile-welcome{
+  text-align:center;
+  padding:12px 0 25px;
+  border-bottom:1px solid #e5d7bf;
+}
+
+.profile-label{
+  color:#98713c;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+.profile-welcome h2{
+  color:#493827;
+  font-size:23px;
+  margin:14px 0 8px;
+}
+
+.profile-welcome h2 span{
+  color:#98713c;
+}
+
+.profile-welcome p{
+  color:#887965;
+  font-size:13px;
+}
+
+.profile-status{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin:24px 0;
+}
+
+.profile-status div{
+  background:#fff;
+  border:1px solid #e8dcc8;
+  padding:20px 12px;
+  text-align:center;
+}
+
+.profile-status span{
+  display:block;
+  color:#99866c;
+  font-size:12px;
+  margin-bottom:9px;
+}
+
+.profile-status strong{
+  color:#98713c;
+  font-size:20px;
+}
+
+.profile-benefits{
+  background:#493827;
+  color:#f5ead7;
+  padding:22px;
+}
+
+.profile-benefits h3{
+  color:#e4c58e;
+  font-size:16px;
+  margin:0 0 18px;
+}
+
+.profile-benefits div{
+  padding:8px 0;
+  font-size:13px;
+  border-bottom:1px solid #ffffff18;
+}
+
+.profile-footer{
+  text-align:center;
+  color:#98713c;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:22px;
+}
+
+@media(max-width:560px){
+  .member-profile-panel{
+    padding:20px 14px;
+  }
+
+  .profile-welcome h2{
+    font-size:19px;
+  }
+
+  .profile-status{
+    gap:8px;
+  }
+
+  .profile-status strong{
+    font-size:16px;
+  }
+}
+
 @media(max-width:850px){
   .levels{
     grid-template-columns:repeat(2,1fr);
@@ -672,6 +790,37 @@ footer{
       </div>
     </div>
   </div>
+
+    <div class="member-profile-panel">
+      <div class="profile-welcome">
+        <span class="profile-label">MEHRAYIN PRIVATE EXPERIENCE</span>
+        <h2>خوش آمدید، <span id="profileMemberName">عضو ارزشمند مهرآئین</span></h2>
+        <p>حضور شما، ارزشمندترین بخش خانواده مهرآئین است.</p>
+      </div>
+
+      <div class="profile-status">
+        <div>
+          <span>سطح اختصاصی شما</span>
+          <strong id="profileMemberLevel">GOLD</strong>
+        </div>
+        <div>
+          <span>اعتبار وفاداری</span>
+          <strong id="profileMemberPoints">۲۵۰۰ امتیاز</strong>
+        </div>
+      </div>
+
+      <div class="profile-benefits">
+        <h3>مزایای همراهی با مهرآئین</h3>
+        <div>✦ پیشنهادهای اختصاصی</div>
+        <div>✦ اولویت در خدمات ویژه</div>
+        <div>✦ هدایای مناسبتی</div>
+        <div>✦ تجربه‌ای متفاوت از میزبانی</div>
+      </div>
+
+      <div class="profile-footer">
+        MEHRAYIN · WITH LOVE & RESPECT
+      </div>
+    </div>
 
   <div id="memberCard" class="member-card">
 
@@ -869,6 +1018,16 @@ footer{
 
     document.getElementById("dashboardPoints").textContent =
   points.toLocaleString("fa-IR");
+
+    // اتصال اطلاعات به پروفایل اختصاصی
+    document.getElementById("profileMemberName").textContent = name;
+
+    document.getElementById("profileMemberLevel").textContent = level;
+
+    document.getElementById("profileMemberPoints").textContent =
+      points.toLocaleString("fa-IR") + " امتیاز";
+
+    document.querySelector(".member-profile-panel").style.display = "block";
 
     card.style.display = "block";
 
