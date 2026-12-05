@@ -632,6 +632,38 @@ footer{
   box-shadow:0 14px 30px #8b704025;
   border-color:#c6a66b;
 }
+ .member-card-qr{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  width:fit-content;
+  margin:18px auto;
+  padding:10px;
+  background:#fff;
+  border:1px solid #d6bd91;
+  border-radius:10px;
+  box-shadow:0 5px 15px #30251d18;
+}
+
+.member-card-qr span{
+  color:#98713c;
+  font-size:9px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+#qrCode{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+#qrCode img,
+#qrCode canvas{
+  display:block;
+  max-width:100%;
+}
 </style>
 </head>
 <body>
@@ -759,6 +791,10 @@ footer{
 </div>
  <div class="member-card-bottom">همراهی با مهر و احترام</div>
 <div class="member-card-date" id="memberDate"></div>
+ <div class="member-card-qr" id="memberQR">
+  <div id="qrCode"></div>
+  <span>MEMBER QR</span>
+</div>
  <button type="button" id="downloadCardBtn">
   دریافت تصویر کارت عضویت
  </button>
@@ -839,6 +875,7 @@ footer{
 
 </main>
 ```
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 document.getElementById("demoForm").addEventListener("submit",function(e){
  e.preventDefault();
@@ -856,6 +893,17 @@ document.getElementById("memberDate").textContent =
 const memberNumber = "MH-" + Math.floor(100000 + Math.random() * 900000);
 
 document.getElementById("memberNumber").textContent=memberNumber;
+ const qrContainer = document.getElementById("qrCode");
+qrContainer.innerHTML = "";
+
+new QRCode(qrContainer, {
+  text: "MEHRAYIN-MEMBER:" + memberNumber,
+  width: 90,
+  height: 90,
+  colorDark: "#493827",
+  colorLight: "#ffffff",
+  correctLevel: QRCode.CorrectLevel.H
+});
 document.getElementById("dashboardMemberName").textContent=name;
 
 document.getElementById("dashboardMemberNumber").textContent=memberNumber;
@@ -881,81 +929,107 @@ card.style.display="block";
   block:"center"
  });
 });
- document.getElementById("downloadCardBtn").addEventListener("click",function(){
 
- const name=document.getElementById("cardName").textContent;
+document.getElementById("downloadCardBtn").addEventListener("click", async function(){
 
- const canvas=document.createElement("canvas");
- canvas.width=1200;
- canvas.height=700;
+ const name = document.getElementById("cardName").textContent;
+ const memberNumber = document.getElementById("memberNumber").textContent;
+ const today = document.getElementById("memberDate").textContent;
 
- const ctx=canvas.getContext("2d");
+ const qrCanvas = document.querySelector("#qrCode canvas");
+ const qrImage = document.querySelector("#qrCode img");
 
- const bg=ctx.createLinearGradient(0,0,1200,700);
+ let qrSource = qrCanvas || qrImage;
+
+ if (!qrSource) {
+   alert("ابتدا کارت عضویت را دوباره ایجاد کنید تا QR ساخته شود.");
+   return;
+ }
+
+ const canvas = document.createElement("canvas");
+ canvas.width = 1200;
+ canvas.height = 700;
+
+ const ctx = canvas.getContext("2d");
+
+ const bg = ctx.createLinearGradient(0,0,1200,700);
  bg.addColorStop(0,"#624a2e");
  bg.addColorStop(.55,"#302319");
  bg.addColorStop(1,"#191511");
 
- ctx.fillStyle=bg;
+ ctx.fillStyle = bg;
  ctx.fillRect(0,0,1200,700);
 
- ctx.strokeStyle="#c6a66b";
- ctx.lineWidth=4;
+ ctx.strokeStyle = "#c6a66b";
+ ctx.lineWidth = 4;
  ctx.strokeRect(25,25,1150,650);
 
- ctx.strokeStyle="#c6a66b70";
- ctx.lineWidth=1;
+ ctx.strokeStyle = "#c6a66b70";
+ ctx.lineWidth = 1;
  ctx.strokeRect(42,42,1116,616);
 
- ctx.textAlign="center";
- ctx.direction="ltr";
+ ctx.textAlign = "center";
+ ctx.direction = "ltr";
 
- ctx.fillStyle="#d9bd82";
- ctx.font="26px Arial";
- ctx.fillText("MEHRAYIN EXCLUSIVE CLUB",600,125);
+ ctx.fillStyle = "#d9bd82";
+ ctx.font = "26px Arial";
+ ctx.fillText("MEHRAYIN EXCLUSIVE CLUB",600,100);
 
- ctx.fillStyle="#e7cc96";
- ctx.font="55px Arial";
- ctx.fillText("✦",600,220);
+ ctx.fillStyle = "#e7cc96";
+ ctx.font = "55px Arial";
+ ctx.fillText("✦",600,175);
 
- ctx.direction="rtl";
- ctx.fillStyle="#f0d7a5";
- ctx.font="bold 48px Vazirmatn, Arial";
- ctx.fillText("باشگاه مشتریان مهرآئین",600,320);
+ ctx.direction = "rtl";
+ ctx.fillStyle = "#f0d7a5";
+ ctx.font = "bold 48px Vazirmatn, Arial";
+ ctx.fillText("باشگاه مشتریان مهرآئین",600,260);
 
- ctx.fillStyle="#d8c8ae";
- ctx.font="30px Vazirmatn, Arial";
- ctx.fillText("عضو ارزشمند خانواده مهرآئین",600,390);
+ ctx.fillStyle = "#d8c8ae";
+ ctx.font = "30px Vazirmatn, Arial";
+ ctx.fillText("عضو ارزشمند خانواده مهرآئین",600,320);
 
- ctx.strokeStyle="#b89559";
- ctx.beginPath();
- ctx.moveTo(250,435);
- ctx.lineTo(950,435);
- ctx.stroke();
+ ctx.fillStyle = "#fff1d2";
+ ctx.font = "bold 42px Vazirmatn, Arial";
+ ctx.fillText(name,600,405);
 
- ctx.fillStyle="#fff1d2";
- ctx.font="bold 42px Vazirmatn, Arial";
- ctx.fillText(name,600,510);
+ ctx.direction = "ltr";
+ ctx.fillStyle = "#d9bd82";
+ ctx.font = "22px Arial";
+ ctx.fillText("MEMBER · MEHRAYIN",600,460);
 
- ctx.direction="ltr";
- ctx.fillStyle="#d9bd82";
- ctx.font="22px Arial";
- ctx.fillText("MEMBER · MEHRAYIN",600,590);
-ctx.direction="ltr";
-ctx.fillStyle="#f0d7a5";
-ctx.font="bold 25px Arial";
-ctx.fillText(
- document.getElementById("memberNumber").textContent,
- 600,
- 625
-);
- ctx.direction="rtl";
- ctx.fillText("همراهی با مهر و احترام",600,635);
+ ctx.fillStyle = "#f0d7a5";
+ ctx.font = "bold 25px Arial";
+ ctx.fillText(memberNumber,600,500);
 
- const link=document.createElement("a");
- link.download="Mehrayin-Membership.png";
- link.href=canvas.toDataURL("image/png");
- link.click();
+ ctx.direction = "rtl";
+ ctx.fillStyle = "#d9bd82";
+ ctx.font = "22px Vazirmatn, Arial";
+ ctx.fillText(today,600,550);
+
+ ctx.fillStyle = "#fff1d2";
+ ctx.font = "25px Vazirmatn, Arial";
+ ctx.fillText("همراهی با مهر و احترام",600,620);
+
+ // افزودن QR Code به تصویر کارت
+ const qrData = qrSource.toDataURL ?
+   qrSource.toDataURL("image/png") :
+   qrSource.src;
+
+ const qr = new Image();
+
+ qr.onload = function(){
+   ctx.fillStyle = "#ffffff";
+   ctx.fillRect(930,520,150,150);
+   ctx.drawImage(qr,940,530,130,130);
+
+   const link = document.createElement("a");
+   link.download = "Mehrayin-Membership.png";
+   link.href = canvas.toDataURL("image/png");
+   link.click();
+ };
+
+ qr.src = qrData;
+
 });
 </script>
 </body>
