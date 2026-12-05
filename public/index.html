@@ -47,20 +47,67 @@ main{
   padding:35px 22px 65px;
 }
 
-.hero{
-  min-height:560px;
+.hero-image{
+  min-height:380px;
   border-radius:26px;
-  padding:85px 8%;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:flex-start;
+  padding:0;
+  display:block;
   background:
-    linear-gradient(90deg,rgba(23,18,15,.88),rgba(23,18,15,.35)),
-    url('./Mehrayin_ Elegance in Every Detail.png') center/cover;
+    url('./Mehrayin_ Elegance in Every Detail.png') center/cover no-repeat;
   box-shadow:0 20px 50px #392a1b22;
+  margin-bottom:30px;
+}
+.hero-content{
+  text-align:center;
+  padding:35px 25px 45px;
+  margin-bottom:35px;
+  background:linear-gradient(145deg,#fffaf0,#f3e8d5);
+  border:1px solid #c5a15b;
+  border-radius:26px;
+  box-shadow:0 12px 35px rgba(65,45,20,.10);
 }
 
+.hero-content h1{
+  color:#735432;
+  max-width:850px;
+  margin:0 auto 15px;
+}
+
+.hero-content p{
+  color:#716457;
+  max-width:750px;
+  margin:0 auto;
+}
+  .hero-buttons{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+
+.hero-buttons .btn{
+  margin-top:0;
+  min-width:210px;
+  text-align:center;
+}
+
+.hero-buttons .btn:last-child{
+  background:linear-gradient(135deg,#23865a,#176b46);
+  color:#fff;
+}
+
+@media(max-width:600px){
+  .hero-buttons{
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .hero-buttons .btn{
+    width:100%;
+  }
+}
 .eyebrow{
   color:#e4c78d;
   font-size:15px;
@@ -542,16 +589,16 @@ footer{
 
 <main>
 
-  <section class="hero">
-    <span class="eyebrow">وقار در اجرا، ظرافت در جزئیات</span>
+ <section class="hero-image"></section>
 
+<section class="hero-content">
     <h1>مهرآئین؛ امضای احترام در لحظه‌های ماندگار</h1>
 
     <p>
      از برگزاری مجالس ترحیم و خدمات پذیرایی تا میزآرایی و تشریفات اختصاصی؛
 هر جزئیات با نهایت دقت، سلیقه و احترام، در شأن شما و عزیزانتان.
     </p>
-
+<div class="hero-buttons">
   <a class="btn" href="/request.html">
   درخواست خدمات
 </a>
@@ -560,6 +607,7 @@ footer{
    target="_blank" rel="noopener">
   مشاوره در واتساپ
 </a>
+</div>  
 </section>
 
   <section class="intro">
