@@ -366,7 +366,54 @@ app.post("/api/karbala/registrations", async (req, res) => {
     });
   }
 });
+// پیگیری عمومی ثبت‌نام کربلا با کد رهگیری
+const karbalaTrackLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false
+});
 
+app.get("/api/karbala/track/:trackingCode", karbalaTrackLimiter, async (req, res) => {
+  try {
+    await karbalaTableReady;
+
+    const trackingCode = String(req.params.trackingCode || "")
+      .trim()
+      .toUpperCase();
+
+    if (!/^KRB-[A-Z0-9]+-[A-F0-9]{6}$/.test(trackingCode)) {
+      return res.status(404).json({
+        error: "درخواستی با این کد پیگیری پیدا نشد."
+      });
+    }
+
+    const result = await pool.query(
+      `SELECT tracking_code, status, travel_type,
+              desired_time, people, created_at
+       FROM karbala_registrations
+       WHERE tracking_code = $1
+       LIMIT 1`,
+      [trackingCode]
+    );
+
+    if (!result.rowCount) {
+      return res.status(404).json({
+        error: "درخواستی با این کد پیگیری پیدا نشد."
+      });
+    }
+
+    res.json({
+      ok: true,
+      registration: result.rows[0]
+    });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({
+      error: "پیگیری درخواست فعلاً امکان‌پذیر نیست."
+    });
+  }
+});
 // مشاهده ثبت‌نام‌های کربلا توسط مدیر
 app.get("/api/admin/karbala/registrations", requireAdmin, async (req, res) => {
   try {
