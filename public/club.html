@@ -930,107 +930,99 @@ card.style.display="block";
  });
 });
 
-document.getElementById("downloadCardBtn").addEventListener("click", async function(){
 
- const name = document.getElementById("cardName").textContent;
- const memberNumber = document.getElementById("memberNumber").textContent;
- const today = document.getElementById("memberDate").textContent;
+document.getElementById("downloadCardBtn").addEventListener("click", function(){
 
- const qrCanvas = document.querySelector("#qrCode canvas");
- const qrImage = document.querySelector("#qrCode img");
+  const qrCanvas = document.querySelector("#qrCode canvas");
+  const qrImage = document.querySelector("#qrCode img");
 
- let qrSource = qrCanvas || qrImage;
+  const qrSource = qrCanvas || qrImage;
 
- if (!qrSource) {
-   alert("ابتدا کارت عضویت را دوباره ایجاد کنید تا QR ساخته شود.");
-   return;
- }
+  if (!qrSource) {
+    alert("ابتدا کارت عضویت را ایجاد کنید.");
+    return;
+  }
 
- const canvas = document.createElement("canvas");
- canvas.width = 1200;
- canvas.height = 700;
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 700;
 
- const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d");
 
- const bg = ctx.createLinearGradient(0,0,1200,700);
- bg.addColorStop(0,"#624a2e");
- bg.addColorStop(.55,"#302319");
- bg.addColorStop(1,"#191511");
+  const bg = ctx.createLinearGradient(0,0,1200,700);
+  bg.addColorStop(0,"#624a2e");
+  bg.addColorStop(.55,"#302319");
+  bg.addColorStop(1,"#191511");
 
- ctx.fillStyle = bg;
- ctx.fillRect(0,0,1200,700);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0,0,1200,700);
 
- ctx.strokeStyle = "#c6a66b";
- ctx.lineWidth = 4;
- ctx.strokeRect(25,25,1150,650);
+  ctx.strokeStyle = "#c6a66b";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(25,25,1150,650);
 
- ctx.strokeStyle = "#c6a66b70";
- ctx.lineWidth = 1;
- ctx.strokeRect(42,42,1116,616);
+  ctx.textAlign = "center";
 
- ctx.textAlign = "center";
- ctx.direction = "ltr";
+  ctx.direction = "ltr";
+  ctx.fillStyle = "#d9bd82";
+  ctx.font = "26px Arial";
+  ctx.fillText("MEHRAYIN EXCLUSIVE CLUB",600,100);
 
- ctx.fillStyle = "#d9bd82";
- ctx.font = "26px Arial";
- ctx.fillText("MEHRAYIN EXCLUSIVE CLUB",600,100);
+  ctx.fillStyle = "#e7cc96";
+  ctx.font = "55px Arial";
+  ctx.fillText("✦",600,175);
 
- ctx.fillStyle = "#e7cc96";
- ctx.font = "55px Arial";
- ctx.fillText("✦",600,175);
+  ctx.direction = "rtl";
+  ctx.fillStyle = "#f0d7a5";
+  ctx.font = "bold 48px Vazirmatn, Arial";
+  ctx.fillText("باشگاه مشتریان مهرآئین",600,260);
 
- ctx.direction = "rtl";
- ctx.fillStyle = "#f0d7a5";
- ctx.font = "bold 48px Vazirmatn, Arial";
- ctx.fillText("باشگاه مشتریان مهرآئین",600,260);
+  ctx.fillStyle = "#d8c8ae";
+  ctx.font = "30px Vazirmatn, Arial";
+  ctx.fillText("عضو ارزشمند خانواده مهرآئین",600,320);
 
- ctx.fillStyle = "#d8c8ae";
- ctx.font = "30px Vazirmatn, Arial";
- ctx.fillText("عضو ارزشمند خانواده مهرآئین",600,320);
+  ctx.fillStyle = "#fff1d2";
+  ctx.font = "bold 42px Vazirmatn, Arial";
+  ctx.fillText(document.getElementById("cardName").textContent,600,405);
 
- ctx.fillStyle = "#fff1d2";
- ctx.font = "bold 42px Vazirmatn, Arial";
- ctx.fillText(name,600,405);
+  ctx.direction = "ltr";
+  ctx.fillStyle = "#d9bd82";
+  ctx.font = "22px Arial";
+  ctx.fillText("MEMBER · MEHRAYIN",600,460);
+  ctx.fillText(document.getElementById("memberNumber").textContent,600,500);
 
- ctx.direction = "ltr";
- ctx.fillStyle = "#d9bd82";
- ctx.font = "22px Arial";
- ctx.fillText("MEMBER · MEHRAYIN",600,460);
+  ctx.direction = "rtl";
+  ctx.fillStyle = "#d9bd82";
+  ctx.font = "22px Vazirmatn, Arial";
+  ctx.fillText(document.getElementById("memberDate").textContent,600,550);
 
- ctx.fillStyle = "#f0d7a5";
- ctx.font = "bold 25px Arial";
- ctx.fillText(memberNumber,600,500);
+  ctx.fillStyle = "#fff1d2";
+  ctx.font = "25px Vazirmatn, Arial";
+  ctx.fillText("همراهی با مهر و احترام",600,620);
 
- ctx.direction = "rtl";
- ctx.fillStyle = "#d9bd82";
- ctx.font = "22px Vazirmatn, Arial";
- ctx.fillText(today,600,550);
+  const qr = new Image();
 
- ctx.fillStyle = "#fff1d2";
- ctx.font = "25px Vazirmatn, Arial";
- ctx.fillText("همراهی با مهر و احترام",600,620);
+  qr.onload = function(){
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(930,520,150,150);
+    ctx.drawImage(qr,940,530,130,130);
 
- // افزودن QR Code به تصویر کارت
- const qrData = qrSource.toDataURL ?
-   qrSource.toDataURL("image/png") :
-   qrSource.src;
+    const link = document.createElement("a");
+    link.download = "Mehrayin-Membership.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
 
- const qr = new Image();
+  qr.onerror = function(){
+    alert("بارگذاری QR ناموفق بود. لطفاً دوباره کارت بسازید.");
+  };
 
- qr.onload = function(){
-   ctx.fillStyle = "#ffffff";
-   ctx.fillRect(930,520,150,150);
-   ctx.drawImage(qr,940,530,130,130);
-
-   const link = document.createElement("a");
-   link.download = "Mehrayin-Membership.png";
-   link.href = canvas.toDataURL("image/png");
-   link.click();
- };
-
- qr.src = qrData;
+  qr.src = qrSource.tagName === "CANVAS"
+    ? qrSource.toDataURL("image/png")
+    : qrSource.src;
 
 });
+
 </script>
 </body>
 </html>
