@@ -530,7 +530,7 @@ footer{
 
 .profile-status{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(3,1fr);
   gap:15px;
   margin:24px 0;
 }
@@ -876,32 +876,66 @@ footer{
         <p>حضور شما، ارزشمندترین بخش خانواده مهرآئین است.</p>
       </div>
 
-      <div class="profile-status">
-        <div>
-          <span>سطح اختصاصی شما</span>
-          <strong id="profileMemberLevel">GOLD</strong>
-        </div>
-        <div>
-          <div>
-  <span>تاریخ عضویت</span>
-  <strong id="profileMemberDate">---</strong>
+     
+<div class="profile-status">
+  <div>
+    <span>سطح اختصاصی شما</span>
+    <strong id="profileMemberLevel">GOLD</strong>
+  </div>
+
+  <div>
+    <span>تاریخ عضویت</span>
+    <strong id="profileMemberDate">---</strong>
+  </div>
+
+  <div>
+    <span>اعتبار وفاداری</span>
+    <strong id="profileMemberPoints">۲۵۰۰ امتیاز</strong>
+  </div>
 </div>
-          <span>اعتبار وفاداری</span>
-          <strong id="profileMemberPoints">۲۵۰۰ امتیاز</strong>
-        </div>
-      </div>
 
-      <div class="profile-benefits">
-        <h3>مزایای همراهی با مهرآئین</h3>
-        <div>✦ پیشنهادهای اختصاصی</div>
-        <div>✦ اولویت در خدمات ویژه</div>
-        <div>✦ هدایای مناسبتی</div>
-        <div>✦ تجربه‌ای متفاوت از میزبانی</div>
-      </div>
+<div class="profile-benefits">
+  <h3>مزایای همراهی با مهرآئین</h3>
+  <div>✦ پیشنهادهای اختصاصی</div>
+  <div>✦ اولویت در خدمات ویژه</div>
+  <div>✦ هدایای مناسبتی</div>
+  <div>✦ تجربه‌ای متفاوت از میزبانی</div>
+</div>
 
-      <div class="profile-footer">
-        MEHRAYIN · WITH LOVE & RESPECT
-      </div>
+<div class="profile-history">
+  <h3>سوابق و فعالیت‌های عضویت</h3>
+
+  <div class="history-item">
+    <span class="history-icon">✦</span>
+    <div>
+      <strong>عضویت در باشگاه مهرآئین</strong>
+      <p>ثبت نمایشی عضویت شما</p>
+    </div>
+    <span class="history-status">تکمیل‌شده</span>
+  </div>
+
+  <div class="history-item">
+    <span class="history-icon">◇</span>
+    <div>
+      <strong>دریافت امتیاز اولیه</strong>
+      <p>۲۵۰۰ امتیاز وفاداری نمایشی</p>
+    </div>
+    <span class="history-status">فعال</span>
+  </div>
+
+  <div class="history-item">
+    <span class="history-icon">♛</span>
+    <div>
+      <strong>سطح عضویت GOLD</strong>
+      <p>سطح اختصاصی نمایشی شما</p>
+    </div>
+    <span class="history-status">ویژه</span>
+  </div>
+</div>
+
+<div class="profile-footer">
+  MEHRAYIN · WITH LOVE & RESPECT
+</div>
     </div>
 
   <div id="memberCard" class="member-card">
