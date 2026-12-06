@@ -399,6 +399,26 @@ const $=s=>document.querySelector(s);
   }
 })();
 
+(function(){
+  const checkboxes=[
+    ...document.querySelectorAll('input[name="services"]')
+  ];
+
+  function updateServices(){
+    const selected=[...checkboxes].find(input=>input.checked);
+
+    checkboxes.forEach(input=>{
+      input.disabled=!!selected&&!input.checked;
+    });
+  }
+
+  checkboxes.forEach(input=>{
+    input.addEventListener("change",updateServices);
+  });
+
+  updateServices();
+})();
+
 function jalaliToGregorian(value){
   const digits=s=>String(s)
     .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
