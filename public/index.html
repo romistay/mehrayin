@@ -142,7 +142,11 @@ main{
     0 0 12px rgba(197,161,91,.18);
   transition:all .3s ease;
 }
-
+/* جلوه اختصاصی دکمه سبز */
+.hero-buttons .btn:last-child:hover{
+  background:linear-gradient(135deg,#2b9b6b,#176b46);
+  box-shadow:0 12px 28px rgba(35,134,90,.3);
+}
 .btn:hover{
   transform:translateY(-4px) scale(1.03);
   box-shadow:
@@ -588,6 +592,21 @@ footer{
   .hero-content p{font-size:14px;line-height:2}
   .hero-buttons{flex-direction:column;gap:12px}
   .hero-buttons .btn{width:100%;text-align:center}
+  /* بهینه‌سازی دکمه‌ها در موبایل */
+.hero-buttons .btn{
+  padding:15px 20px;
+  font-size:15px;
+  border-radius:16px;
+  min-height:50px;
+  box-sizing:border-box;
+  box-shadow:0 6px 16px rgba(80,55,20,.14);
+}
+
+.hero-buttons{
+  width:100%;
+  max-width:380px;
+  margin:22px auto 0;
+}
   .intro{padding-top:45px}
   .services{padding:40px 18px}
   .services-grid{grid-template-columns:1fr;gap:15px}
