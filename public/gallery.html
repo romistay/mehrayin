@@ -230,6 +230,64 @@ footer{
   .filter-btn{padding:10px 15px;font-size:12px}
   header{padding:42px 12px}
 }
+  
+/* چیدمان منظم تصاویر گالری مهرآئین */
+.gallery{
+  width:min(1200px,100%);
+  margin:24px auto 70px;
+  padding:0 22px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px;
+  align-items:stretch;
+}
+
+.photo{
+  overflow:hidden;
+  border-radius:17px;
+}
+
+.photo img{
+  display:block;
+  width:100%;
+  aspect-ratio:4 / 3;
+  height:auto;
+  object-fit:cover;
+  object-position:center;
+}
+
+.caption{
+  min-height:58px;
+  padding:14px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  line-height:1.9;
+}
+
+@media(max-width:850px){
+  .gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+    padding:0 15px;
+  }
+}
+
+@media(max-width:480px){
+  .gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    padding:0 10px;
+  }
+  .photo{border-radius:13px}
+  .caption{
+    min-height:54px;
+    padding:9px 6px;
+    font-size:12px;
+  }
+}
+
 </style>
 
 </head>
