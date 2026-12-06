@@ -19,7 +19,7 @@ header{
   background:linear-gradient(135deg,#30251d,#51402d);
   color:#f7e8c8;
   text-align:center;
-  padding:35px 15px;
+  padding:38px 15px;
   border-bottom:3px solid #c5a15b;
 }
 .brand{font-size:15px;margin-bottom:12px;color:#dfc58e}
@@ -35,37 +35,69 @@ header p{font-size:14px;color:#e8dcc5}
   text-decoration:none;
   font-size:13px;
 }
-.intro{
-  text-align:center;
-  padding:35px 15px 20px;
-}
+.intro{text-align:center;padding:32px 15px 15px}
 .intro h2{color:#8e6d3c;font-size:23px}
-.intro p{font-size:14px;color:#766b5c}
+.intro p{font-size:14px;color:#766b5c;line-height:2}
+
+.filters{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:15px;
+  max-width:1100px;
+  margin:auto;
+}
+.filter-btn{
+  border:1px solid #c5a15b;
+  background:#fffaf1;
+  color:#70532e;
+  padding:11px 20px;
+  border-radius:30px;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.25s;
+}
+.filter-btn:hover,
+.filter-btn.active{
+  background:linear-gradient(135deg,#9a7541,#c5a15b);
+  color:white;
+  box-shadow:0 5px 15px rgba(100,70,30,.18);
+}
+.category-title{
+  text-align:center;
+  color:#8e6d3c;
+  margin:25px 10px 12px;
+  font-size:20px;
+}
 .gallery{
   max-width:1150px;
-  margin:20px auto 55px;
+  margin:15px auto 55px;
   padding:0 18px;
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:18px;
 }
 .photo{
-  position:relative;
   overflow:hidden;
   border-radius:17px;
   background:#eee2cf;
   border:1px solid #d6bd8b;
   box-shadow:0 7px 22px rgba(60,40,20,.10);
   cursor:pointer;
+  transition:.3s;
 }
+.photo:hover{transform:translateY(-5px)}
 .photo img{
   display:block;
   width:100%;
   height:270px;
   object-fit:cover;
-  transition:transform .4s ease;
+  transition:transform .4s;
 }
-.photo:hover img{transform:scale(1.06)}
+.photo:hover img{transform:scale(1.05)}
 .caption{
   padding:13px;
   text-align:center;
@@ -73,16 +105,19 @@ header p{font-size:14px;color:#e8dcc5}
   color:#70532e;
   background:#fffaf1;
 }
+.photo.hidden{display:none}
+
 .lightbox{
   display:none;
   position:fixed;
   inset:0;
-  z-index:10;
-  background:rgba(20,15,10,.94);
+  z-index:20;
+  background:rgba(20,15,10,.95);
   align-items:center;
   justify-content:center;
   padding:20px;
 }
+.lightbox.show{display:flex}
 .lightbox img{
   max-width:95%;
   max-height:85vh;
@@ -91,11 +126,13 @@ header p{font-size:14px;color:#e8dcc5}
 }
 .close{
   position:absolute;
-  top:15px;
+  top:12px;
   left:22px;
   color:white;
-  font-size:38px;
+  font-size:40px;
   cursor:pointer;
+  background:none;
+  border:0;
 }
 footer{
   background:#30251d;
@@ -113,6 +150,7 @@ footer{
 @media(max-width:430px){
   .gallery{grid-template-columns:1fr}
   .photo img{height:260px}
+  .filter-btn{padding:9px 13px;font-size:12px}
 }
 </style>
 </head>
@@ -127,46 +165,75 @@ footer{
 </header>
 
 <section class="intro">
-  <h2>نمونه گل‌آرایی و دیزاین مراسم</h2>
-  <p>نگاهی به ایده‌ها و چیدمان‌های گل‌آرایی برای مراسم‌های خاص و به‌یادماندنی</p>
+  <h2>گالری نمونه‌کارهای مهرآئین</h2>
+  <p>برای مشاهده تصاویر هر بخش، دسته‌بندی موردنظر را انتخاب کنید.</p>
 </section>
 
-<main class="gallery">
+<nav class="filters">
+  <button class="filter-btn active" data-filter="all">همه تصاویر</button>
+  <button class="filter-btn" data-filter="flowers">گل‌آرایی و تاج گل</button>
+  <button class="filter-btn" data-filter="wedding">عروسی و نامزدی</button>
+  <button class="filter-btn" data-filter="memorial">ترحیم و پذیرایی</button>
+  <button class="filter-btn" data-filter="table">میزآرایی و تشریفات</button>
+</nav>
 
-  <div class="photo" onclick="showImage(this)">
+<h2 class="category-title" id="categoryTitle">همه تصاویر مهرآئین</h2>
+
+<main class="gallery" id="gallery">
+
+  <!-- گل‌آرایی و تاج گل -->
+  <div class="photo" data-category="flowers" onclick="showImage(this)">
     <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=85" alt="گل‌آرایی طبیعی">
     <div class="caption">گل‌آرایی طبیعی و بهاری</div>
   </div>
 
-  <div class="photo" onclick="showImage(this)">
-    <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1000&q=85" alt="دیزاین گل مراسم">
+  <div class="photo" data-category="flowers" onclick="showImage(this)">
+    <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1000&q=85" alt="دیزاین گل">
     <div class="caption">دیزاین گل مراسم</div>
   </div>
 
-  <div class="photo" onclick="showImage(this)">
-    <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=1000&q=85" alt="گل‌آرایی لوکس">
-    <div class="caption">گل‌آرایی لوکس</div>
-  </div>
-
-  <div class="photo" onclick="showImage(this)">
-    <img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=1000&q=85" alt="دسته گل طبیعی">
+  <div class="photo" data-category="flowers" onclick="showImage(this)">
+    <img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=1000&q=85" alt="دسته گل">
     <div class="caption">دسته گل و تزئینات طبیعی</div>
   </div>
 
-  <div class="photo" onclick="showImage(this)">
-    <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1000&q=85" alt="گل‌های تزئینی">
-    <div class="caption">ترکیب رنگ و گل‌آرایی</div>
+  <!-- عروسی و نامزدی -->
+  <div class="photo" data-category="wedding" onclick="showImage(this)">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85" alt="مراسم عروسی">
+    <div class="caption">تشریفات مراسم عروسی</div>
   </div>
 
-  <div class="photo" onclick="showImage(this)">
-    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1000&q=85" alt="گل‌آرایی میز">
-    <div class="caption">گل‌آرایی و تزئین میز</div>
+  <div class="photo" data-category="wedding" onclick="showImage(this)">
+    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=85" alt="مراسم نامزدی">
+    <div class="caption">مراسم نامزدی و بله‌برون</div>
+  </div>
+
+  <!-- ترحیم و پذیرایی -->
+  <div class="photo" data-category="memorial" onclick="showImage(this)">
+    <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=1000&q=85" alt="گل‌آرایی رسمی">
+    <div class="caption">گل‌آرایی رسمی و مجالس</div>
+  </div>
+
+  <div class="photo" data-category="memorial" onclick="showImage(this)">
+    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1000&q=85" alt="گل‌آرایی">
+    <div class="caption">تزئینات گل و پذیرایی</div>
+  </div>
+
+  <!-- میزآرایی و تشریفات -->
+  <div class="photo" data-category="table" onclick="showImage(this)">
+    <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1000&q=85" alt="میزآرایی">
+    <div class="caption">میزآرایی و ترکیب رنگ</div>
+  </div>
+
+  <div class="photo" data-category="table" onclick="showImage(this)">
+    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=85" alt="چیدمان مراسم">
+    <div class="caption">چیدمان و تشریفات مجالس</div>
   </div>
 
 </main>
 
 <div class="lightbox" id="lightbox" onclick="hideImage()">
-  <span class="close">&times;</span>
+  <button class="close" aria-label="بستن تصویر">&times;</button>
   <img id="largeImage" src="" alt="نمایش بزرگ تصویر">
 </div>
 
@@ -175,15 +242,45 @@ footer{
 </footer>
 
 <script>
+const filterButtons=document.querySelectorAll(".filter-btn");
+const photos=document.querySelectorAll(".photo");
+const categoryTitle=document.getElementById("categoryTitle");
+
+const categoryNames={
+  all:"همه تصاویر مهرآئین",
+  flowers:"گل‌آرایی و تاج گل",
+  wedding:"مراسم عروسی و نامزدی",
+  memorial:"مجالس ترحیم و پذیرایی",
+  table:"میزآرایی و تشریفات لوکس"
+};
+
+filterButtons.forEach(button=>{
+  button.addEventListener("click",()=>{
+    const filter=button.dataset.filter;
+
+    filterButtons.forEach(item=>item.classList.remove("active"));
+    button.classList.add("active");
+
+    photos.forEach(photo=>{
+      const show=filter==="all" || photo.dataset.category===filter;
+      photo.classList.toggle("hidden",!show);
+    });
+
+    categoryTitle.textContent=categoryNames[filter];
+  });
+});
+
 function showImage(element){
   const image=element.querySelector("img");
   document.getElementById("largeImage").src=image.src;
-  document.getElementById("lightbox").style.display="flex";
+  document.getElementById("lightbox").classList.add("show");
 }
+
 function hideImage(){
-  document.getElementById("lightbox").style.display="none";
+  document.getElementById("lightbox").classList.remove("show");
 }
-document.addEventListener("keydown",function(event){
+
+document.addEventListener("keydown",event=>{
   if(event.key==="Escape")hideImage();
 });
 </script>
