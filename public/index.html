@@ -1158,15 +1158,31 @@ src="./mehrayin-wedding-service.png"
   line-height: 1.5;
 }
 
-.wheel-prize-list span:nth-child(1) { transform: rotate(0deg); }
-.wheel-prize-list span:nth-child(2) { transform: rotate(45deg); }
-.wheel-prize-list span:nth-child(3) { transform: rotate(90deg); }
-.wheel-prize-list span:nth-child(4) { transform: rotate(135deg); }
-.wheel-prize-list span:nth-child(5) { transform: rotate(180deg); }
-.wheel-prize-list span:nth-child(6) { transform: rotate(225deg); }
-.wheel-prize-list span:nth-child(7) { transform: rotate(270deg); }
-.wheel-prize-list span:nth-child(8) { transform: rotate(315deg); }
+.wheel-prize-list span {
+  position: absolute;
+  width: 42%;
+  height: 22px;
+  right: 29%;
+  top: 39%;
+  transform-origin: 50% 50%;
+  color: #493016;
+  font-size: 9px;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
+.wheel-prize-list span:nth-child(1) { transform: rotate(0deg) translateY(-78px); }
+.wheel-prize-list span:nth-child(2) { transform: rotate(45deg) translateY(-78px); }
+.wheel-prize-list span:nth-child(3) { transform: rotate(90deg) translateY(-78px); }
+.wheel-prize-list span:nth-child(4) { transform: rotate(135deg) translateY(-78px); }
+.wheel-prize-list span:nth-child(5) { transform: rotate(180deg) translateY(-78px); }
+.wheel-prize-list span:nth-child(6) { transform: rotate(225deg) translateY(-78px); }
+.wheel-prize-list span:nth-child(7) { transform: rotate(270deg) translateY(-78px); }
+.wheel-prize-list span:nth-child(8) { transform: rotate(315deg) translateY(-78px); }
 .raffle-spin {
   margin-top: 15px;
   padding: 13px 28px;
