@@ -265,6 +265,41 @@ footer{
   border-top:2px solid #b18a57;
 }
 
+/* رنگ‌بندی وضعیت درخواست‌ها */
+.stat{
+  transition:all .25s ease;
+}
+
+#newCount{
+  background:#fff0df;
+  border-color:#e8c18c;
+  color:#98602b;
+}
+
+#reviewCount{
+  background:#fff7d9;
+  border-color:#e5cf7c;
+  color:#80651d;
+}
+
+#approvedCount{
+  background:#e5f0ff;
+  border-color:#a9c5e8;
+  color:#315d91;
+}
+
+#doneCount{
+  background:#e3f3e5;
+  border-color:#a8d1a5;
+  color:#286b32;
+}
+
+#cancelledCount{
+  background:#f8e5e5;
+  border-color:#e5aaaa;
+  color:#a12b2b;
+}
+
 @media(max-width:600px){
   header{
     padding:15px 16px;
@@ -434,6 +469,7 @@ function updateStats(){
 }
 
 function renderRequests(){
+  updateStats();
  const search=$("#searchInput").value.trim().toLowerCase();
  const status=$("#statusFilter").value;
 
