@@ -86,7 +86,31 @@ main{
   max-width:750px;
   margin:0 auto;
 }
+/* جلوه ویژه خوشامدگویی مهرآئین */
+.hero-content{
+  position:relative;
+  overflow:hidden;
+  border:2px solid #c5a15b;
+  box-shadow:
+    0 15px 38px rgba(65,45,20,.13),
+    0 0 18px rgba(197,161,91,.18);
+  transition:all .4s ease;
+}
 
+.hero-content:hover{
+  border-color:#a9823e;
+  box-shadow:0 18px 42px rgba(80,55,20,.18);
+  transform:translateY(-3px);
+}
+
+.hero-content h1{
+  text-shadow:0 2px 12px rgba(181,138,67,.16);
+  letter-spacing:-.4px;
+}
+
+.hero-content p{
+  line-height:2.2;
+}
 .hero-buttons{
   display:flex;
   justify-content:center;
@@ -449,7 +473,29 @@ main{
 .review-stars{color:#b18a43;font-size:17px;letter-spacing:3px}
 .review-card p{color:#554637;font-size:13px;line-height:2;margin:12px 0}
 .review-card strong{color:#89652d;font-size:13px}
+/* جلوه لوکس نظرات مشتریان مهرآئین */
+.review-card{
+  position:relative;
+  transition:all .35s ease;
+  border:1px solid #c5a15b;
+}
 
+.review-card:hover{
+  transform:translateY(-6px);
+  border-color:#b18a43;
+  box-shadow:0 15px 32px rgba(80,55,20,.17);
+  background:linear-gradient(145deg,#fffdf7,#f3e5c9);
+}
+
+.review-stars{
+  text-shadow:0 0 8px rgba(177,138,67,.25);
+}
+
+.review-card strong{
+  display:inline-block;
+  margin-top:5px;
+  color:#98733b;
+}
 @keyframes reviewScroll{
   from{transform:translateX(0)}
   to{transform:translateX(50%)}
