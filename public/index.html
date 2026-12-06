@@ -1279,7 +1279,22 @@ src="./mehrayin-wedding-service.png"
   text-align: center;
   font-weight: 700;
 }
+.raffle-balls.spinning span {
+  animation: ballMix 0.45s ease-in-out infinite alternate;
+}
 
+.raffle-balls span:nth-child(2n) {
+  animation-delay: 0.12s;
+}
+
+@keyframes ballMix {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(8px, -10px) rotate(35deg);
+  }
+}
 .raffle-spin {
   margin-top: 15px;
   padding: 13px 28px;
