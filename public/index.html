@@ -620,6 +620,27 @@ footer{
   text-shadow: none;
   animation: none;
 } 
+  /* جلوه ویژه جایزه سفر کربلا */
+.raffle-result.raffle-karbala {
+  background: linear-gradient(135deg, #fff1bd, #e6c36d, #fff8df);
+  border: 3px solid #b58a35;
+  color: #684516;
+  box-shadow: 0 0 25px rgba(218, 174, 76, 0.75);
+  animation: karbalaPrize 1.4s ease;
+}
+
+.raffle-result.raffle-karbala::before {
+  content: "🕋 ✨ 🕋";
+  font-size: 27px;
+  color: #a77a25;
+  animation: mehrayinShine 1.5s infinite;
+}
+
+@keyframes karbalaPrize {
+  0% { transform: scale(.75); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
 </style>
 </head>
 
