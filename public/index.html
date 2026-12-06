@@ -606,6 +606,20 @@ footer{
     text-shadow: 0 0 15px #e6bd58;
   }
 } 
+ /* رنگ ناراحتی برای نتیجه پوچ */
+.raffle-result.raffle-empty {
+  background: linear-gradient(135deg, #f8e6e6, #e8caca, #fff1f1);
+  border-color: #bd7777;
+  color: #873d3d;
+  box-shadow: 0 0 18px rgba(170, 75, 75, 0.3);
+}
+
+.raffle-result.raffle-empty::before {
+  content: "☹︎ ✧ ☹︎";
+  color: #a85b5b;
+  text-shadow: none;
+  animation: none;
+} 
 </style>
 </head>
 
@@ -860,11 +874,18 @@ if (spinButton && raffleResult && raffleWinner) {
       const selected = Math.floor(Math.random() * prizes.length);
 
       raffleWinner.textContent = prizes[selected];
-      raffleResult.style.display = "block";
 
-      if (raffleBalls) {
-        raffleBalls.classList.remove("spinning");
-      }
+if (prizes[selected].includes("پوچ")) {
+  raffleResult.classList.add("raffle-empty");
+} else {
+  raffleResult.classList.remove("raffle-empty");
+}
+
+raffleResult.style.display = "block";
+
+if (raffleBalls) {
+  raffleBalls.classList.remove("spinning");
+}
 
       spinning = false;
       spinButton.disabled = false;
