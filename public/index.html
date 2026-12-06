@@ -700,16 +700,16 @@ transform-origin: center;
   <div class="raffle-wheel">
     <div class="wheel-pointer">▼</div>
    <div class="wheel-disc">
-  <div class="wheel-prize-list">
-    <span>تخفیف ویژه سفر کربلا</span>
-    <span>پوچ</span>
-    <span>تخفیف گل‌آرایی و تزئین مراسم</span>
-    <span>پوچ</span>
-    <span>تخفیف تشریفات و پذیرایی مجالس</span>
-    <span>پوچ</span>
-    <span>تخفیف طراحی و اجرای دکور مراسم</span>
-    <span>تخفیف هماهنگی و اجرای مراسم‌های خاص</span>
-  </div>
+ <div class="wheel-prize-list">
+  <span>تخفیف ویژه سفر کربلا</span>
+  <span>پوچ</span>
+  <span>تخفیف گل‌آرایی و تزئین مراسم</span>
+  <span>پوچ</span>
+  <span>تخفیف تشریفات و پذیرایی مجالس</span>
+  <span>پوچ</span>
+  <span>تخفیف طراحی و اجرای دکور مراسم</span>
+  <span>تخفیف هماهنگی و اجرای مراسم‌های خاص</span>
+</div>
 </div>
     <div class="wheel-center">
       🕋
@@ -1139,42 +1139,41 @@ src="./mehrayin-wedding-service.png"
   z-index: 2;
 }
 
-.wheel-prize-list span {
+.wheel-prize-list {
   position: absolute;
-.wheel-prize-list span {
-  position: absolute;
-  width: 44%;
-  height: 45%;
-  right: 28%;
-  top: 3%;
-  transform-origin: 50% 105%;
-  color: #493016;
-  font-size: 10px;
-  font-weight: 900;
-  text-align: center;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  line-height: 1.5;
+  inset: 0;
+  border-radius: 50%;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .wheel-prize-list span {
   position: absolute;
-  width: 42%;
-  height: 22px;
-  right: 29%;
-  top: 39%;
-  transform-origin: 50% 50%;
-  color: #493016;
-  font-size: 9px;
-  font-weight: 900;
-  text-align: center;
-  line-height: 1.4;
+  left: 50%;
+  top: 50%;
+  width: 105px;
+  height: 28px;
+  margin-left: -52px;
+  margin-top: -14px;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  direction: rtl;
+  font-size: 9px;
+  line-height: 1.3;
+  font-weight: 900;
+  color: #493016;
 }
 
+.wheel-prize-list span:nth-child(1) { transform: rotate(0deg) translateY(-78px); }
+.wheel-prize-list span:nth-child(2) { transform: rotate(45deg) translateY(-78px); }
+.wheel-prize-list span:nth-child(3) { transform: rotate(90deg) translateY(-78px); }
+.wheel-prize-list span:nth-child(4) { transform: rotate(135deg) translateY(-78px); }
+.wheel-prize-list span:nth-child(5) { transform: rotate(180deg) translateY(-78px); }
+.wheel-prize-list span:nth-child(6) { transform: rotate(225deg) translateY(-78px); }
+.wheel-prize-list span:nth-child(7) { transform: rotate(270deg) translateY(-78px); }
+.wheel-prize-list span:nth-child(8) { transform: rotate(315deg) translateY(-78px); }
 .wheel-prize-list span:nth-child(1) { transform: rotate(0deg) translateY(-78px); }
 .wheel-prize-list span:nth-child(2) { transform: rotate(45deg) translateY(-78px); }
 .wheel-prize-list span:nth-child(3) { transform: rotate(90deg) translateY(-78px); }
