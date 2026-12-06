@@ -51,21 +51,46 @@ header::after{
 .header-actions{
   display:flex;
   align-items:center;
-  gap:15px;
+  justify-content:flex-start;
+  gap:18px;
   flex-wrap:wrap;
+  width:100%;
+  direction:rtl;
 }
 
-.header-note{color:#f7f0e5;font-size:13px}
+/* عنوان و هویت بصری سربرگ مهرآئین */
+.header-note{
+  color:#e4c47d;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.3px;
+  text-shadow:0 2px 10px rgba(229,196,124,.25);
+  padding:8px 14px;
+  border-right:2px solid #c5a15b;
+  border-radius:3px;
+}
 
 .admin-link{
-  color:#d9b879;
+  display:inline-block;
+  color:#e7ca8c;
   text-decoration:none;
   font-size:12px;
-  border:1px solid #d9b87966;
-  padding:5px 13px;
-  border-radius:20px;
+  font-weight:800;
+  border:1px solid #c5a15b;
+  padding:8px 16px;
+  border-radius:22px;
+  background:linear-gradient(135deg,rgba(197,161,91,.12),rgba(255,255,255,.03));
+  box-shadow:0 3px 12px rgba(0,0,0,.15);
+  transition:all .3s ease;
 }
 
+.admin-link:hover{
+  color:#211b17;
+  background:linear-gradient(135deg,#f1d99f,#b99553);
+  border-color:#f1d99f;
+  transform:translateY(-2px);
+  box-shadow:0 6px 18px rgba(197,161,91,.25);
+}
 .admin-link:hover{background:#d9b879;color:#211b17}
 
 main{
@@ -600,8 +625,15 @@ footer{
 
 @media(max-width:600px){
   header{padding:15px 12px}
-  .header-actions{gap:8px}
-  .header-note{font-size:11px}
+  .header-actions{
+  gap:10px;
+  justify-content:flex-start;
+}
+  .header-note{
+  font-size:11px;
+  padding:5px 9px;
+  border-right-width:2px;
+}
   .admin-link{font-size:10px;padding:4px 8px}
   main{padding:20px 12px 45px}
   .hero-image{height:220px;border-radius:18px;background-size:cover;margin-bottom:20px}
@@ -784,11 +816,12 @@ footer{
 
 <body>
 
+
 <header>
   <div class="header-actions">
     <a class="admin-link" href="./admin.html">ورود مدیریت</a>
     <a class="admin-link" href="./club.html">باشگاه مشتریان</a>
-    <div class="header-note">تشریفات و همراهی با احترام</div>
+    <div class="header-note">✦ تشریفات و همراهی با احترام ✦</div>
   </div>
 </header>
 
@@ -805,7 +838,10 @@ footer{
 
   <div class="hero-buttons">
     <a class="btn" href="./request.html">درخواست خدمات</a>
-    <a class="btn" href="https://wa.me/989338399016?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D9%88%20%D9%87%D9%85%D8%A7%D9%87%D9%86%DA%AF%DB%8C%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%AA%D8%B4%D8%B1%DB%8C%D9%81%D8%A7%D8%AA%DB%8C%20%D9%85%D9%87%D8%B1%D8%A2%D8%A6%DB%8C%D9%86%20%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%DB%8C%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85." target="_blank" rel="noopener">مشاوره در واتساپ</a>
+    <a class="btn" href="https://wa.me/989338399016?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D9%88%20%D9%87%D9%85%D8%A7%D9%87%D9%86%DA%AF%DB%8C%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%AA%D8%B4%D8%B1%DB%8C%D9%81%D8%A7%D8%AA%DB%8C%20%D9%85%D9%87%D8%B1%D8%A2%D8%A6%DB%8C%D9%86%20%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%DB%8C%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85."
+       target="_blank" rel="noopener">
+       مشاوره در واتساپ
+    </a>
   </div>
 </section>
 
@@ -824,6 +860,7 @@ footer{
     دقت و توجه به جزئیات انجام شود.
   </p>
 </section>
+
 
 <section class="raffle-box">
   <div class="raffle-decoration">✦ مهرآئین ✦</div>
