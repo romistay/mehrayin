@@ -931,6 +931,134 @@ footer{
     text-shadow:0 0 18px rgba(197,161,91,.7);
   }
 }
+  
+/* جلوه لوکس کارت‌های خدمات مهرآئین */
+.service-card{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #c5a15b;
+  border-radius:22px;
+  background:linear-gradient(145deg,#fffdf7,#f5ead7);
+  box-shadow:0 10px 28px rgba(65,45,20,.10);
+  transition:all .35s ease;
+}
+
+.service-card:hover{
+  transform:translateY(-8px);
+  border-color:#a9823e;
+  box-shadow:
+    0 18px 38px rgba(80,55,20,.18),
+    0 0 18px rgba(197,161,91,.20);
+}
+
+.service-image{
+  transition:transform .5s ease;
+}
+
+.service-card:hover .service-image{
+  transform:scale(1.05);
+}
+
+.service-card h3{
+  color:#735432;
+  transition:color .3s ease;
+}
+
+.service-card:hover h3{
+  color:#a07836;
+}
+
+.service-card p{
+  color:#716457;
+  line-height:2.1;
+}
+/* یکدست‌سازی تصاویر خدمات */
+.service-image{
+  display:block;
+  width:100%;
+  height:210px;
+  object-fit:cover;
+  border-radius:16px;
+  margin-bottom:15px;
+}
+
+/* فاصله‌گذاری و چیدمان کارت‌ها */
+.services-grid{
+  gap:24px;
+}
+
+.service-card{
+  padding:16px;
+}
+
+@media(max-width:600px){
+  .service-image{
+    height:200px;
+  }
+
+  .service-card{
+    padding:14px;
+  }
+}
+  /* عنوان لوکس بخش خدمات */
+.services h2{
+  color:#735432;
+  font-size:29px;
+  font-weight:900;
+  text-shadow:0 2px 12px rgba(197,161,91,.25);
+  transition:all .3s ease;
+}
+
+.services h2:hover{
+  color:#a07836;
+  text-shadow:0 3px 18px rgba(197,161,91,.4);
+}
+
+.services .divider{
+  width:85px;
+  height:3px;
+  margin:14px auto 28px;
+  border-radius:5px;
+  background:linear-gradient(90deg,#ad8040,#f1d99f,#ad8040);
+}
+  /* جلوه لمس کارت‌های خدمات */
+.service-card{
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.service-card:active{
+  transform:scale(.98);
+  box-shadow:0 5px 16px rgba(80,55,20,.16);
+}
+  
+/* دکمه مشاوره و ثبت درخواست خدمات */
+.service-request-btn{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  margin-top:16px;
+  padding:12px 14px;
+  border-radius:14px;
+  text-align:center;
+  text-decoration:none;
+  font-weight:800;
+  font-size:14px;
+  color:#211a13;
+  background:linear-gradient(135deg,#f1d99f,#b99553);
+  border:1px solid #c5a15b;
+  box-shadow:0 6px 16px rgba(80,55,20,.12);
+  transition:all .25s ease;
+}
+.service-request-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 22px rgba(80,55,20,.2);
+  background:linear-gradient(135deg,#f7e6b9,#c29a50);
+}
+.service-request-btn:active{
+  transform:scale(.98);
+}
+
 </style>
 </head>
 
@@ -1034,60 +1162,72 @@ footer{
   </div>
 </section>
 
+
 <section class="services" id="services">
   <h2>خدمات مهرآئین</h2>
   <div class="divider"></div>
 
   <div class="services-grid">
+
     <div class="service-card">
       <img class="service-image" src="./mehrayin-wedding-service.png" alt="تشریفات مجالس عروسی" loading="lazy">
       <h3>تشریفات مجالس عروسی</h3>
       <p>همراهی در برنامه‌ریزی و هماهنگی مراسم عروسی با دقت و سلیقه.</p>
+      <a class="service-request-btn" href="./request.html">مشاوره و ثبت درخواست</a>
     </div>
 
     <div class="service-card">
       <img class="service-image" src="./Golden%20Wedding%20Hall%20Romance.png" alt="مراسم نامزدی و بله‌برون" loading="lazy">
       <h3>مراسم نامزدی و بله‌برون</h3>
       <p>هماهنگی جزئیات مراسم در فضایی زیبا، آبرومند و خاطره‌انگیز.</p>
+      <a class="service-request-btn" href="./request.html">مشاوره و ثبت درخواست</a>
     </div>
 
     <div class="service-card">
       <img class="service-image" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=500&q=65" alt="جشن‌ها و مناسبت‌ها" loading="lazy">
       <h3>جشن‌ها و مناسبت‌ها</h3>
       <p>برنامه‌ریزی و همراهی برای جشن‌های خانوادگی و مناسبت‌های ویژه.</p>
+      <a class="service-request-btn" href="./request.html">مشاوره و ثبت درخواست</a>
     </div>
 
     <div class="service-card">
       <img class="service-image" src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=500&q=65" alt="مشاوره و هماهنگی مراسم" loading="lazy">
       <h3>مشاوره و هماهنگی</h3>
       <p>دریافت راهنمایی و هماهنگی متناسب با نیاز و سلیقه شما.</p>
+      <a class="service-request-btn" href="./request.html">مشاوره و ثبت درخواست</a>
     </div>
 
     <div class="service-card">
       <img class="service-image" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=500&q=65" alt="خدمات مهمانداری مراسم" loading="lazy">
       <h3>مهماندار خانم و آقا</h3>
       <p>خدمات مهمانداری و پذیرایی با آراستگی، نظم و احترام.</p>
+      <a class="service-request-btn" href="./request.html">مشاوره و ثبت درخواست</a>
     </div>
 
     <div class="service-card">
       <img class="service-image" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=500&q=65" alt="لوازم و تجهیزات تشریفات" loading="lazy">
       <h3>اجاره لوازم تشریفات</h3>
       <p>تأمین لوازم و تجهیزات موردنیاز برای برگزاری مراسم.</p>
+      <a class="service-request-btn" href="./request.html">مشاوره و ثبت درخواست</a>
     </div>
 
     <div class="service-card">
       <img class="service-image" src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=500&q=65" alt="میزآرایی لوکس مراسم" loading="lazy">
       <h3>میزآرایی لوکس و باسلیقه</h3>
       <p>چیدمان و طراحی میز با ظرافت، هماهنگی و جلوه‌ای چشم‌نواز.</p>
+      <a class="service-request-btn" href="./request.html">مشاوره و ثبت درخواست</a>
     </div>
 
     <div class="service-card">
       <img class="service-image" src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=500&q=65" alt="تاج گل طبیعی و شبه‌طبیعی" loading="lazy">
       <h3>تاج گل طبیعی و شبه‌طبیعی</h3>
       <p>ارائه تاج گل زیبا و متناسب با مناسبت و سلیقه شما.</p>
+      <a class="service-request-btn" href="./request.html">مشاوره و ثبت درخواست</a>
     </div>
+
   </div>
 </section>
+
 
 <section class="about-us" id="about">
 
