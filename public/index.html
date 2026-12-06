@@ -624,17 +624,13 @@ footer{
     </div>
   </div>
 
+  <!-- فقط جوایز واقعی در فهرست نمایش داده می‌شوند -->
   <div class="raffle-prizes">
     <div>🕋 تخفیف ویژه سفر کربلا</div>
-    <div>🎟️ پوچ</div>
     <div>🌸 تخفیف گل‌آرایی و تزئین مراسم</div>
-    <div>🎟️ پوچ</div>
     <div>🍽️ تخفیف تشریفات و پذیرایی مجالس</div>
-    <div>🎟️ پوچ</div>
     <div>✨ تخفیف طراحی و اجرای دکور مراسم</div>
-    <div>🎟️ پوچ</div>
     <div>🎉 تخفیف هماهنگی و اجرای مراسم‌های خاص</div>
-    <div>🎟️ پوچ</div>
   </div>
 
   <div class="raffle-coming">🎁 قرعه‌کشی به‌زودی برگزار می‌شود</div>
@@ -772,13 +768,14 @@ if (reviewTrack && originalReviewGroup) {
   reviewTrack.appendChild(duplicateReviewGroup);
 }
 
-
 // قرعه‌کشی مهرآئین
 const spinButton = document.getElementById("spinRaffle");
 const raffleBalls = document.querySelector(".raffle-balls");
 const raffleResult = document.getElementById("raffleResult");
 const raffleWinner = document.getElementById("raffleWinner");
 
+// پنج جایزه و پنج گزینه پوچ در قرعه‌کشی
+// گزینه‌های پوچ فقط در قرعه‌کشی هستند و در فهرست صفحه نمایش داده نمی‌شوند.
 const prizes = [
   "🕋 تخفیف ویژه سفر کربلا",
   "🎟️ پوچ",
@@ -792,8 +789,13 @@ const prizes = [
   "🎟️ پوچ"
 ];
 
+let spinning = false;
+
 if (spinButton && raffleResult && raffleWinner) {
   spinButton.addEventListener("click", function () {
+    if (spinning) return;
+
+    spinning = true;
     spinButton.disabled = true;
     raffleResult.style.display = "none";
     spinButton.textContent = "✨ در حال قرعه‌کشی...";
@@ -812,12 +814,13 @@ if (spinButton && raffleResult && raffleWinner) {
         raffleBalls.classList.remove("spinning");
       }
 
+      spinning = false;
       spinButton.disabled = false;
       spinButton.textContent = "🎁 شروع قرعه‌کشی";
+
     }, 3000);
   });
 }
-
 </script>
 
 </body>
