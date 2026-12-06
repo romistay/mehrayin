@@ -379,7 +379,26 @@ main{
 .service-card:hover .service-image{transform:scale(1.04)}
 .service-card h3{color:#80602e;font-size:18px;margin-bottom:12px}
 .service-card p{color:#655b4e;line-height:2;font-size:14px}
+/* درخشش طلایی کارت‌های خدمات مهرآئین */
+.service-card{
+  position:relative;
+  border:1px solid #d9bd86;
+}
 
+.service-card:hover{
+  border:1px solid #b99553;
+  box-shadow:
+    0 15px 35px rgba(80,55,20,.16),
+    0 0 18px rgba(201,165,92,.25);
+}
+
+.service-card h3{
+  transition:color .3s ease;
+}
+
+.service-card:hover h3{
+  color:#b18a43;
+}
 .testimonials{
   margin:55px 0;
   padding:55px 0;
