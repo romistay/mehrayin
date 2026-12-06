@@ -898,8 +898,15 @@ if (spinButton && raffleResult && raffleWinner) {
 
 if (prizes[selected].includes("پوچ")) {
   raffleResult.classList.add("raffle-empty");
+  raffleResult.classList.remove("raffle-karbala");
+
+} else if (prizes[selected].includes("کربلا")) {
+  raffleResult.classList.remove("raffle-empty");
+  raffleResult.classList.add("raffle-karbala");
+
 } else {
   raffleResult.classList.remove("raffle-empty");
+  raffleResult.classList.remove("raffle-karbala");
 }
 
 raffleResult.style.display = "block";
