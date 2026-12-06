@@ -6,53 +6,257 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#211b17">
 <title>درخواست خدمات | مهرآئین</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
 *{box-sizing:border-box}
-body{margin:0;background:#f4efe7;color:#302820;font-family:Vazirmatn,Tahoma,sans-serif;line-height:2}
-header{background:#211b17;padding:18px 7%;display:flex;justify-content:space-between;align-items:center}
-.brand{color:#d9b879;font-size:25px;font-weight:800}
-header a{color:#f7f0e5;text-decoration:none;font-size:14px}
-main{max-width:950px;margin:auto;padding:35px 22px 65px}
+
+body{
+  margin:0;
+  background:#f4efe7;
+  color:#302820;
+  font-family:Vazirmatn,Tahoma,sans-serif;
+  line-height:2;
+}
+
+header{
+  background:#211b17;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand{
+  color:#d9b879;
+  font-size:25px;
+  font-weight:800;
+}
+
+header a{
+  color:#f7f0e5;
+  text-decoration:none;
+  font-size:14px;
+}
+
+main{
+  max-width:950px;
+  margin:auto;
+  padding:35px 22px 65px;
+}
+
 .hero{padding:30px 0}
 .eyebrow{color:#987344}
-h1{font-size:clamp(28px,5vw,42px);line-height:1.6;margin:8px 0;color:#49372d}
+
+h1{
+  font-size:clamp(28px,5vw,42px);
+  line-height:1.6;
+  margin:8px 0;
+  color:#49372d;
+}
+
 p{color:#716457}
-form{background:white;border:1px solid #e8dfd2;border-radius:20px;padding:25px;box-shadow:0 12px 35px #392a1b12}
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-label{display:block;color:#716457;font-size:14px;margin-bottom:5px}
-input,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #ded3c5;background:#fff;color:#302820;font:14px Vazirmatn}
+
+form{
+  background:white;
+  border:1px solid #e8dfd2;
+  border-radius:20px;
+  padding:25px;
+  box-shadow:0 12px 35px #392a1b12;
+}
+
+.fields{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+
+label{
+  display:block;
+  color:#716457;
+  font-size:14px;
+  margin-bottom:5px;
+}
+
+input,textarea{
+  width:100%;
+  padding:12px;
+  border-radius:9px;
+  border:1px solid #ded3c5;
+  background:#fff;
+  color:#302820;
+  font:14px Vazirmatn;
+}
+
 textarea{min-height:110px}
-.check{display:flex;gap:8px;align-items:center}
-.check input{width:auto}
-.btn{background:linear-gradient(135deg,#e1c88f,#ad8040);color:#211a13;border:0;padding:12px 25px;border-radius:30px;font:700 15px Vazirmatn;cursor:pointer;text-decoration:none;display:inline-block}
+
+.check{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  padding:9px 11px;
+  border:1px solid #eee4d6;
+  border-radius:10px;
+  background:#fffdf9;
+  cursor:pointer;
+}
+
+.check input{
+  width:auto;
+  accent-color:#987344;
+}
+
+.check:has(input:checked){
+  background:#f8f0df;
+  border-color:#c5a15b;
+  color:#735432;
+}
+
+.btn{
+  background:linear-gradient(135deg,#e1c88f,#ad8040);
+  color:#211a13;
+  border:0;
+  padding:12px 25px;
+  border-radius:30px;
+  font:700 15px Vazirmatn;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+
 form .btn{margin-top:18px}
-.notice{font-size:13px;border-right:3px solid #b18a57;padding:8px 12px;background:#f8f3eb}
-footer{text-align:center;padding:25px;background:#211b17;color:#d6c9b8;font-size:13px}
-.jalali-picker{position:relative;width:100%}
+
+.notice{
+  font-size:13px;
+  border-right:3px solid #b18a57;
+  padding:8px 12px;
+  background:#f8f3eb;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  background:#211b17;
+  color:#d6c9b8;
+  font-size:13px;
+}
+
+.selected-service{
+  padding:12px 15px;
+  margin:12px 0 20px;
+  border:1px solid #c5a15b;
+  border-radius:12px;
+  background:linear-gradient(135deg,#fffaf0,#f5ead7);
+  color:#735432;
+  font-weight:700;
+}
+
+.jalali-picker{
+  position:relative;
+  width:100%;
+}
+
 .jalali-picker input{cursor:pointer}
-.jalali-calendar{position:absolute;top:calc(100% + 8px);right:0;width:320px;max-width:90vw;background:#fff;border:1px solid #e8d9c7;border-radius:14px;padding:14px;z-index:1000;box-shadow:0 10px 30px #0002;color:#49372d}
+
+.jalali-calendar{
+  position:absolute;
+  top:calc(100% + 8px);
+  right:0;
+  width:320px;
+  max-width:90vw;
+  background:#fff;
+  border:1px solid #e8d9c7;
+  border-radius:14px;
+  padding:14px;
+  z-index:1000;
+  box-shadow:0 10px 30px #0002;
+  color:#49372d;
+}
+
 .jalali-calendar.hidden,.hidden{display:none!important}
-.jalali-cal-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:14px}
-.jalali-cal-head button{border:0;background:#f5eee5;color:#795638;border-radius:8px;padding:7px 9px;cursor:pointer;font:12px Vazirmatn}
-.jalali-cal-title{font-weight:bold;font-size:14px}
-.jalali-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
-.jalali-cal-week{font-size:11px;color:#987b5c;padding:5px 0}
-.jalali-cal-day{width:100%;padding:8px 0;border:0;border-radius:8px;background:#faf7f2;color:#49372d;cursor:pointer;font:13px Vazirmatn}
+
+.jalali-cal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  margin-bottom:14px;
+}
+
+.jalali-cal-head button{
+  border:0;
+  background:#f5eee5;
+  color:#795638;
+  border-radius:8px;
+  padding:7px 9px;
+  cursor:pointer;
+  font:12px Vazirmatn;
+}
+
+.jalali-cal-title{
+  font-weight:bold;
+  font-size:14px;
+}
+
+.jalali-cal-grid{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:5px;
+  text-align:center;
+}
+
+.jalali-cal-week{
+  font-size:11px;
+  color:#987b5c;
+  padding:5px 0;
+}
+
+.jalali-cal-day{
+  width:100%;
+  padding:8px 0;
+  border:0;
+  border-radius:8px;
+  background:#faf7f2;
+  color:#49372d;
+  cursor:pointer;
+  font:13px Vazirmatn;
+}
+
 .jalali-cal-day:hover{background:#ead9c2}
 .jalali-cal-day.today{border:1px solid #b18a57}
 .jalali-cal-day.selected{background:#795638;color:white}
-.jalali-cal-day.past:disabled{color:#b8b8b8;background:#f0f0f0;opacity:.55;cursor:not-allowed;pointer-events:none}
-@media(max-width:600px){main{padding:20px 14px 45px}form{padding:18px}.jalali-calendar{width:300px}}
+
+.jalali-cal-day.past:disabled{
+  color:#b8b8b8;
+  background:#f0f0f0;
+  opacity:.55;
+  cursor:not-allowed;
+  pointer-events:none;
+}
+
+#formMessage{
+  font-size:14px;
+  font-weight:700;
+}
+
+@media(max-width:600px){
+  main{padding:20px 14px 45px}
+  form{padding:18px}
+  .jalali-calendar{width:300px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="brand">مِهرآئین</div>
   <a href="./index.html">بازگشت به صفحه اصلی</a>
 </header>
 
 <main>
+
 <section class="hero">
   <span class="eyebrow">تشریفات و همراهی با احترام</span>
   <h1>درخواست خدمات مهرآئین</h1>
@@ -60,15 +264,19 @@ footer{text-align:center;padding:25px;background:#211b17;color:#d6c9b8;font-size
 </section>
 
 <form id="requestForm">
+
   <div class="fields">
+
     <div>
       <label>نام و نام خانوادگی *</label>
       <input name="name" required maxlength="100">
     </div>
+
     <div>
       <label>شماره تماس *</label>
       <input name="phone" required maxlength="30" inputmode="tel">
     </div>
+
     <div>
       <label>تاریخ مراسم (شمسی)</label>
       <div class="jalali-picker">
@@ -76,29 +284,85 @@ footer{text-align:center;padding:25px;background:#211b17;color:#d6c9b8;font-size
         <div id="jalaliCalendar" class="jalali-calendar hidden"></div>
       </div>
     </div>
+
     <div>
       <label>نشانی یا منطقه مشهد *</label>
       <input name="address" required maxlength="500">
     </div>
+
   </div>
 
   <p><strong>خدمات موردنیاز *</strong></p>
+
+  <div id="selectedServiceBox" class="selected-service hidden">
+    خدمت انتخاب‌شده:
+    <span id="selectedServiceName"></span>
+  </div>
+
   <div class="fields">
-    <label class="check"><input type="checkbox" name="services" value="برگزاری مجالس ترحیم">برگزاری مجالس ترحیم</label>
-    <label class="check"><input type="checkbox" name="services" value="مهماندار خانم و آقا">مهماندار خانم و آقا</label>
-    <label class="check"><input type="checkbox" name="services" value="اجاره لوازم تشریفات">اجاره لوازم تشریفات</label>
-    <label class="check"><input type="checkbox" name="services" value="میزآرایی">میزآرایی</label>
-    <label class="check"><input type="checkbox" name="services" value="تاج گل">تاج گل</label>
-    <label class="check"><input type="checkbox" name="services" value="سایر">سایر</label>
+
+    <label class="check">
+      <input type="checkbox" name="services" value="تشریفات مجالس عروسی">
+      تشریفات مجالس عروسی
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="services" value="مراسم نامزدی و بله‌برون">
+      مراسم نامزدی و بله‌برون
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="services" value="جشن‌ها و مناسبت‌ها">
+      جشن‌ها و مناسبت‌ها
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="services" value="مشاوره و هماهنگی">
+      مشاوره و هماهنگی
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="services" value="مهماندار خانم و آقا">
+      مهماندار خانم و آقا
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="services" value="اجاره لوازم تشریفات">
+      اجاره لوازم تشریفات
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="services" value="میزآرایی لوکس و باسلیقه">
+      میزآرایی لوکس و باسلیقه
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="services" value="تاج گل طبیعی و شبه‌طبیعی">
+      تاج گل طبیعی و شبه‌طبیعی
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="services" value="برگزاری مجالس ترحیم">
+      برگزاری مجالس ترحیم
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="services" value="سایر">
+      سایر
+    </label>
+
   </div>
 
   <label style="margin-top:16px">توضیحات تکمیلی</label>
   <textarea name="details" maxlength="2000"></textarea>
 
-  <p class="notice">ثبت درخواست به معنی رزرو قطعی نیست. پس از بررسی، برای هماهنگی و اعلام هزینه با شما تماس می‌گیریم. در این مرحله پرداخت اینترنتی انجام نمی‌شود.</p>
+  <p class="notice">
+    ثبت درخواست به معنی رزرو قطعی نیست. پس از بررسی، برای هماهنگی و اعلام هزینه با شما تماس می‌گیریم. در این مرحله پرداخت اینترنتی انجام نمی‌شود.
+  </p>
 
   <button class="btn" type="submit">ارسال درخواست</button>
   <p id="formMessage" role="status"></p>
+
 </form>
 </main>
 
@@ -107,93 +371,287 @@ footer{text-align:center;padding:25px;background:#211b17;color:#d6c9b8;font-size
 <script>
 const $=s=>document.querySelector(s);
 
+// انتخاب خودکار خدمت از صفحه اصلی
+(function(){
+  const serviceMap={
+    wedding:"تشریفات مجالس عروسی",
+    engagement:"مراسم نامزدی و بله‌برون",
+    celebrations:"جشن‌ها و مناسبت‌ها",
+    consultation:"مشاوره و هماهنگی",
+    hosts:"مهماندار خانم و آقا",
+    equipment:"اجاره لوازم تشریفات",
+    table:"میزآرایی لوکس و باسلیقه",
+    flowers:"تاج گل طبیعی و شبه‌طبیعی"
+  };
+
+  const selected=new URLSearchParams(window.location.search).get("service");
+  const service=serviceMap[selected];
+
+  if(service){
+    const checkbox=[...document.querySelectorAll('input[name="services"]')]
+      .find(input=>input.value===service);
+
+    if(checkbox){
+      checkbox.checked=true;
+      $("#selectedServiceName").textContent=service;
+      $("#selectedServiceBox").classList.remove("hidden");
+    }
+  }
+})();
+
 function jalaliToGregorian(value){
-  const digits=s=>String(s).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  const digits=s=>String(s)
+    .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+
   const v=digits(String(value||"").trim());
   if(!v)return null;
+
   const m=v.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
   if(!m)throw new Error("تاریخ را به شکل ۱۴۰۵/۰۹/۱۳ انتخاب کنید.");
+
   let jy=+m[1],jm=+m[2],jd=+m[3];
-  if(jm<1||jm>12||jd<1||jd>31)throw new Error("تاریخ شمسی معتبر نیست.");
+
+  if(jm<1||jm>12||jd<1||jd>31)
+    throw new Error("تاریخ شمسی معتبر نیست.");
+
   let y=jy+1595;
-  let days=-355668+365*y+Math.floor(y/33)*8+Math.floor(((y%33)+3)/4)+jd+(jm<7?(jm-1)*31:((jm-7)*30+186));
-  let gy=400*Math.floor(days/146097);days%=146097;
-  if(days>36524){gy+=100*Math.floor(--days/36524);days%=36524;if(days>=365)days++;}
-  gy+=4*Math.floor(days/1461);days%=1461;
-  if(days>365){gy+=Math.floor((days-1)/365);days=(days-1)%365;}
+  let days=-355668+365*y+Math.floor(y/33)*8+
+    Math.floor(((y%33)+3)/4)+jd+
+    (jm<7?(jm-1)*31:((jm-7)*30+186));
+
+  let gy=400*Math.floor(days/146097);
+  days%=146097;
+
+  if(days>36524){
+    gy+=100*Math.floor(--days/36524);
+    days%=36524;
+    if(days>=365)days++;
+  }
+
+  gy+=4*Math.floor(days/1461);
+  days%=1461;
+
+  if(days>365){
+    gy+=Math.floor((days-1)/365);
+    days=(days-1)%365;
+  }
+
   let gd=days+1;
-  const months=[0,31,(gy%4===0&&(gy%100!==0||gy%400===0)?29:28),31,30,31,30,31,31,30,31,30,31];
+
+  const months=[
+    0,31,(gy%4===0&&(gy%100!==0||gy%400===0)?29:28),
+    31,30,31,30,31,31,30,31,30,31
+  ];
+
   let gm=1;
   while(gm<=12&&gd>months[gm])gd-=months[gm++];
+
   const result=`${gy}-${String(gm).padStart(2,"0")}-${String(gd).padStart(2,"0")}`;
-  const parts=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric",useGrouping:false}).formatToParts(new Date(result+"T12:00:00"));
-  const p={};parts.forEach(x=>{if(x.type!=="literal")p[x.type]=Number(x.value);});
-  if(p.year!==jy||p.month!==jm||p.day!==jd)throw new Error("این تاریخ شمسی معتبر نیست.");
+
+  const parts=new Intl.DateTimeFormat(
+    "en-US-u-ca-persian-nu-latn",
+    {year:"numeric",month:"numeric",day:"numeric",useGrouping:false}
+  ).formatToParts(new Date(result+"T12:00:00"));
+
+  const p={};
+  parts.forEach(x=>{
+    if(x.type!=="literal")p[x.type]=Number(x.value);
+  });
+
+  if(p.year!==jy||p.month!==jm||p.day!==jd)
+    throw new Error("این تاریخ شمسی معتبر نیست.");
+
   return result;
 }
 
 (function(){
-  const input=$("#eventDateInput"),calendar=$("#jalaliCalendar");
+  const input=$("#eventDateInput");
+  const calendar=$("#jalaliCalendar");
+
   if(!input||!calendar)return;
-  const months=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
-  const weekdays=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
+
+  const months=[
+    "فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور",
+    "مهر","آبان","آذر","دی","بهمن","اسفند"
+  ];
+
+  const weekdays=[
+    "شنبه","یکشنبه","دوشنبه","سه‌شنبه",
+    "چهارشنبه","پنجشنبه","جمعه"
+  ];
+
   const fa=n=>new Intl.NumberFormat("fa-IR",{useGrouping:false}).format(n);
-  const latin=s=>String(s).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+
+  const latin=s=>String(s)
+    .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+
   function getJalali(date){
-    const parts=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric"}).formatToParts(date);
-    const p={};parts.forEach(x=>{if(x.type!=="literal")p[x.type]=Number(x.value);});
+    const parts=new Intl.DateTimeFormat(
+      "en-US-u-ca-persian-nu-latn",
+      {year:"numeric",month:"numeric",day:"numeric"}
+    ).formatToParts(date);
+
+    const p={};
+    parts.forEach(x=>{
+      if(x.type!=="literal")p[x.type]=Number(x.value);
+    });
+
     return {year:p.year,month:p.month,day:p.day};
   }
+
   const today=getJalali(new Date());
   let year=today.year,month=today.month;
+
   function render(){
     let first;
-    try{first=new Date(jalaliToGregorian(`${year}/${String(month).padStart(2,"0")}/01`)+"T12:00:00");}catch(e){return;}
+
+    try{
+      first=new Date(
+        jalaliToGregorian(`${year}/${String(month).padStart(2,"0")}/01`)
+        +"T12:00:00"
+      );
+    }catch(e){return;}
+
     let count=0;
-    for(let d=1;d<=31;d++){try{jalaliToGregorian(`${year}/${month}/${d}`);count=d;}catch(e){break;}}
+
+    for(let d=1;d<=31;d++){
+      try{
+        jalaliToGregorian(`${year}/${month}/${d}`);
+        count=d;
+      }catch(e){break;}
+    }
+
     const offset=(first.getDay()+1)%7;
-    const selected=latin(input.value).match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
-    const selectedDate=selected?`${+selected[1]}-${+selected[2]}-${+selected[3]}`:"";
-    let html=`<div class="jalali-cal-head"><button type="button" data-move="-1">ماه قبل</button><span class="jalali-cal-title">${months[month-1]} ${fa(year)}</span><button type="button" data-move="1">ماه بعد</button></div><div class="jalali-cal-grid">`;
+
+    const selected=latin(input.value)
+      .match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+
+    const selectedDate=selected
+      ?`${+selected[1]}-${+selected[2]}-${+selected[3]}`
+      :"";
+
+    let html=`
+      <div class="jalali-cal-head">
+        <button type="button" data-move="-1">ماه قبل</button>
+        <span class="jalali-cal-title">${months[month-1]} ${fa(year)}</span>
+        <button type="button" data-move="1">ماه بعد</button>
+      </div>
+      <div class="jalali-cal-grid">
+    `;
+
     weekdays.forEach(w=>html+=`<span class="jalali-cal-week">${w}</span>`);
+
     for(let i=0;i<offset;i++)html+="<span></span>";
+
     for(let day=1;day<=count;day++){
       const key=`${year}-${month}-${day}`;
-      const isPast=year<today.year||(year===today.year&&month<today.month)||(year===today.year&&month===today.month&&day<today.day);
+
+      const isPast=
+        year<today.year||
+        (year===today.year&&month<today.month)||
+        (year===today.year&&month===today.month&&day<today.day);
+
       const classes=["jalali-cal-day"];
+
       if(isPast)classes.push("past");
-      if(year===today.year&&month===today.month&&day===today.day)classes.push("today");
+
+      if(year===today.year&&month===today.month&&day===today.day)
+        classes.push("today");
+
       if(key===selectedDate)classes.push("selected");
-      html+=`<button type="button" class="${classes.join(" ")}" data-day="${day}" ${isPast?"disabled":""}>${fa(day)}</button>`;
+
+      html+=`
+        <button type="button"
+          class="${classes.join(" ")}"
+          data-day="${day}"
+          ${isPast?"disabled":""}>
+          ${fa(day)}
+        </button>
+      `;
     }
+
     calendar.innerHTML=html+"</div>";
   }
-  input.addEventListener("click",()=>{render();calendar.classList.remove("hidden");});
+
+  input.addEventListener("click",()=>{
+    render();
+    calendar.classList.remove("hidden");
+  });
+
   calendar.addEventListener("click",e=>{
     const move=e.target.closest("[data-move]");
-    if(move){month+=Number(move.dataset.move);if(month<1){month=12;year--;}if(month>12){month=1;year++;}render();return;}
+
+    if(move){
+      month+=Number(move.dataset.move);
+
+      if(month<1){month=12;year--;}
+      if(month>12){month=1;year++;}
+
+      render();
+      return;
+    }
+
     const day=e.target.closest("[data-day]");
-    if(day){const d=Number(day.dataset.day);input.value=`${fa(year)}/${fa(String(month).padStart(2,"0"))}/${fa(String(d).padStart(2,"0"))}`;calendar.classList.add("hidden");}
+
+    if(day){
+      const d=Number(day.dataset.day);
+
+      input.value=
+        `${fa(year)}/${fa(String(month).padStart(2,"0"))}/${fa(String(d).padStart(2,"0"))}`;
+
+      calendar.classList.add("hidden");
+    }
   });
-  document.addEventListener("click",e=>{if(!e.target.closest(".jalali-picker"))calendar.classList.add("hidden");});
+
+  document.addEventListener("click",e=>{
+    if(!e.target.closest(".jalali-picker"))
+      calendar.classList.add("hidden");
+  });
 })();
 
 $("#requestForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const f=new FormData(e.target),services=f.getAll("services");
-  if(!services.length){$("#formMessage").textContent="لطفاً حداقل یک خدمت انتخاب کنید.";return;}
+
+  const f=new FormData(e.target);
+  const services=f.getAll("services");
+
+  if(!services.length){
+    $("#formMessage").textContent="لطفاً حداقل یک خدمت انتخاب کنید.";
+    return;
+  }
+
   try{
-    const r=await fetch("/api/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-      name:f.get("name"),phone:f.get("phone"),eventDate:jalaliToGregorian(f.get("eventDate")),
-      address:f.get("address"),services,details:f.get("details")
-    })});
+    const r=await fetch("/api/requests",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        name:f.get("name"),
+        phone:f.get("phone"),
+        eventDate:jalaliToGregorian(f.get("eventDate")),
+        address:f.get("address"),
+        services,
+        details:f.get("details")
+      })
+    });
+
     const d=await r.json();
-    $("#formMessage").textContent=d.message||d.error;
-    if(r.ok){e.target.reset();$("#jalaliCalendar").classList.add("hidden");}
+
+    $("#formMessage").textContent=d.message||d.error||"پاسخی از سرور دریافت نشد.";
+
+    if(r.ok){
+      e.target.reset();
+      $("#jalaliCalendar").classList.add("hidden");
+      $("#selectedServiceBox").classList.add("hidden");
+    }
+
   }catch(err){
-    $("#formMessage").textContent=err.message||"ارتباط با سرور برقرار نشد.";
+    $("#formMessage").textContent=
+      err.message||"ارتباط با سرور برقرار نشد.";
   }
 });
 </script>
+
 </body>
 </html>
