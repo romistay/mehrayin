@@ -45,8 +45,15 @@ header::after{
   right:7%;
   width:120px;
   height:2px;
-  background:#e5c47c;
+  background:linear-gradient(90deg,transparent,#e5c47c,#fff1bd,#e5c47c,transparent);
+  background-size:200% 100%;
   box-shadow:0 0 12px rgba(229,196,124,.7);
+  animation:mehrayinHeaderGlow 3s ease-in-out infinite;
+}
+
+@keyframes mehrayinHeaderGlow{
+  0%{background-position:100% 0}
+  100%{background-position:-100% 0}
 }
 .header-actions{
   display:flex;
