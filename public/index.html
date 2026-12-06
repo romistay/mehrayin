@@ -26,20 +26,29 @@ header{
   padding:18px 7%;
   display:flex;
   align-items:center;
-  justify-content:space-between;
+  justify-content:flex-end;
   box-shadow:0 8px 30px #0002;
 }
 
-.brand{
-  color:#d9b879;
-  font-size:26px;
-  font-weight:800;
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
 }
 
-.header-note{
-  color:#f7f0e5;
-  font-size:13px;
+.header-note{color:#f7f0e5;font-size:13px}
+
+.admin-link{
+  color:#d9b879;
+  text-decoration:none;
+  font-size:12px;
+  border:1px solid #d9b87966;
+  padding:5px 13px;
+  border-radius:20px;
 }
+
+.admin-link:hover{background:#d9b879;color:#211b17}
 
 main{
   max-width:1200px;
@@ -48,27 +57,13 @@ main{
 }
 
 .hero-image{
-  min-height:380px;
   height:380px;
   border-radius:26px;
-  padding:0;
-  display:block;
-  background:
-    url('./Mehrayin_ Elegance in Every Detail.png.png') center/contain no-repeat;
-  background-color:#211b17;
+  background:url('./Mehrayin_ Elegance in Every Detail.png.png') center/contain no-repeat #211b17;
   box-shadow:0 20px 50px #392a1b22;
   margin-bottom:30px;
 }
 
-@media (max-width:600px){
-  .hero-image{
-    min-height:0;
-    height:220px;
-    border-radius:18px;
-    background-size:cover;
-    margin-bottom:20px;
-  }
-}
 .hero-content{
   text-align:center;
   padding:35px 25px 45px;
@@ -83,6 +78,7 @@ main{
   color:#735432;
   max-width:850px;
   margin:0 auto 15px;
+  font-size:clamp(25px,4vw,38px);
 }
 
 .hero-content p{
@@ -90,25 +86,8 @@ main{
   max-width:750px;
   margin:0 auto;
 }
-  @media (max-width:600px){
-  .hero-content{
-    padding:24px 16px 28px;
-    margin-bottom:22px;
-    border-radius:20px;
-  }
 
-  .hero-content h1{
-    font-size:23px;
-    line-height:1.8;
-    margin-bottom:12px;
-  }
-
-  .hero-content p{
-    font-size:14px;
-    line-height:2;
-  }
-}
-  .hero-buttons{
+.hero-buttons{
   display:flex;
   justify-content:center;
   align-items:center;
@@ -117,63 +96,24 @@ main{
   margin-top:25px;
 }
 
-.hero-buttons .btn{
-  margin-top:0;
-  min-width:210px;
-  text-align:center;
-}
-
-.hero-buttons .btn:last-child{
-  background:linear-gradient(135deg,#23865a,#176b46);
-  color:#fff;
-}
-
-@media(max-width:600px){
-  .hero-buttons{
-    flex-direction:column;
-    gap:12px;
-  }
-
-  .hero-buttons .btn{
-    width:100%;
-  }
-}
-.eyebrow{
-  color:#e4c78d;
-  font-size:15px;
-}
-
-h1{
-  color:#fff9ef;
-  font-size:clamp(32px,5vw,55px);
-  line-height:1.6;
-  max-width:750px;
-  margin:15px 0;
-}
-
-.hero p{
-  color:#f1e7d8;
-  font-size:17px;
-  max-width:650px;
-}
-
 .btn{
   display:inline-block;
-  margin-top:25px;
-  padding:14px 38px;
+  padding:14px 30px;
   border-radius:40px;
   background:linear-gradient(135deg,#e1c88f,#ad8040);
   color:#211a13;
   text-decoration:none;
   font-weight:800;
-  font-size:16px;
+  font-size:15px;
   box-shadow:0 8px 25px #0003;
   transition:.2s;
 }
 
-.btn:hover{
-  transform:translateY(-3px);
-  box-shadow:0 12px 30px #0004;
+.btn:hover{transform:translateY(-3px)}
+
+.hero-buttons .btn:last-child{
+  background:linear-gradient(135deg,#23865a,#176b46);
+  color:#fff;
 }
 
 .intro{
@@ -181,10 +121,7 @@ h1{
   padding:65px 15px 25px;
 }
 
-.intro h2{
-  color:#735432;
-  font-size:27px;
-}
+.intro h2,.services h2{color:#735432;font-size:27px}
 
 .intro p{
   color:#716457;
@@ -199,325 +136,249 @@ h1{
   margin:20px auto;
   border-radius:5px;
 }
-.header-actions{
+
+.raffle-box{
+  box-sizing:border-box;
+  width:calc(100% - 24px);
+  max-width:560px;
+  margin:40px auto;
+  padding:32px 18px;
+  text-align:center;
+  direction:rtl;
+  color:#fff3d4;
+  background:
+    radial-gradient(ellipse at top,#594027 0%,transparent 58%),
+    linear-gradient(145deg,#17131b,#302016 55%,#17131b);
+  border:2px solid #d5ad55;
+  border-radius:28px;
+  box-shadow:0 15px 45px #0004,inset 0 0 25px #d5ad5520;
+}
+
+.raffle-decoration{
+  color:#e8c77d;
+  font-size:14px;
+  letter-spacing:4px;
+  margin-bottom:12px;
+}
+
+.raffle-title{
+  color:#f5d991;
+  font-size:25px;
+  font-weight:900;
+}
+
+.raffle-subtitle{
+  color:#e8c77d;
+  font-size:14px;
+  margin:12px 0;
+}
+
+.raffle-machine{
+  width:100%;
+  max-width:340px;
+  margin:25px auto;
+  text-align:center;
+  color:#f5d58b;
+}
+
+.raffle-machine-title{
+  font-size:19px;
+  font-weight:900;
+  margin-bottom:18px;
+}
+
+.raffle-globe{
+  width:230px;
+  height:230px;
+  margin:auto;
+  border-radius:50%;
+  border:7px solid #d5aa52;
+  background:radial-gradient(circle at 35% 30%,#fff8df,#d6b66e 65%,#73501c);
+  box-shadow:0 0 25px rgba(218,170,75,.35),inset 0 0 20px #fff4d2;
+  overflow:hidden;
+  position:relative;
+}
+
+.raffle-balls{
+  position:absolute;
+  inset:12px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+}
+
+.raffle-balls span{
+  width:38px;
+  height:38px;
   display:flex;
   align-items:center;
-  gap:22px;
+  justify-content:center;
+  border-radius:50%;
+  color:#754a12;
+  background:radial-gradient(circle at 30% 25%,#fff9d8,#e5bd63 65%,#a87525);
+  box-shadow:0 3px 7px #76521c;
+  font-size:20px;
 }
 
-.admin-link{
-  color:#d9b879;
-  text-decoration:none;
+.raffle-balls.spinning span{
+  animation:ballMix .45s ease-in-out infinite alternate;
+}
+
+.raffle-balls span:nth-child(2n){animation-delay:.12s}
+
+@keyframes ballMix{
+  from{transform:translate(0,0) rotate(0deg)}
+  to{transform:translate(8px,-10px) rotate(35deg)}
+}
+
+.raffle-machine-neck{
+  width:95px;
+  height:24px;
+  margin:-2px auto 0;
+  background:linear-gradient(90deg,#8b5b20,#f3d17c,#8b5b20);
+}
+
+.raffle-machine-base{
+  max-width:245px;
+  margin:auto;
+  padding:18px 10px;
+  border:3px solid #d5aa52;
+  border-radius:12px 12px 22px 22px;
+  background:linear-gradient(135deg,#30241b,#090909);
+  box-shadow:0 8px 18px rgba(0,0,0,.4);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.raffle-machine-base span{
   font-size:12px;
-  border:1px solid #d9b87966;
-  padding:5px 13px;
-  border-radius:20px;
-  transition:.2s;
+  letter-spacing:3px;
+  color:#d7b66c;
 }
 
-.admin-link:hover{
-  background:#d9b879;
-  color:#211b17;
+.raffle-machine-base strong{
+  font-size:16px;
+  color:#f8e3ad;
 }
 
-@media(max-width:600px){
-  .header-actions{gap:10px}
-  .header-note{font-size:11px}
-  .admin-link{font-size:11px;padding:4px 9px}
+.raffle-prizes{
+  max-width:500px;
+  margin:20px auto;
+  display:grid;
+  gap:10px;
 }
-footer{
-  background:#211b17;
-  color:#d6c9b8;
+
+.raffle-prizes div{
+  padding:12px;
+  border:1px solid #c9a45b;
+  border-radius:10px;
+  background:rgba(212,174,99,.09);
+  color:#f4dfb4;
   text-align:center;
-  padding:28px 15px;
-  font-size:13px;
+  font-weight:700;
 }
 
-@media(max-width:600px){
-  header{padding:15px 20px}
-  .brand{font-size:23px}
-  .hero{
-    min-height:520px;
-    padding:55px 25px;
-    background-position:center;
-  }
-  .hero p{font-size:15px}
-  .btn{width:100%;text-align:center}
-  .intro{padding-top:45px}
-}
-  
-/* طراحی لوکس بخش درباره مهرآئین */
-.about-us {
-  max-width: 850px;
-  margin: 55px auto;
-  padding: 45px 30px;
-  text-align: center;
-  background: linear-gradient(145deg, #fffaf0, #f3e8d5);
-  border: 1px solid #c5a15b;
-  border-radius: 22px;
-  box-shadow: 0 12px 35px rgba(65, 45, 20, 0.10);
-  color: #38291f;
+.raffle-coming{
+  max-width:340px;
+  margin:18px auto 0;
+  padding:13px;
+  color:#392712;
+  background:linear-gradient(100deg,#b88b32,#ffe5a0,#b88b32);
+  border:1px solid #fff0c0;
+  border-radius:14px;
+  font-weight:900;
+  box-shadow:0 5px 18px #0004;
 }
 
-.about-us h2 {
-  color: #9b7435;
-  font-size: 27px;
-  margin-bottom: 15px;
+.raffle-spin{
+  margin-top:15px;
+  padding:13px 28px;
+  border:1px solid #fff0c0;
+  border-radius:14px;
+  background:linear-gradient(100deg,#b88b32,#ffe5a0,#b88b32);
+  color:#392712;
+  font-family:inherit;
+  font-weight:900;
+  font-size:16px;
+  cursor:pointer;
 }
 
-.about-us .divider {
-  width: 65px;
-  height: 2px;
-  background: #c5a15b;
-  margin: 18px auto 25px;
+.raffle-spin:disabled{opacity:.6;cursor:wait}
+
+.raffle-result{
+  max-width:450px;
+  margin:22px auto;
+  padding:20px;
+  border:2px solid #d5aa52;
+  border-radius:16px;
+  background:linear-gradient(135deg,#30241b,#090909);
+  color:#f8e3ad;
+  text-align:center;
+  box-shadow:0 0 22px rgba(213,170,82,.25);
 }
 
-.about-us p {
-  line-height: 2.2;
-  margin: 12px 0;
-  font-size: 15px;
+.raffle-result span{
+  display:block;
+  margin-bottom:12px;
+  font-size:16px;
+  color:#d5aa52;
 }
 
-.about-us strong {
-  color: #89652d;
+.raffle-result strong{
+  display:block;
+  font-size:19px;
+  line-height:1.8;
 }
 
-.about-us a {
-  color: #805c27;
-  text-decoration: none;
-  font-weight: 700;
-  direction: ltr;
-  display: inline-block;
-  transition: color .2s ease;
+.services{
+  padding:65px 6%;
+  margin:35px 0;
+  text-align:center;
+  background:linear-gradient(145deg,#fffdf8,#f8f0df);
+  border-radius:26px;
 }
 
-.about-us a:hover {
-  color: #bd9144;
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  margin-top:35px;
 }
 
-@media(max-width:600px) {
-  .about-us {
-    margin: 35px 16px;
-    padding: 32px 20px;
-  }
-
-  .about-us h2 {
-    font-size: 23px;
-  }
-}
-  
-.about-actions {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 28px;
+.service-card{
+  background:linear-gradient(160deg,#fffdf8,#fff8eb);
+  padding:26px 20px;
+  border:1px solid #d9bd86;
+  border-radius:22px;
+  box-shadow:0 12px 30px rgba(80,55,20,.09);
+  transition:all .3s ease;
+  overflow:hidden;
 }
 
-.about-btn {
-  display: inline-block;
-  padding: 13px 24px;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: .25s ease;
+.service-card:hover{
+  transform:translateY(-7px);
+  box-shadow:0 20px 38px rgba(80,55,20,.16);
+  border-color:#b99553;
 }
 
-.call-btn {
-  background: #98733b;
-  color: #fff !important;
+.service-image{
+  display:block;
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  object-position:center 35%;
+  background:#f3e8d5;
+  border-radius:14px;
+  margin-bottom:18px;
+  transition:transform .5s ease;
 }
 
-.map-btn {
-  background: #fff;
-  color: #89652d !important;
-  border: 1px solid #c5a15b;
-}
-
-.about-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 15px rgba(0,0,0,.12);
-}
-
-@media(max-width:600px) {
-  .about-actions {
-    flex-direction: column;
-  }
-
-  .about-btn {
-    width: 100%;
-    box-sizing: border-box;
-    text-align: center;
-  }
-}
-.whatsapp-btn {
-  background: #23865a;
-  color: #fff !important;
-  border: 1px solid #23865a;
-}
-
-.whatsapp-btn:hover {
-  background: #176b46;
-}
-
-.mobile-contact {
-  display: none;
-}
-
-
-@media(max-width:600px) {
-  .mobile-contact {
-    display: flex;
-    position: fixed;
-    bottom: 0;
-    right: 0;
-    left: 0;
-    z-index: 9999;
-    gap: 12px;
-    padding: 12px 16px;
-    background: rgba(255,250,240,.97);
-    border-top: 1px solid #c5a15b;
-    box-shadow: 0 -6px 22px rgba(80,55,20,.14);
-    backdrop-filter: blur(10px);
-  }
-
-  .mobile-contact a {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    box-sizing: border-box;
-    text-align: center;
-    border-radius: 16px;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 15px;
-    box-shadow: 0 5px 13px rgba(0,0,0,.13);
-    transition: transform .2s ease, filter .2s ease;
-  }
-
-  .mobile-contact a:active {
-    transform: scale(.96);
-    filter: brightness(.92);
-  }
-
-  .mobile-contact a:first-child {
-    background: linear-gradient(135deg,#b89555,#80602e);
-    color: #fff;
-  }
-
-  .mobile-contact a:last-child {
-    background: linear-gradient(135deg,#2da66d,#187447);
-    color: #fff;
-  }
-
-  body {
-    padding-bottom: 82px;
-  }
-}
-
-
-.services {
-  padding: 65px 6%;
-  margin: 35px 0;
-  text-align: center;
-  background: linear-gradient(145deg, #fffdf8, #f8f0df);
-  border-radius: 26px;
-}
-
-.services h2 {
-  color: #80602e;
-  font-size: 27px;
-  margin-bottom: 12px;
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  margin-top: 35px;
-}
-
-.service-card {
-  background: linear-gradient(160deg,#fffdf8,#fff8eb);
-  padding: 26px 20px;
-  border: 1px solid #d9bd86;
-  border-radius: 22px;
-  box-shadow: 0 12px 30px rgba(80,55,20,.09);
-  transition: all .3s ease;
-  overflow: hidden;
-}
-
-.service-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 20px 38px rgba(80,55,20,.16);
-  border-color: #b99553;
-}
-.service-card:active {
-  transform: scale(0.97);
-  border-color: #b99553;
-  box-shadow: 0 8px 24px rgba(185,149,83,.25);
-  transition: all .15s ease;
-}
-.service-icon {
-  font-size: 38px;
-  margin-bottom: 14px;
-}
-
-.service-card h3 {
-  color: #80602e;
-  font-size: 18px;
-  margin-bottom: 12px;
-}
-
-.service-card p {
-  color: #655b4e;
-  line-height: 2;
-  font-size: 14px;
-}
-
-@media(max-width:600px) {
-  .services {
-    padding: 40px 18px;
-  }
-
-  .services-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .service-card {
-    padding: 25px 18px;
-  }
-}
-  .service-image {
-  display: block;
-  width: 100%;
-  height: 230px;
-object-fit: cover;
-  object-position: center 35%;
-  background: #f3e8d5;
-  border-radius: 14px;
-  margin-bottom: 18px;
-    transition: transform .5s ease;
-transform-origin: center;
-}
-  .service-card:hover .service-image {
-  transform: scale(1.06);
-}
-.service-card {
-  overflow: hidden;
-}
-
-@media(max-width:600px) {
-  .service-image {
-    height: 200px;
-  }
-}
-  /* نوار زنجیره‌ای نظرات مهرآئین */
+.service-card:hover .service-image{transform:scale(1.04)}
+.service-card h3{color:#80602e;font-size:18px;margin-bottom:12px}
+.service-card p{color:#655b4e;line-height:2;font-size:14px}
 
 .testimonials{
   margin:55px 0;
@@ -535,23 +396,17 @@ transform-origin: center;
   margin:0 15px 8px;
 }
 
-.testimonials-intro{
-  color:#e8dcc9;
-  font-size:14px;
-  margin-bottom:30px;
-}
+.testimonials-intro{color:#e8dcc9;font-size:14px;margin-bottom:30px}
 
 .review-track{
   display:flex;
   width:max-content;
-   gap:0;
+  gap:0;
   direction:ltr;
   animation:reviewScroll 65s linear infinite;
 }
 
-.review-track:hover{
-  animation-play-state:paused;
-}
+.review-track:hover{animation-play-state:paused}
 
 .review-group{
   display:flex;
@@ -572,774 +427,397 @@ transform-origin: center;
   box-shadow:0 8px 25px #0003;
 }
 
-.review-stars{
-  color:#b18a43;
-  font-size:17px;
-  letter-spacing:3px;
-}
-
-.review-card p{
-  color:#554637;
-  font-size:13px;
-  line-height:2;
-  margin:12px 0;
-}
-
-.review-card strong{
-  color:#89652d;
-  font-size:13px;
-}
-
-.review-label{
-  color:#98733b;
-  font-size:10px;
-  margin-right:6px;
-}
+.review-stars{color:#b18a43;font-size:17px;letter-spacing:3px}
+.review-card p{color:#554637;font-size:13px;line-height:2;margin:12px 0}
+.review-card strong{color:#89652d;font-size:13px}
 
 @keyframes reviewScroll{
-  from{
-    transform:translateX(0);
-  }
-  to{
-    transform:translateX(50%);
-  }
+  from{transform:translateX(0)}
+  to{transform:translateX(50%)}
 }
 
+.about-us{
+  max-width:850px;
+  margin:55px auto;
+  padding:45px 30px;
+  text-align:center;
+  background:linear-gradient(145deg,#fffaf0,#f3e8d5);
+  border:1px solid #c5a15b;
+  border-radius:22px;
+  box-shadow:0 12px 35px rgba(65,45,20,.10);
+  color:#38291f;
+}
+
+.about-us h2{color:#9b7435;font-size:27px;margin-bottom:15px}
+.about-us p{line-height:2.2;margin:12px 0;font-size:15px}
+.about-us strong{color:#89652d}
+
+.about-us a{
+  color:#805c27;
+  text-decoration:none;
+  font-weight:700;
+  direction:ltr;
+  display:inline-block;
+}
+
+.about-actions{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:28px;
+}
+
+.about-btn{
+  display:inline-block;
+  padding:13px 24px;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:700;
+  text-decoration:none;
+}
+
+.call-btn{background:#98733b;color:#fff!important}
+.map-btn{background:#fff;color:#89652d!important;border:1px solid #c5a15b}
+.whatsapp-btn{background:#23865a;color:#fff!important;border:1px solid #23865a}
+
+footer{
+  background:#211b17;
+  color:#d6c9b8;
+  text-align:center;
+  padding:28px 15px;
+  font-size:13px;
+}
+
+.mobile-contact{display:none}
+
 @media(max-width:600px){
-  .testimonials{
-    padding:40px 0;
-    margin:35px 0;
-    border-radius:18px;
+  header{padding:15px 12px}
+  .header-actions{gap:8px}
+  .header-note{font-size:11px}
+  .admin-link{font-size:10px;padding:4px 8px}
+  main{padding:20px 12px 45px}
+  .hero-image{height:220px;border-radius:18px;background-size:cover;margin-bottom:20px}
+  .hero-content{padding:24px 16px 28px;margin-bottom:22px;border-radius:20px}
+  .hero-content h1{font-size:23px;line-height:1.8;margin-bottom:12px}
+  .hero-content p{font-size:14px;line-height:2}
+  .hero-buttons{flex-direction:column;gap:12px}
+  .hero-buttons .btn{width:100%;text-align:center}
+  .intro{padding-top:45px}
+  .services{padding:40px 18px}
+  .services-grid{grid-template-columns:1fr;gap:15px}
+  .service-card{padding:25px 18px}
+  .service-image{height:200px}
+  .testimonials{padding:40px 0;margin:35px 0;border-radius:18px}
+  .testimonials h2{font-size:23px}
+  .review-card{width:255px;min-height:180px}
+  .review-track{animation-duration:55s}
+  .about-us{margin:35px 4px;padding:32px 20px}
+  .about-us h2{font-size:23px}
+  .about-actions{flex-direction:column}
+  .about-btn{width:100%;box-sizing:border-box;text-align:center}
+  .raffle-title{font-size:21px}
+  .raffle-globe{width:210px;height:210px}
+  .mobile-contact{
+    display:flex;
+    position:fixed;
+    bottom:0;
+    right:0;
+    left:0;
+    z-index:9999;
+    gap:12px;
+    padding:12px 16px;
+    background:rgba(255,250,240,.97);
+    border-top:1px solid #c5a15b;
+    box-shadow:0 -6px 22px rgba(80,55,20,.14);
+    backdrop-filter:blur(10px);
   }
-
-  .testimonials h2{
-    font-size:23px;
+  .mobile-contact a{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:48px;
+    text-align:center;
+    border-radius:16px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:15px;
+    color:#fff;
   }
-
-  .review-card{
-    width:255px;
-    min-height:180px;
-  }
-
-  .review-track{
-    animation-duration:55s;
-  }
+  .mobile-contact a:first-child{background:linear-gradient(135deg,#b89555,#80602e)}
+  .mobile-contact a:last-child{background:linear-gradient(135deg,#2da66d,#187447)}
+  body{padding-bottom:82px}
 }
 
 @media(prefers-reduced-motion:reduce){
-  .review-track{
-    animation:none;
-  }
-}
-  .wheel-disc {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(
-    #f5d98e 0deg 180deg,
-    #78501d 180deg 360deg
-  );
-  transition: transform 4s cubic-bezier(.15,.75,.2,1);
-  z-index: 1;
+  .review-track{animation:none}
 }
 </style>
 </head>
 
 <body>
 
-
 <header>
-<div class="header-actions">
- <a class="admin-link" href="./admin.html">ورود مدیریت</a>
-<a class="admin-link" href="./club.html">باشگاه مشتریان</a>
-  <div class="header-note">تشریفات و همراهی با احترام</div>
-</div>
+  <div class="header-actions">
+    <a class="admin-link" href="./admin.html">ورود مدیریت</a>
+    <a class="admin-link" href="./club.html">باشگاه مشتریان</a>
+    <div class="header-note">تشریفات و همراهی با احترام</div>
+  </div>
 </header>
 
 <main>
 
- <section class="hero-image"></section>
+<section class="hero-image"></section>
 
 <section class="hero-content">
-    <h1>مهرآئین؛ امضای احترام در لحظه‌های ماندگار</h1>
+  <h1>مهرآئین؛ امضای احترام در لحظه‌های ماندگار</h1>
+  <p>
+    از برگزاری مجالس ترحیم و خدمات پذیرایی تا میزآرایی و تشریفات اختصاصی؛
+    هر جزئیات با نهایت دقت، سلیقه و احترام، در شأن شما و عزیزانتان.
+  </p>
 
-    <p>
-     از برگزاری مجالس ترحیم و خدمات پذیرایی تا میزآرایی و تشریفات اختصاصی؛
-هر جزئیات با نهایت دقت، سلیقه و احترام، در شأن شما و عزیزانتان.
-    </p>
-<div class="hero-buttons">
-  <a class="btn" href="./request.html">
-  درخواست خدمات
-</a>
-
-<a class="btn" href="https://wa.me/989338399016?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D9%88%20%D9%87%D9%85%D8%A7%D9%87%D9%86%DA%AF%DB%8C%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%AA%D8%B4%D8%B1%DB%8C%D9%81%D8%A7%D8%AA%DB%8C%20%D9%85%D9%87%D8%B1%D8%A2%D8%A6%DB%8C%D9%86%20%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%DB%8C%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85."
-   target="_blank" rel="noopener">
-  مشاوره در واتساپ
-</a>
-</div>  
+  <div class="hero-buttons">
+    <a class="btn" href="./request.html">درخواست خدمات</a>
+    <a class="btn" href="https://wa.me/989338399016?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D9%88%20%D9%87%D9%85%D8%A7%D9%87%D9%86%DA%AF%DB%8C%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%AA%D8%B4%D8%B1%DB%8C%D9%81%D8%A7%D8%AA%DB%8C%20%D9%85%D9%87%D8%B1%D8%A2%D8%A6%DB%8C%D9%86%20%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%DB%8C%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85." target="_blank" rel="noopener">مشاوره در واتساپ</a>
+  </div>
 </section>
-<section style="text-align:center; margin:25px 0 40px; padding:30px 20px; background:linear-gradient(145deg,#fffaf0,#f3e8d5); border:1px solid #c5a15b; border-radius:22px;">
+
+<section style="text-align:center;margin:25px 0 40px;padding:30px 20px;background:linear-gradient(145deg,#fffaf0,#f3e8d5);border:1px solid #c5a15b;border-radius:22px;">
   <h2 style="color:#80602e;">سفر زیارتی کربلا</h2>
   <p style="color:#716457;">برای ثبت درخواست و اعلام آمادگی سفر زیارتی کربلا اقدام کنید.</p>
   <a class="btn" href="./karbala.html">ثبت‌نام سفر کربلا</a>
 </section>
-  <section class="intro">
-    <h2>همراهی شایسته، با مهر و احترام</h2>
-    <div class="divider"></div>
-    <p>
-      مهرآئین با هدف ارائه خدمات تشریفاتی منظم و آبرومند،
-      در کنار شماست تا هماهنگی امور مراسم با آرامش،
-      دقت و توجه به جزئیات انجام شود.
-    </p>
-  </section>
-  <section class="raffle-box">
+
+<section class="intro">
+  <h2>همراهی شایسته، با مهر و احترام</h2>
+  <div class="divider"></div>
+  <p>
+    مهرآئین با هدف ارائه خدمات تشریفاتی منظم و آبرومند،
+    در کنار شماست تا هماهنگی امور مراسم با آرامش،
+    دقت و توجه به جزئیات انجام شود.
+  </p>
+</section>
+
+<section class="raffle-box">
   <div class="raffle-decoration">✦ مهرآئین ✦</div>
   <div class="raffle-title">قرعه‌کشی بزرگ مهرآئین</div>
   <div class="raffle-subtitle">شانس برنده شدن یک سفر رؤیایی</div>
 
+  <div class="raffle-machine">
+    <div class="raffle-machine-title">دستگاه قرعه‌کشی مهرآئین</div>
 
-<div class="raffle-machine">
-  <div class="raffle-machine-title">دستگاه قرعه‌کشی مهرآئین</div>
+    <div class="raffle-globe">
+      <div class="raffle-balls">
+        <span>✦</span><span>✦</span><span>✦</span>
+        <span>✦</span><span>✦</span><span>✦</span>
+        <span>✦</span><span>✦</span><span>✦</span>
+        <span>✦</span><span>✦</span><span>✦</span>
+      </div>
+    </div>
 
-  <div class="raffle-globe">
-    <div class="raffle-balls">
-      <span>✦</span><span>✦</span><span>✦</span>
-      <span>✦</span><span>✦</span><span>✦</span>
-      <span>✦</span><span>✦</span><span>✦</span>
-      <span>✦</span><span>✦</span><span>✦</span>
+    <div class="raffle-machine-neck"></div>
+    <div class="raffle-machine-base">
+      <span>MEHRAYIN</span>
+      <strong>قرعه‌کشی بزرگ مهرآئین</strong>
     </div>
   </div>
 
-  <div class="raffle-machine-neck"></div>
-  <div class="raffle-machine-base">
-    <span>MEHRAYIN</span>
-    <strong>قرعه‌کشی بزرگ مهرآئین</strong>
+  <div class="raffle-prizes">
+    <div>🕋 تخفیف ویژه سفر کربلا</div>
+    <div>🎟️ پوچ</div>
+    <div>🌸 تخفیف گل‌آرایی و تزئین مراسم</div>
+    <div>🎟️ پوچ</div>
+    <div>🍽️ تخفیف تشریفات و پذیرایی مجالس</div>
+    <div>🎟️ پوچ</div>
+    <div>✨ تخفیف طراحی و اجرای دکور مراسم</div>
+    <div>🎟️ پوچ</div>
+    <div>🎉 تخفیف هماهنگی و اجرای مراسم‌های خاص</div>
+    <div>🎟️ پوچ</div>
   </div>
-</div>
 
-<div class="raffle-prizes">
-  <div>🕋 تخفیف ویژه سفر کربلا</div>
-  <div>🎟️ پوچ</div>
-  <div>🌸 تخفیف گل‌آرایی و تزئین مراسم</div>
-  <div>🎟️ پوچ</div>
-  <div>🍽️ تخفیف تشریفات و پذیرایی مجالس</div>
-  <div>🎟️ پوچ</div>
-  <div>✨ تخفیف طراحی و اجرای دکور مراسم</div>
-  <div>🎟️ پوچ</div>
-  <div>🎉 تخفیف هماهنگی و اجرای مراسم‌های خاص</div>
-  <div>🎟️ پوچ</div>
-</div>
-<div class="raffle-coming">
-  🎁 قرعه‌کشی به‌زودی برگزار می‌شود
-</div>
+  <div class="raffle-coming">🎁 قرعه‌کشی به‌زودی برگزار می‌شود</div>
 
-<button type="button" id="spinRaffle" class="raffle-spin">
-  🎁 شروع قرعه‌کشی
-</button>
+  <button type="button" id="spinRaffle" class="raffle-spin">
+    🎁 شروع قرعه‌کشی
+  </button>
+
+  <div id="raffleResult" class="raffle-result" style="display:none;">
+    <span>🎉 نتیجه قرعه‌کشی</span>
+    <strong id="raffleWinner"></strong>
+  </div>
 </section>
-
 
 <section class="services" id="services">
   <h2>خدمات مهرآئین</h2>
   <div class="divider"></div>
 
   <div class="services-grid">
-
     <div class="service-card">
-      <img class="service-image"
-src="./mehrayin-wedding-service.png"
-     alt="تشریفات مجالس عروسی"
-     loading="lazy">
+      <img class="service-image" src="./mehrayin-wedding-service.png" alt="تشریفات مجالس عروسی" loading="lazy">
       <h3>تشریفات مجالس عروسی</h3>
       <p>همراهی در برنامه‌ریزی و هماهنگی مراسم عروسی با دقت و سلیقه.</p>
     </div>
 
     <div class="service-card">
-      <img class="service-image"
-  src="./Golden%20Wedding%20Hall%20Romance.png"
-     alt="مراسم نامزدی و بله‌برون"
-     loading="lazy">
+      <img class="service-image" src="./Golden%20Wedding%20Hall%20Romance.png" alt="مراسم نامزدی و بله‌برون" loading="lazy">
       <h3>مراسم نامزدی و بله‌برون</h3>
       <p>هماهنگی جزئیات مراسم در فضایی زیبا، آبرومند و خاطره‌انگیز.</p>
     </div>
 
     <div class="service-card">
-     <img class="service-image"
-     src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=500&q=65"
-     alt="جشن‌ها و مناسبت‌ها"
-     loading="lazy">
+      <img class="service-image" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=500&q=65" alt="جشن‌ها و مناسبت‌ها" loading="lazy">
       <h3>جشن‌ها و مناسبت‌ها</h3>
       <p>برنامه‌ریزی و همراهی برای جشن‌های خانوادگی و مناسبت‌های ویژه.</p>
     </div>
 
     <div class="service-card">
-     <img class="service-image"
-     src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=500&q=65"
-     alt="مشاوره و هماهنگی مراسم"
-     loading="lazy">
+      <img class="service-image" src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=500&q=65" alt="مشاوره و هماهنگی مراسم" loading="lazy">
       <h3>مشاوره و هماهنگی</h3>
       <p>دریافت راهنمایی و هماهنگی متناسب با نیاز و سلیقه شما.</p>
     </div>
-<div class="service-card">
-  <img class="service-image"
-     src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=500&q=65"
-     alt="خدمات مهمانداری مراسم"
-     loading="lazy">
-  <h3>مهماندار خانم و آقا</h3>
-  <p>خدمات مهمانداری و پذیرایی با آراستگی، نظم و احترام.</p>
-</div>
 
-<div class="service-card">
-  <img class="service-image"
-     src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=500&q=65"
-     alt="لوازم و تجهیزات تشریفات"
-     loading="lazy">
-  <h3>اجاره لوازم تشریفات</h3>
-  <p>تأمین لوازم و تجهیزات موردنیاز برای برگزاری مراسم.</p>
-</div>
+    <div class="service-card">
+      <img class="service-image" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=500&q=65" alt="خدمات مهمانداری مراسم" loading="lazy">
+      <h3>مهماندار خانم و آقا</h3>
+      <p>خدمات مهمانداری و پذیرایی با آراستگی، نظم و احترام.</p>
+    </div>
 
-<div class="service-card">
-  <img class="service-image"
-     src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=500&q=65"
-     alt="میزآرایی لوکس مراسم"
-     loading="lazy">
-  <h3>میزآرایی لوکس و باسلیقه</h3>
-  <p>چیدمان و طراحی میز با ظرافت، هماهنگی و جلوه‌ای چشم‌نواز.</p>
-</div>
+    <div class="service-card">
+      <img class="service-image" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=500&q=65" alt="لوازم و تجهیزات تشریفات" loading="lazy">
+      <h3>اجاره لوازم تشریفات</h3>
+      <p>تأمین لوازم و تجهیزات موردنیاز برای برگزاری مراسم.</p>
+    </div>
 
-<div class="service-card">
-  <img class="service-image"
-     src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=500&q=65"
-     alt="تاج گل طبیعی و شبه‌طبیعی"
-     loading="lazy">
-  <h3>تاج گل طبیعی و شبه‌طبیعی</h3>
-  <p>ارائه تاج گل زیبا و متناسب با مناسبت و سلیقه شما.</p>
-</div>
+    <div class="service-card">
+      <img class="service-image" src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=500&q=65" alt="میزآرایی لوکس مراسم" loading="lazy">
+      <h3>میزآرایی لوکس و باسلیقه</h3>
+      <p>چیدمان و طراحی میز با ظرافت، هماهنگی و جلوه‌ای چشم‌نواز.</p>
+    </div>
+
+    <div class="service-card">
+      <img class="service-image" src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=500&q=65" alt="تاج گل طبیعی و شبه‌طبیعی" loading="lazy">
+      <h3>تاج گل طبیعی و شبه‌طبیعی</h3>
+      <p>ارائه تاج گل زیبا و متناسب با مناسبت و سلیقه شما.</p>
+    </div>
   </div>
 </section>
-  <section class="about-us" id="about"> 
+
+<section class="about-us" id="about">
+
   <section class="testimonials">
+    <h2>همراهی شما، افتخار مهرآئین است</h2>
+    <div class="divider"></div>
+    <p class="testimonials-intro">روایت تجربه همراهی با مهرآئین</p>
 
-  <h2>همراهی شما، افتخار مهرآئین است</h2>
+    <div class="review-track">
+      <div class="review-group">
 
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>توجه به جزئیات و نظم در برنامه‌ریزی برای ما بسیار ارزشمند بود.</p><strong>سجاد محمدزاده</strong></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>طراحی و چیدمان مراسم بسیار زیبا و چشم‌نواز بود.</p><strong>زهرا فکوری</strong></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>برخورد محترمانه و هماهنگی مناسب، تجربه خوبی برایمان ساخت.</p><strong>نازنین ثابتی</strong></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>زیبایی میزآرایی و هماهنگی رنگ‌ها واقعاً قابل توجه بود.</p><strong>سید احمد موسوی</strong></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>همراهی و راهنمایی مجموعه در برنامه‌ریزی مراسم آرامش‌بخش بود.</p><strong>هاشم نقدی</strong></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>فضای مراسم با سلیقه و ظرافت زیبایی طراحی شده بود.</p><strong>علی بتولیان</strong></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>نظم و توجه به خواسته‌های خانواده برای ما اهمیت زیادی داشت.</p><strong>جواد حامدزاده</strong></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>چیدمان و جلوه بصری مراسم بسیار دلنشین بود.</p><strong>زهرا خسروی</strong></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>رفتار محترمانه و پیگیری امور، حس اعتماد ایجاد می‌کرد.</p><strong>فاطمه سادات حسینی موسوی</strong></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>گل‌آرایی و انتخاب جزئیات، جلوه خاصی به فضا داده بود.</p><strong>نفیسه خداپرست</strong></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>هماهنگی خدمات و توجه به زمان‌بندی برایمان ارزشمند بود.</p><strong>سید علی محمدیان</strong></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>سادگی و زیبایی طراحی، فضای متفاوتی ایجاد کرده بود.</p><strong>عادل بهرامیان</strong></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>پاسخ‌گویی و راهنمایی در انتخاب خدمات بسیار خوب بود.</p><strong>بیژن صادقیان</strong></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>هماهنگی رنگ‌ها و چیدمان، جلوه‌ای شیک به مراسم بخشیده بود.</p><strong>اکبر صدری پور</strong></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>توجه به احترام خانواده و جزئیات مراسم برایمان مهم بود.</p><strong>هما رحیمی</strong></div>
+
+      </div>
+    </div>
+  </section>
+
+  <h2>درباره مهرآئین</h2>
   <div class="divider"></div>
 
-  <p class="testimonials-intro">
-    روایت تجربه همراهی با مهرآئین
-  </p>
+  <p>مهرآئین؛ تشریفات و همراهی با احترام، همراه شما در لحظه‌های مهم زندگی.</p>
+  <p><strong>مدیریت:</strong> خانم افهمی</p>
+  <p><strong>نشانی:</strong> خراسان رضوی، مشهد مقدس، بلوار کلاهدوز، کلاهدوز ۴۲</p>
+  <p><strong>شماره تماس:</strong></p>
+  <p><a href="tel:09157895048">۰۹۱۵۷۸۹۵۰۴۸</a></p>
+  <p><a href="tel:09338399016">۰۹۳۳۸۳۹۹۰۱۶</a></p>
 
-  <div class="review-track">
-
-    <div class="review-group">
-
-     
-<div class="review-card">
-  <div class="review-stars">★★★★★</div>
-  <p>توجه به جزئیات و نظم در برنامه‌ریزی برای ما بسیار ارزشمند بود.</p>
-  <strong>سجاد محمدزاده</strong>
-</div>
-
-<div class="review-card">
-  <div class="review-stars">★★★★★</div>
-  <p>طراحی و چیدمان مراسم بسیار زیبا و چشم‌نواز بود.</p>
-  <strong>زهرا فکوری</strong>
-</div>
-
-<div class="review-card">
-  <div class="review-stars">★★★★★</div>
-  <p>برخورد محترمانه و هماهنگی مناسب، تجربه خوبی برایمان ساخت.</p>
-  <strong>نازنین ثابتی</strong>
-</div>
-
-<div class="review-card">
-  <div class="review-stars">★★★★★</div>
-  <p>زیبایی میزآرایی و هماهنگی رنگ‌ها واقعاً قابل توجه بود.</p>
-  <strong>سید احمد موسوی</strong>
-</div>
-
-<div class="review-card">
-  <div class="review-stars">★★★★★</div>
-  <p>همراهی و راهنمایی مجموعه در برنامه‌ریزی مراسم آرامش‌بخش بود.</p>
-  <strong>هاشم نقدی</strong>
-</div>
-
-<div class="review-card">
-  <div class="review-stars">★★★★★</div>
-  <p>فضای مراسم با سلیقه و ظرافت زیبایی طراحی شده بود.</p>
-  <strong>علی بتولیان</strong>
-</div>
-
-<div class="review-card">
-  <div class="review-stars">★★★★★</div>
-  <p>نظم و توجه به خواسته‌های خانواده برای ما اهمیت زیادی داشت.</p>
-  <strong>جواد حامدزاده</strong>
-</div>
-
-<div class="review-card">
-  <div class="review-stars">★★★★★</div>
-  <p>چیدمان و جلوه بصری مراسم بسیار دلنشین بود.</p>
-  <strong>زهرا خسروی</strong>
-</div>
-
-<div class="review-card">
-  <div class="review-stars">★★★★★</div>
-  <p>رفتار محترمانه و پیگیری امور، حس اعتماد ایجاد می‌کرد.</p>
-  <strong>فاطمه سادات حسینی موسوی</strong>
-</div>
-
-<div class="review-card">
-  <div class="review-stars">★★★★★</div>
-  <p>گل‌آرایی و انتخاب جزئیات، جلوه خاصی به فضا داده بود.</p>
-  <strong>نفیسه خداپرست</strong>
-</div>
-
-<div class="review-card">
-  <div class="review-stars">★★★★★</div>
-  <p>هماهنگی خدمات و توجه به زمان‌بندی برایمان ارزشمند بود.</p>
-  <strong>سید علی محمدیان</strong>
-</div>
-
-<div class="review-card">
-  <div class="review-stars">★★★★★</div>
-  <p>سادگی و زیبایی طراحی، فضای متفاوتی ایجاد کرده بود.</p>
-  <strong>عادل بهرامیان</strong>
-</div>
-
-<div class="review-card">
-  <div class="review-stars">★★★★★</div>
-  <p>پاسخ‌گویی و راهنمایی در انتخاب خدمات بسیار خوب بود.</p>
-  <strong>بیژن صادقیان</strong>
-</div>
-
-<div class="review-card">
-  <div class="review-stars">★★★★★</div>
-  <p>هماهنگی رنگ‌ها و چیدمان، جلوه‌ای شیک به مراسم بخشیده بود.</p>
-  <strong>اکبر صدری پور</strong>
-</div>
-
-<div class="review-card">
-  <div class="review-stars">★★★★★</div>
-  <p>توجه به احترام خانواده و جزئیات مراسم برایمان مهم بود.</p>
-  <strong>هما رحیمی</strong>
-</div>
-
-  
+  <div class="about-actions">
+    <a class="about-btn call-btn" href="tel:09157895048">☎ تماس با مدیریت</a>
+    <a class="about-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=8H7M%2B94R%2C+Mashhad%2C+Iran" target="_blank" rel="noopener">📍 مشاهده نشانی روی نقشه</a>
+    <a class="about-btn whatsapp-btn" href="https://wa.me/989338399016?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AF%D8%B1%DB%8C%D8%A7%D9%81%D8%AA%20%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D9%85%D9%87%D8%B1%D8%A2%D8%A6%DB%8C%D9%86%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85." target="_blank" rel="noopener">واتساپ مدیریت</a>
   </div>
-    </section>
-    <h2>درباره مهرآئین</h2>
-    <div class="divider"></div>
 
-    <p>
-      مهرآئین؛ تشریفات و همراهی با احترام،
-      همراه شما در لحظه‌های مهم زندگی.
-    </p>
-
-    <p><strong>مدیریت:</strong> خانم افهمی</p>
-
-    <p>
-      <strong>نشانی:</strong>
-      خراسان رضوی، مشهد مقدس،
-      بلوار کلاهدوز، کلاهدوز ۴۲
-    </p>
-
-    <p><strong>شماره تماس:</strong></p>
-
-    <p>
-      <a href="tel:09157895048">۰۹۱۵۷۸۹۵۰۴۸</a>
-    </p>
-
-    <p>
-      <a href="tel:09338399016">۰۹۳۳۸۳۹۹۰۱۶</a>
-    </p>
-    
-<div class="about-actions">
-  <a class="about-btn call-btn" href="tel:09157895048">
-    ☎ تماس با مدیریت
-  </a>
-
-  <a class="about-btn map-btn"
-     href="https://www.google.com/maps/search/?api=1&query=8H7M%2B94R%2C+Mashhad%2C+Iran"
-     target="_blank" rel="noopener">
-    📍 مشاهده نشانی روی نقشه
-  </a>
-<a class="about-btn whatsapp-btn"
-   href="https://wa.me/989338399016?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AF%D8%B1%DB%8C%D8%A7%D9%81%D8%AA%20%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D9%85%D9%87%D8%B1%D8%A2%D8%A6%DB%8C%D9%86%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85."
-   target="_blank" rel="noopener">
-  واتساپ مدیریت
-</a>
-
-</div>
-  </section>
+</section>
 
 </main>
 
-<footer>
-  تشریفات مهرآئین · مشهد مقدس
-</footer>
+<footer>تشریفات مهرآئین · مشهد مقدس</footer>
 
 <div class="mobile-contact">
   <a href="tel:09157895048">☎ تماس</a>
-  <a href="https://wa.me/989338399016?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AF%D8%B1%DB%8C%D8%A7%D9%81%D8%AA%20%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D9%85%D9%87%D8%B1%D8%A2%D8%A6%DB%8C%D9%86%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85."
-     target="_blank" rel="noopener">واتساپ</a>
-</div>  
-  <script>
-  const reviewTrack = document.querySelector(".review-track");
-  const originalReviewGroup = reviewTrack?.querySelector(".review-group");
-
-  if (reviewTrack && originalReviewGroup) {
-    const duplicateReviewGroup = originalReviewGroup.cloneNode(true);
-
-    duplicateReviewGroup.setAttribute("aria-hidden", "true");
-    duplicateReviewGroup.dataset.reviewClone = "true";
-
-    reviewTrack.appendChild(duplicateReviewGroup);
-  }
-</script>
-  
-
-
-
-
-  <p id="raffleMessage" class="raffle-note">
-    این چرخش صرفاً نمایشی است
-  </p>
-</section>
-
-<style>
-.raffle-box {
-  box-sizing: border-box;
-  width: calc(100% - 24px);
-  max-width: 560px;
-  margin: 40px auto;
-  padding: 32px 18px;
-  text-align: center;
-  direction: rtl;
-  color: #fff3d4;
-  background:
-    radial-gradient(ellipse at top, #594027 0%, transparent 58%),
-    linear-gradient(145deg, #17131b, #302016 55%, #17131b);
-  border: 2px solid #d5ad55;
-  border-radius: 28px;
-  box-shadow: 0 15px 45px #0004, inset 0 0 25px #d5ad5520;
-}
-.raffle-decoration {
-  color: #e8c77d;
-  font-size: 14px;
-  letter-spacing: 4px;
-  margin-bottom: 12px;
-}
-.raffle-title {
-  color: #f5d991;
-  font-size: 25px;
-  font-weight: 900;
-}
-.raffle-subtitle {
-  color: #e8c77d;
-  font-size: 14px;
-  margin: 12px 0;
-}
-.raffle-wheel {
-  box-sizing: border-box;
-  width: 250px;
-  height: 250px;
-  max-width: 85vw;
-  margin: 32px auto;
-  border-radius: 50%;
-  border: 10px solid #d5ad55;
-  outline: 2px solid #fff0c0;
-  outline-offset: 4px;
-  background: conic-gradient(
-    #f5d98e 0deg 180deg,
-    #78501d 180deg 360deg
-  );
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 28px #d5ad5570, inset 0 0 18px #fff8;
-}
-.wheel-pointer {
-  position: absolute;
-  top: -24px;
-  color: #f8df9b;
-  font-size: 34px;
-  z-index: 2;
-  text-shadow: 0 3px 8px #000;
-}
-.wheel-center {
-  width: 108px;
-  height: 108px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #fff4d5, #d5ad55);
-  border: 5px solid #fff0c0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #493016;
-  font-size: 27px;
-  font-weight: 900;
-  box-shadow: 0 0 20px #0005;
-}
-.wheel-center span {
-  font-size: 12px;
-}
-.wheel-prize {
-  position: absolute;
-  bottom: 30px;
-  color: #fff8e6;
-  font-weight: 900;
-  font-size: 13px;
-  text-shadow: 0 2px 5px #39230c;
-}
-.raffle-note {
-  color: #f3dfb2;
-  font-size: 15px;
-  font-weight: bold;
-  line-height: 2;
-}
-.raffle-coming {
-  max-width: 340px;
-  margin: 18px auto 0;
-  padding: 13px;
-  color: #392712;
-  background: linear-gradient(100deg, #b88b32, #ffe5a0, #b88b32);
-  border: 1px solid #fff0c0;
-  border-radius: 14px;
-  font-weight: 900;
-  box-shadow: 0 5px 18px #0004;
-}
-@media (max-width: 400px) {
-  .raffle-title {
-    font-size: 21px;
-  }
-  .raffle-wheel {
-    width: 220px;
-    height: 220px;
-  }
-}
-  
-.wheel-disc {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(
-    #f5d98e 0deg 45deg,
-    #78501d 45deg 90deg,
-    #f5d98e 90deg 135deg,
-    #78501d 135deg 180deg,
-    #f5d98e 180deg 225deg,
-    #78501d 225deg 270deg,
-    #f5d98e 270deg 315deg,
-    #78501d 315deg 360deg
-  );
-  transition: transform 4s cubic-bezier(.15,.75,.2,1);
-  z-index: 1;
-}
-
-.wheel-center {
-  position: relative;
-  z-index: 3;
-}
-
-.wheel-prize-list {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  z-index: 2;
-}
-
-.wheel-prize-list {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.wheel-prize-list span {
-  position: absolute;
-  width: 58px;
-  min-height: 28px;
-  left: 50%;
-  top: 50%;
-  margin-left: -29px;
-  margin-top: -14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  direction: rtl;
-  font-size: 11px;
-  line-height: 1.3;
-  font-weight: 1000;
-  color: #241508;
-  text-shadow: 0 1px 1px rgba(255,255,255,0.6);
-}
-
-.wheel-prize-list span:nth-child(1) { transform: rotate(0deg) translateY(-70px) rotate(0deg); }
-.wheel-prize-list span:nth-child(2) { transform: rotate(45deg) translateY(-70px) rotate(-45deg); }
-.wheel-prize-list span:nth-child(3) { transform: rotate(90deg) translateY(-70px) rotate(-90deg); }
-.wheel-prize-list span:nth-child(4) { transform: rotate(135deg) translateY(-70px) rotate(-135deg); }
-.wheel-prize-list span:nth-child(5) { transform: rotate(180deg) translateY(-70px) rotate(-180deg); }
-.wheel-prize-list span:nth-child(6) { transform: rotate(225deg) translateY(-70px) rotate(-225deg); }
-.wheel-prize-list span:nth-child(7) { transform: rotate(270deg) translateY(-70px) rotate(-270deg); }
-.wheel-prize-list span:nth-child(8) { transform: rotate(315deg) translateY(-70px) rotate(-315deg); }
-  
-.raffle-machine {
-  width: 100%;
-  max-width: 340px;
-  margin: 25px auto;
-  text-align: center;
-  color: #f5d58b;
-}
-
-.raffle-machine-title {
-  font-size: 19px;
-  font-weight: 900;
-  margin-bottom: 18px;
-}
-
-.raffle-globe {
-  width: 230px;
-  height: 230px;
-  margin: auto;
-  border-radius: 50%;
-  border: 7px solid #d5aa52;
-  background: radial-gradient(circle at 35% 30%, #fff8df, #d6b66e 65%, #73501c);
-  box-shadow: 0 0 25px rgba(218,170,75,.35), inset 0 0 20px #fff4d2;
-  overflow: hidden;
-  position: relative;
-}
-
-.raffle-balls {
-  position: absolute;
-  inset: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 7px;
-}
-
-.raffle-balls span {
-  width: 38px;
-  height: 38px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: #754a12;
-  background: radial-gradient(circle at 30% 25%, #fff9d8, #e5bd63 65%, #a87525);
-  box-shadow: 0 3px 7px #76521c;
-  font-size: 20px;
-}
-
-.raffle-machine-neck {
-  width: 95px;
-  height: 24px;
-  margin: -2px auto 0;
-  background: linear-gradient(90deg, #8b5b20, #f3d17c, #8b5b20);
-}
-
-.raffle-machine-base {
-  max-width: 245px;
-  margin: auto;
-  padding: 18px 10px;
-  border: 3px solid #d5aa52;
-  border-radius: 12px 12px 22px 22px;
-  background: linear-gradient(135deg, #30241b, #090909);
-  box-shadow: 0 8px 18px rgba(0,0,0,.4);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.raffle-machine-base span {
-  font-size: 12px;
-  letter-spacing: 3px;
-  color: #d7b66c;
-}
-
-.raffle-machine-base strong {
-  font-size: 16px;
-  color: #f8e3ad;
-}
-
-.raffle-prizes {
-  max-width: 500px;
-  margin: 20px auto;
-  display: grid;
-  gap: 10px;
-}
-
-.raffle-prizes div {
-  padding: 12px;
-  border: 1px solid #c9a45b;
-  border-radius: 10px;
-  background: rgba(212,174,99,.09);
-  color: #f4dfb4;
-  text-align: center;
-  font-weight: 700;
-}
-.raffle-balls.spinning span {
-  animation: ballMix 0.45s ease-in-out infinite alternate;
-}
-
-.raffle-balls span:nth-child(2n) {
-  animation-delay: 0.12s;
-}
-
-@keyframes ballMix {
-  from {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  to {
-    transform: translate(8px, -10px) rotate(35deg);
-  }
-}
-.raffle-spin {
-  margin-top: 15px;
-  padding: 13px 28px;
-  border: 1px solid #fff0c0;
-  border-radius: 14px;
-  background: linear-gradient(100deg,#b88b32,#ffe5a0,#b88b32);
-  color: #392712;
-  font-weight: 900;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.raffle-spin:disabled {
-  opacity: .6;
-  cursor: wait;
-}
-</style>
+  <a href="https://wa.me/989338399016?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AF%D8%B1%DB%8C%D8%A7%D9%81%D8%AA%20%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D9%85%D9%87%D8%B1%D8%A2%D8%A6%DB%8C%D9%86%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85." target="_blank" rel="noopener">واتساپ</a>
+</div>
 
 <script>
+const reviewTrack = document.querySelector(".review-track");
+const originalReviewGroup = reviewTrack?.querySelector(".review-group");
+
+if (reviewTrack && originalReviewGroup) {
+  const duplicateReviewGroup = originalReviewGroup.cloneNode(true);
+  duplicateReviewGroup.setAttribute("aria-hidden", "true");
+  duplicateReviewGroup.dataset.reviewClone = "true";
+  reviewTrack.appendChild(duplicateReviewGroup);
+}
+
+// قرعه‌کشی مهرآئین
 const spinButton = document.getElementById("spinRaffle");
 const raffleBalls = document.querySelector(".raffle-balls");
+const raffleResult = document.getElementById("raffleResult");
+const raffleWinner = document.getElementById("raffleWinner");
+
+const prizes = [
+  "🕋 تخفیف ویژه سفر کربلا",
+  "🎟️ پوچ",
+  "🌸 تخفیف گل‌آرایی و تزئین مراسم",
+  "🎟️ پوچ",
+  "🍽️ تخفیف تشریفات و پذیرایی مجالس",
+  "🎟️ پوچ",
+  "✨ تخفیف طراحی و اجرای دکور مراسم",
+  "🎟️ پوچ",
+  "🎉 تخفیف هماهنگی و اجرای مراسم‌های خاص",
+  "🎟️ پوچ"
+];
 
 let spinning = false;
 
-spinButton.addEventListener("click", function () {
-  if (spinning) return;
+if (spinButton && raffleBalls && raffleResult && raffleWinner) {
+  spinButton.addEventListener("click", function () {
+    if (spinning) return;
 
-  spinning = true;
-  spinButton.disabled = true;
-  spinButton.textContent = "✨ در حال قرعه‌کشی...";
+    spinning = true;
+    spinButton.disabled = true;
+    raffleResult.style.display = "none";
+    spinButton.textContent = "✨ در حال قرعه‌کشی...";
 
-  raffleBalls.classList.add("spinning");
+    raffleBalls.classList.add("spinning");
 
-  setTimeout(function () {
-    raffleBalls.classList.remove("spinning");
+    setTimeout(function () {
+      raffleBalls.classList.remove("spinning");
 
-    spinning = false;
-    spinButton.disabled = false;
-    spinButton.textContent = "🎡 شروع قرعه‌کشی";
-  }, 5000);
-});
+      const selected = Math.floor(Math.random() * prizes.length);
+      raffleWinner.textContent = prizes[selected];
+      raffleResult.style.display = "block";
+
+      spinning = false;
+      spinButton.disabled = false;
+      spinButton.textContent = "🎁 شروع قرعه‌کشی";
+    }, 5000);
+  });
+}
 </script>
+
 </body>
 </html>
