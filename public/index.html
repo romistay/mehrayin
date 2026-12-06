@@ -736,8 +736,26 @@ footer{
     font-size:15px;
     color:#fff;
   }
-  .mobile-contact a:first-child{background:linear-gradient(135deg,#b89555,#80602e)}
-  .mobile-contact a:last-child{background:linear-gradient(135deg,#2da66d,#187447)}
+ /* رنگ اختصاصی دکمه‌های نوار موبایل */
+.mobile-contact a:nth-child(1){
+  background:linear-gradient(135deg,#b89555,#80602e);
+}
+
+.mobile-contact a:nth-child(2){
+  background:linear-gradient(135deg,#2da66d,#187447);
+}
+
+.mobile-contact a:nth-child(3){
+  background:linear-gradient(135deg,#36a9d6,#1678ad);
+}
+
+/* هماهنگی سه دکمه */
+.mobile-contact a{
+  font-size:13px;
+  min-height:48px;
+  padding:0 5px;
+  white-space:nowrap;
+}
   /* جلوه لوکس نوار تماس موبایل */
 .mobile-contact{
   padding:14px 16px;
@@ -755,7 +773,7 @@ footer{
 .mobile-contact a:active{
   transform:scale(.96);
 }
-  body{padding-bottom:82px}
+ body{padding-bottom:100px}
 }
 
 @media(prefers-reduced-motion:reduce){
