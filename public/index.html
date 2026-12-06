@@ -554,6 +554,32 @@ footer{
 @media(prefers-reduced-motion:reduce){
   .review-track{animation:none}
 }
+/* جلوه ویژه نمایش نتیجه قرعه‌کشی مهرآئین */
+.raffle-result {
+  border: 2px solid #d6ad55;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff8e7, #f3dfae, #fffaf0);
+  color: #5b3515;
+  padding: 22px 15px;
+  margin-top: 20px;
+  text-align: center;
+  box-shadow: 0 0 18px rgba(214, 173, 85, 0.45);
+  animation: mehrayinPrizeReveal 1s ease;
+}
+
+@keyframes mehrayinPrizeReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}  
 </style>
 </head>
 
