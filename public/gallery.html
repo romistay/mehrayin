@@ -1,14 +1,18 @@
-```html
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211912">
 <title>گالری تصاویر | تشریفات مهرآئین</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+}
 
 body{
   margin:0;
@@ -17,6 +21,7 @@ body{
   color:#302820;
 }
 
+/* سربرگ */
 header{
   position:relative;
   overflow:hidden;
@@ -57,7 +62,7 @@ header p{
   color:#f7e8c8;
   text-decoration:none;
   font-size:13px;
-  transition:.3s;
+  transition:all .3s ease;
 }
 
 .back:hover{
@@ -65,6 +70,7 @@ header p{
   color:#211912;
 }
 
+/* معرفی گالری */
 .intro{
   text-align:center;
   padding:38px 15px 18px;
@@ -73,6 +79,7 @@ header p{
 .intro h2{
   color:#8e6d3c;
   font-size:24px;
+  font-weight:800;
 }
 
 .intro p{
@@ -81,6 +88,7 @@ header p{
   line-height:2;
 }
 
+/* دکمه‌های دسته‌بندی */
 .filters{
   display:flex;
   justify-content:center;
@@ -91,17 +99,8 @@ header p{
   max-width:1100px;
   width:100%;
   margin:0 auto;
-  box-sizing:border-box;
 }
 
-@media(max-width:600px){
-  .filters{
-    gap:9px;
-    padding:15px 10px;
-  }
-}
-
-/* دکمه‌های دسته‌بندی گالری مهرآئین */
 .filter-btn{
   border:1px solid #c5a15b;
   background:linear-gradient(145deg,#fffdf8,#f5eddf);
@@ -132,13 +131,7 @@ header p{
   outline-offset:3px;
 }
 
-@media(max-width:600px){
-  .filter-btn{
-    padding:10px 15px;
-    min-height:42px;
-    font-size:12px;
-  }
-}
+/* عنوان دسته‌بندی */
 .category-title{
   text-align:center;
   color:#8e6d3c;
@@ -147,61 +140,72 @@ header p{
   font-weight:800;
 }
 
+/* گالری تصاویر */
 .gallery{
-  max-width:1150px;
-  margin:20px auto 65px;
-  padding:0 20px;
+  width:min(1200px,100%);
+  margin:24px auto 70px;
+  padding:0 22px;
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:22px;
+  align-items:stretch;
 }
 
 .photo{
+  min-width:0;
   overflow:hidden;
-  border-radius:19px;
-  background:#fffdf8;
   border:1px solid #dfcda9;
+  border-radius:17px;
+  background:#fffdf8;
   box-shadow:0 8px 25px rgba(60,40,20,.09);
   cursor:pointer;
-  transition:all .35s ease;
+  transition:transform .3s ease,box-shadow .3s ease;
 }
 
 .photo:hover{
-  transform:translateY(-7px);
-  box-shadow:0 15px 32px rgba(60,40,20,.17);
+  transform:translateY(-5px);
+  box-shadow:0 14px 30px rgba(60,40,20,.15);
   border-color:#c5a15b;
 }
 
 .photo img{
   display:block;
   width:100%;
-  height:270px;
+  aspect-ratio:4 / 3;
+  height:auto;
   object-fit:cover;
+  object-position:center;
   transition:transform .5s ease;
 }
 
 .photo:hover img{
-  transform:scale(1.06);
+  transform:scale(1.04);
 }
 
 .caption{
-  padding:16px 12px;
+  min-height:58px;
+  padding:12px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   text-align:center;
+  line-height:1.9;
+  font-size:14px;
   font-weight:700;
   color:#70532e;
   background:#fffdf8;
-  font-size:14px;
 }
 
 .photo.hidden{
   display:none;
 }
 
+/* نمایش بزرگ تصاویر */
 .lightbox{
   display:none;
   position:fixed;
   inset:0;
-  z-index:20;
+  z-index:1000;
   background:rgba(20,15,10,.96);
   align-items:center;
   justify-content:center;
@@ -247,6 +251,7 @@ header p{
   transform:rotate(90deg);
 }
 
+/* پاورقی */
 footer{
   background:linear-gradient(135deg,#211912,#51402d);
   color:#e7d6b3;
@@ -256,123 +261,99 @@ footer{
   border-top:2px solid #c5a15b;
 }
 
-@media(max-width:750px){
-  .gallery{
-    grid-template-columns:repeat(2,1fr);
-    gap:14px;
-  }
-
-  .photo img{height:210px}
-  header h1{font-size:25px}
-}
-
-@media(max-width:430px){
-  .gallery{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:11px;
-    padding:0 10px;
-  }
-
-  .photo img{
-    width:100%;
-    aspect-ratio:4 / 3;
-    height:auto;
-    object-fit:cover;
-  }
-
-  .filter-btn{
-    padding:10px 15px;
-    font-size:12px;
-  }
-
-  header{
-    padding:42px 12px;
-  }
-}
-  
-
-/* چیدمان یکدست و منظم تصاویر گالری */
-.gallery{
-  width:min(1200px,100%);
-  margin:24px auto 70px;
-  padding:0 22px;
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:22px;
-  align-items:stretch;
-}
-
-.photo{
-  min-width:0;
-  overflow:hidden;
-  border:1px solid #dfcda9;
-  border-radius:17px;
-  background:#fffdf8;
-  box-shadow:0 8px 25px rgba(60,40,20,.09);
-  cursor:pointer;
-  transition:transform .3s ease,box-shadow .3s ease;
-}
-
-.photo:hover{
-  transform:translateY(-5px);
-  box-shadow:0 14px 30px rgba(60,40,20,.15);
-}
-
-.photo img{
-  display:block;
-  width:100%;
-  aspect-ratio:4 / 3;
-  height:auto;
-  object-fit:cover;
-  object-position:center;
-}
-
-.caption{
-  min-height:58px;
-  padding:12px 10px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  line-height:1.9;
-  font-size:14px;
-  font-weight:700;
-  color:#70532e;
-}
-
+/* تبلت */
 @media(max-width:850px){
   .gallery{
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:16px;
     padding:0 15px;
   }
+
+  header h1{
+    font-size:27px;
+  }
 }
 
-@media(max-width:480px){
+/* موبایل */
+@media(max-width:600px){
+  .filters{
+    gap:9px;
+    padding:15px 10px;
+  }
+
+  .filter-btn{
+    padding:10px 15px;
+    min-height:42px;
+    font-size:12px;
+  }
+
   .gallery{
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:11px;
     padding:0 10px;
   }
-  .photo{border-radius:13px}
+
+  .photo{
+    border-radius:13px;
+  }
+
   .caption{
     min-height:52px;
     padding:8px 5px;
     font-size:12px;
   }
+
+  header{
+    padding:42px 12px;
+  }
+
+  header h1{
+    font-size:25px;
+  }
+
+  .intro h2{
+    font-size:21px;
+  }
+
+  .close{
+    top:12px;
+    left:12px;
+    width:40px;
+    height:40px;
+    font-size:28px;
+  }
 }
 
-</style>
+/* گوشی‌های بسیار کوچک */
+@media(max-width:350px){
+  .filters{
+    gap:7px;
+  }
 
+  .filter-btn{
+    padding:9px 11px;
+    font-size:11px;
+  }
+
+  .gallery{
+    gap:8px;
+    padding:0 8px;
+  }
+
+  .caption{
+    font-size:11px;
+  }
+}
+</style>
 </head>
 
 <body>
+
 <header>
- 
-<div class="brand">تشریفات اختصاصی مهرآئین</div>
-<h1>گالری تصاویر مهرآئین</h1>
-<p>زیبایی در جزئیات، شکوه در لحظه‌های ماندگار</p>
-<a class="back" href="./index.html">بازگشت به صفحه اصلی</a>
+  <div class="brand">تشریفات اختصاصی مهرآئین</div>
+  <h1>گالری تصاویر مهرآئین</h1>
+  <p>زیبایی در جزئیات، شکوه در لحظه‌های ماندگار</p>
+  <a class="back" href="./index.html">بازگشت به صفحه اصلی</a>
 </header>
 
 <section class="intro">
@@ -388,14 +369,11 @@ footer{
   <button class="filter-btn" data-filter="table">میزآرایی و تشریفات</button>
 </nav>
 
-
-
 <h2 class="category-title" id="categoryTitle">گل‌آرایی</h2>
 
 <main class="gallery" id="gallery">
 
- 
-<!-- گل‌آرایی و تاج گل -->
+<!-- گل‌آرایی -->
 <div class="photo" data-category="flowers" onclick="showImage(this)">
   <img src="./images.................jpg" alt="گل‌آرایی طبیعی" loading="lazy">
   <div class="caption">گل‌آرایی طبیعی</div>
@@ -436,20 +414,16 @@ footer{
   <div class="caption">گل‌آرایی طبیعی</div>
 </div>
 
- 
-
-   
-<!-- عروسی و نامزدی مهرآئین -->
-
+<!-- عروسی و نامزدی -->
 <div class="photo" data-category="wedding" onclick="showImage(this)">
   <img src="./wedding-01.jpg" alt="مراسم عروسی مهرآئین" loading="lazy">
   <div class="caption">تشریفات مراسم عروسی</div>
 </div>
+
 <div class="photo" data-category="wedding" onclick="showImage(this)">
   <img src="./wedding-02.jpg" alt="مراسم نامزدی مهرآئین" loading="lazy">
   <div class="caption">مراسم نامزدی و بله‌برون</div>
 </div>
-
 
 <div class="photo" data-category="wedding" onclick="showImage(this)">
   <img src="./wedding-03.jpg" alt="میز پذیرایی عروسی مهرآئین" loading="lazy">
@@ -466,12 +440,10 @@ footer{
   <div class="caption">لحظه‌های ماندگار جشن عروسی</div>
 </div>
 
-
-<!-- ترحیم و پذیرایی مهرآئین -->
-
+<!-- ترحیم و پذیرایی -->
 <div class="photo" data-category="memorial" onclick="showImage(this)">
   <img src="./memorial-01.jpg" alt="گل‌آرایی مجالس ترحیم شماره یک" loading="lazy">
- <div class="caption">پذیرایی مجالس ترحیم</div>
+  <div class="caption">پذیرایی مجالس ترحیم</div>
 </div>
 
 <div class="photo" data-category="memorial" onclick="showImage(this)">
@@ -499,12 +471,7 @@ footer{
   <div class="caption">تزئینات و پذیرایی مراسم یادبود</div>
 </div>
 
-
- 
-
-
-<!-- تاج گل طبیعی و تشریفاتی -->
-
+<!-- تاج گل -->
 <div class="photo" data-category="wreath" onclick="showImage(this)">
   <img src="./wreath-01.jpg.jpg" alt="تاج گل طبیعی و تشریفاتی" loading="lazy">
   <div class="caption">تاج گل طبیعی و تشریفاتی</div>
@@ -545,11 +512,7 @@ footer{
   <div class="caption">تاج گل طبیعی و تشریفاتی</div>
 </div>
 
-
-
-
-<!-- میزآرایی و تشریفات مهرآئین -->
-
+<!-- میزآرایی و تشریفات -->
 <div class="photo" data-category="table" onclick="showImage(this)">
   <img src="./table-01.jpg" alt="میزآرایی مهرآئین" loading="lazy">
   <div class="caption">میزآرایی لوکس و تشریفاتی</div>
@@ -580,36 +543,39 @@ footer{
   <div class="caption">تشریفات</div>
 </div>
 
- 
-
-
 </main>
 
-
+<!-- نمایش بزرگ تصویر -->
 <div class="lightbox" id="lightbox" onclick="hideImage()">
-  <button class="close" aria-label="بستن تصویر">&times;</button>
+  <button class="close" aria-label="بستن تصویر" onclick="event.stopPropagation();hideImage()">&times;</button>
   <img id="largeImage" src="" alt="نمایش بزرگ تصویر">
 </div>
 
-<footer>تشریفات مهرآئین · مشهد مقدس</footer>
+<footer>
+  تشریفات مهرآئین · مشهد مقدس
+</footer>
 
 <script>
-
 const filterButtons=document.querySelectorAll(".filter-btn");
 const photos=document.querySelectorAll(".photo");
 const categoryTitle=document.getElementById("categoryTitle");
+const lightbox=document.getElementById("lightbox");
+const largeImage=document.getElementById("largeImage");
 
 const categoryNames={
   flowers:"گل‌آرایی",
   wreath:"تاج گل",
   wedding:"عروسی و نامزدی",
   memorial:"ترحیم و پذیرایی",
-  table:"میزآرایی و تشریفات",
-  ceremony:"تشریفات"
+  table:"میزآرایی و تشریفات"
 };
+
 function applyFilter(filter){
   filterButtons.forEach(item=>{
-    item.classList.toggle("active",item.dataset.filter===filter);
+    item.classList.toggle(
+      "active",
+      item.dataset.filter===filter
+    );
   });
 
   photos.forEach(photo=>{
@@ -619,7 +585,7 @@ function applyFilter(filter){
     );
   });
 
-  categoryTitle.textContent=categoryNames[filter];
+  categoryTitle.textContent=categoryNames[filter] || "گالری تصاویر";
 }
 
 filterButtons.forEach(button=>{
@@ -628,23 +594,30 @@ filterButtons.forEach(button=>{
   });
 });
 
-applyFilter("flowers");
-
-
 function showImage(element){
   const image=element.querySelector("img");
-  document.getElementById("largeImage").src=image.src;
-  document.getElementById("lightbox").classList.add("show");
+
+  if(!image || !image.src) return;
+
+  largeImage.src=image.src;
+  largeImage.alt=image.alt;
+  lightbox.classList.add("show");
+  document.body.style.overflow="hidden";
 }
 
 function hideImage(){
-  document.getElementById("lightbox").classList.remove("show");
+  lightbox.classList.remove("show");
+  document.body.style.overflow="";
 }
 
 document.addEventListener("keydown",event=>{
-  if(event.key==="Escape")hideImage();
+  if(event.key==="Escape"){
+    hideImage();
+  }
 });
+
+applyFilter("flowers");
 </script>
+
 </body>
 </html>
-```
