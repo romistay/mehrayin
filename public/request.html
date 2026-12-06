@@ -245,6 +245,24 @@ footer{
   form{padding:18px}
   .jalali-calendar{width:300px}
 }
+  
+/* ظاهر خدمات غیرفعال */
+input[name="services"]:disabled{
+  cursor:not-allowed;
+  opacity:.35;
+}
+
+input[name="services"]:disabled + label{
+  opacity:.35;
+  color:#999;
+  cursor:not-allowed;
+}
+
+/* خدمت انتخاب‌شده */
+input[name="services"]:checked{
+  accent-color:#b89555;
+}
+
 </style>
 </head>
 
