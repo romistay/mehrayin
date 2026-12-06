@@ -772,6 +772,7 @@ if (reviewTrack && originalReviewGroup) {
   reviewTrack.appendChild(duplicateReviewGroup);
 }
 
+
 // قرعه‌کشی مهرآئین
 const spinButton = document.getElementById("spinRaffle");
 const raffleBalls = document.querySelector(".raffle-balls");
@@ -791,32 +792,32 @@ const prizes = [
   "🎟️ پوچ"
 ];
 
-let spinning = false;
-
-if (spinButton && raffleBalls && raffleResult && raffleWinner) {
+if (spinButton && raffleResult && raffleWinner) {
   spinButton.addEventListener("click", function () {
-    if (spinning) return;
-
-    spinning = true;
     spinButton.disabled = true;
     raffleResult.style.display = "none";
     spinButton.textContent = "✨ در حال قرعه‌کشی...";
 
-    raffleBalls.classList.add("spinning");
+    if (raffleBalls) {
+      raffleBalls.classList.add("spinning");
+    }
 
     setTimeout(function () {
-      raffleBalls.classList.remove("spinning");
-
       const selected = Math.floor(Math.random() * prizes.length);
+
       raffleWinner.textContent = prizes[selected];
       raffleResult.style.display = "block";
 
-      spinning = false;
+      if (raffleBalls) {
+        raffleBalls.classList.remove("spinning");
+      }
+
       spinButton.disabled = false;
       spinButton.textContent = "🎁 شروع قرعه‌کشی";
-    }, 5000);
+    }, 3000);
   });
 }
+
 </script>
 
 </body>
