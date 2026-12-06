@@ -1315,28 +1315,26 @@ src="./mehrayin-wedding-service.png"
 
 <script>
 const spinButton = document.getElementById("spinRaffle");
-const wheelDisc = document.querySelector(".wheel-disc");
-const raffleMessage = document.getElementById("raffleMessage");
+const raffleBalls = document.querySelector(".raffle-balls");
 
 let spinning = false;
-let rotation = 0;
 
 spinButton.addEventListener("click", function () {
   if (spinning) return;
 
   spinning = true;
   spinButton.disabled = true;
-  raffleMessage.textContent = "گردونه در حال چرخش است...";
+  spinButton.textContent = "✨ در حال قرعه‌کشی...";
 
-  rotation += 360 * 5 + Math.floor(Math.random() * 360);
-  wheelDisc.style.transform = `rotate(${rotation}deg)`;
+  raffleBalls.classList.add("spinning");
 
   setTimeout(function () {
+    raffleBalls.classList.remove("spinning");
+
     spinning = false;
     spinButton.disabled = false;
-    raffleMessage.textContent =
-      "این چرخش نمایشی بود؛ قرعه‌کشی رسمی به‌زودی برگزار می‌شود.";
-  }, 4200);
+    spinButton.textContent = "🎡 شروع قرعه‌کشی";
+  }, 5000);
 });
 </script>
 </body>
