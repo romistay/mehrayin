@@ -29,7 +29,25 @@ header{
   justify-content:flex-end;
   box-shadow:0 8px 30px #0002;
 }
+/* جلوه لوکس سربرگ مهرآئین */
+header{
+  position:relative;
+  border-bottom:2px solid #b99553;
+  background:linear-gradient(120deg,#211b17,#33271d,#211b17);
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+  transition:all .3s ease;
+}
 
+header::after{
+  content:"";
+  position:absolute;
+  bottom:-2px;
+  right:7%;
+  width:120px;
+  height:2px;
+  background:#e5c47c;
+  box-shadow:0 0 12px rgba(229,196,124,.7);
+}
 .header-actions{
   display:flex;
   align-items:center;
