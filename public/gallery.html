@@ -53,12 +53,14 @@ footer{background:#30251d;color:#e7d6b3;text-align:center;padding:22px 10px;font
 </section>
 
 <nav class="filters">
-  <button class="filter-btn active" data-filter="all">همه تصاویر</button>
-  <button class="filter-btn" data-filter="flowers">گل‌آرایی و تاج گل</button>
+  <button class="filter-btn active" data-filter="flowers">گل‌آرایی</button>
+  <button class="filter-btn" data-filter="wreath">تاج گل</button>
   <button class="filter-btn" data-filter="wedding">عروسی و نامزدی</button>
   <button class="filter-btn" data-filter="memorial">ترحیم و پذیرایی</button>
-  <button class="filter-btn" data-filter="table">میزآرایی و تشریفات</button>
+  <button class="filter-btn" data-filter="table">میزآرایی</button>
+  <button class="filter-btn" data-filter="ceremony">تشریفات</button>
 </nav>
+
 
 <h2 class="category-title" id="categoryTitle">همه تصاویر مهرآئین</h2>
 
@@ -142,18 +144,21 @@ footer{background:#30251d;color:#e7d6b3;text-align:center;padding:22px 10px;font
     <div class="caption">تزئینات گل و پذیرایی</div>
   </div>
 
-  <!-- میزآرایی و تشریفات -->
+
+  <!-- میزآرایی -->
   <div class="photo" data-category="table" onclick="showImage(this)">
     <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1000&q=85" alt="میزآرایی">
     <div class="caption">میزآرایی و ترکیب رنگ</div>
   </div>
 
-  <div class="photo" data-category="table" onclick="showImage(this)">
-    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=85" alt="چیدمان مراسم">
+  <!-- تشریفات -->
+  <div class="photo" data-category="ceremony" onclick="showImage(this)">
+    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=85" alt="چیدمان و تشریفات مجالس">
     <div class="caption">چیدمان و تشریفات مجالس</div>
   </div>
 
 </main>
+
 
 <div class="lightbox" id="lightbox" onclick="hideImage()">
   <button class="close" aria-label="بستن تصویر">&times;</button>
@@ -167,13 +172,16 @@ const filterButtons=document.querySelectorAll(".filter-btn");
 const photos=document.querySelectorAll(".photo");
 const categoryTitle=document.getElementById("categoryTitle");
 
+
 const categoryNames={
-  all:"همه تصاویر مهرآئین",
-  flowers:"گل‌آرایی و تاج گل",
-  wedding:"مراسم عروسی و نامزدی",
-  memorial:"مجالس ترحیم و پذیرایی",
-  table:"میزآرایی و تشریفات لوکس"
+  flowers:"گل‌آرایی",
+  wreath:"تاج گل",
+  wedding:"عروسی و نامزدی",
+  memorial:"ترحیم و پذیرایی",
+  table:"میزآرایی",
+  ceremony:"تشریفات"
 };
+
 
 filterButtons.forEach(button=>{
   button.addEventListener("click",()=>{
@@ -181,10 +189,27 @@ filterButtons.forEach(button=>{
     filterButtons.forEach(item=>item.classList.remove("active"));
     button.classList.add("active");
 
-    photos.forEach(photo=>{
-      const show=filter==="all" || photo.dataset.category===filter;
-      photo.classList.toggle("hidden",!show);
-    });
+
+function applyFilter(filter){
+  filterButtons.forEach(item=>{
+    item.classList.toggle("active",item.dataset.filter===filter);
+  });
+
+  photos.forEach(photo=>{
+    photo.classList.toggle("hidden",photo.dataset.category!==filter);
+  });
+
+  categoryTitle.textContent=categoryNames[filter];
+}
+
+filterButtons.forEach(button=>{
+  button.addEventListener("click",()=>{
+    applyFilter(button.dataset.filter);
+  });
+});
+
+applyFilter("flowers");
+
 
     categoryTitle.textContent=categoryNames[filter];
   });
