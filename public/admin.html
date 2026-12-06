@@ -315,20 +315,33 @@ footer{
  <h1>پنل مدیریت مهرآئین</h1>
  <p>مدیریت درخواست‌های خدمات و پیگیری هماهنگی‌ها</p>
 
- <section id="loginBox" class="panel">
-  <h2>ورود مدیر</h2>
-  <div class="fields">
-   <div>
-    <label for="username">نام کاربری</label>
-    <input id="username" autocomplete="username">
-   </div>
-   <div>
-    <label for="password">رمز عبور</label>
-    <input id="password" type="password" autocomplete="current-password">
-   </div>
+
+<section id="loginBox" class="panel">
+  <div style="text-align:center;margin-bottom:25px">
+    <div style="font-size:42px;color:#b18a57">✦</div>
+    <h2 style="margin:5px 0">ورود به پنل مدیریت مهرآئین</h2>
+    <p style="font-size:13px;margin:5px 0">
+      لطفاً اطلاعات ورود مدیر را وارد کنید
+    </p>
   </div>
-  <button class="btn" id="loginBtn" style="margin-top:18px">ورود به مدیریت</button>
- </section>
+
+  <div class="fields">
+    <div>
+      <label for="username">نام کاربری</label>
+      <input id="username" autocomplete="username" placeholder="نام کاربری مدیر">
+    </div>
+
+    <div>
+      <label for="password">رمز عبور</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور">
+    </div>
+  </div>
+
+  <button class="btn" id="loginBtn" style="margin-top:22px;width:100%">
+    ورود به مدیریت
+  </button>
+</section>
+
 
  <section id="adminBox" class="panel hidden">
   <div class="row">
@@ -355,10 +368,14 @@ footer{
    </div>
   </div>
 
-  <div class="stats">
-   <div class="stat" id="resultCount">تعداد: ۰</div>
-  </div>
-
+ <div class="stats">
+  <div class="stat" id="resultCount">تعداد کل: ۰</div>
+  <div class="stat" id="newCount">جدید: ۰</div>
+  <div class="stat" id="reviewCount">در حال بررسی: ۰</div>
+  <div class="stat" id="approvedCount">تأییدشده: ۰</div>
+  <div class="stat" id="doneCount">انجام‌شده: ۰</div>
+  <div class="stat" id="cancelledCount">لغوشده: ۰</div>
+</div>
   <div id="requestsList"></div>
  </section>
 
@@ -397,6 +414,23 @@ async function loadRequests(){
  }catch(e){
   $("#requestsList").textContent="خطا در دریافت درخواست‌ها.";
  }
+}
+
+function updateStats(){
+  $("#newCount").textContent=
+    `جدید: ${allRequests.filter(x=>x.status==="جدید").length}`;
+
+  $("#reviewCount").textContent=
+    `در حال بررسی: ${allRequests.filter(x=>x.status==="در حال بررسی").length}`;
+
+  $("#approvedCount").textContent=
+    `تأییدشده: ${allRequests.filter(x=>x.status==="تأییدشده").length}`;
+
+  $("#doneCount").textContent=
+    `انجام‌شده: ${allRequests.filter(x=>x.status==="انجام‌شده").length}`;
+
+  $("#cancelledCount").textContent=
+    `لغوشده: ${allRequests.filter(x=>x.status==="لغوشده").length}`;
 }
 
 function renderRequests(){
