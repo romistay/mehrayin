@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گالری تصاویر | تشریفات مهرآئین</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Vazirmatn,sans-serif;
+  background:#faf6ee;
+  color:#302820;
+}
+header{
+  background:linear-gradient(135deg,#30251d,#51402d);
+  color:#f7e8c8;
+  text-align:center;
+  padding:35px 15px;
+  border-bottom:3px solid #c5a15b;
+}
+.brand{font-size:15px;margin-bottom:12px;color:#dfc58e}
+header h1{font-size:30px;margin:8px 0}
+header p{font-size:14px;color:#e8dcc5}
+.back{
+  display:inline-block;
+  margin-top:15px;
+  padding:10px 22px;
+  border:1px solid #c5a15b;
+  border-radius:30px;
+  color:#f7e8c8;
+  text-decoration:none;
+  font-size:13px;
+}
+.intro{
+  text-align:center;
+  padding:35px 15px 20px;
+}
+.intro h2{color:#8e6d3c;font-size:23px}
+.intro p{font-size:14px;color:#766b5c}
+.gallery{
+  max-width:1150px;
+  margin:20px auto 55px;
+  padding:0 18px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.photo{
+  position:relative;
+  overflow:hidden;
+  border-radius:17px;
+  background:#eee2cf;
+  border:1px solid #d6bd8b;
+  box-shadow:0 7px 22px rgba(60,40,20,.10);
+  cursor:pointer;
+}
+.photo img{
+  display:block;
+  width:100%;
+  height:270px;
+  object-fit:cover;
+  transition:transform .4s ease;
+}
+.photo:hover img{transform:scale(1.06)}
+.caption{
+  padding:13px;
+  text-align:center;
+  font-weight:700;
+  color:#70532e;
+  background:#fffaf1;
+}
+.lightbox{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:rgba(20,15,10,.94);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.lightbox img{
+  max-width:95%;
+  max-height:85vh;
+  border-radius:12px;
+  object-fit:contain;
+}
+.close{
+  position:absolute;
+  top:15px;
+  left:22px;
+  color:white;
+  font-size:38px;
+  cursor:pointer;
+}
+footer{
+  background:#30251d;
+  color:#e7d6b3;
+  text-align:center;
+  padding:22px 10px;
+  font-size:13px;
+  border-top:2px solid #c5a15b;
+}
+@media(max-width:750px){
+  .gallery{grid-template-columns:repeat(2,1fr);gap:12px}
+  .photo img{height:210px}
+  header h1{font-size:24px}
+}
+@media(max-width:430px){
+  .gallery{grid-template-columns:1fr}
+  .photo img{height:260px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">تشریفات اختصاصی مهرآئین</div>
+  <h1>گالری تصاویر مهرآئین</h1>
+  <p>زیبایی در جزئیات، شکوه در لحظه‌های ماندگار</p>
+  <a class="back" href="./index.html">بازگشت به صفحه اصلی</a>
+</header>
+
+<section class="intro">
+  <h2>نمونه گل‌آرایی و دیزاین مراسم</h2>
+  <p>نگاهی به ایده‌ها و چیدمان‌های گل‌آرایی برای مراسم‌های خاص و به‌یادماندنی</p>
+</section>
+
+<main class="gallery">
+
+  <div class="photo" onclick="showImage(this)">
+    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=85" alt="گل‌آرایی طبیعی">
+    <div class="caption">گل‌آرایی طبیعی و بهاری</div>
+  </div>
+
+  <div class="photo" onclick="showImage(this)">
+    <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1000&q=85" alt="دیزاین گل مراسم">
+    <div class="caption">دیزاین گل مراسم</div>
+  </div>
+
+  <div class="photo" onclick="showImage(this)">
+    <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=1000&q=85" alt="گل‌آرایی لوکس">
+    <div class="caption">گل‌آرایی لوکس</div>
+  </div>
+
+  <div class="photo" onclick="showImage(this)">
+    <img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=1000&q=85" alt="دسته گل طبیعی">
+    <div class="caption">دسته گل و تزئینات طبیعی</div>
+  </div>
+
+  <div class="photo" onclick="showImage(this)">
+    <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1000&q=85" alt="گل‌های تزئینی">
+    <div class="caption">ترکیب رنگ و گل‌آرایی</div>
+  </div>
+
+  <div class="photo" onclick="showImage(this)">
+    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1000&q=85" alt="گل‌آرایی میز">
+    <div class="caption">گل‌آرایی و تزئین میز</div>
+  </div>
+
+</main>
+
+<div class="lightbox" id="lightbox" onclick="hideImage()">
+  <span class="close">&times;</span>
+  <img id="largeImage" src="" alt="نمایش بزرگ تصویر">
+</div>
+
+<footer>
+  تشریفات مهرآئین · مشهد مقدس
+</footer>
+
+<script>
+function showImage(element){
+  const image=element.querySelector("img");
+  document.getElementById("largeImage").src=image.src;
+  document.getElementById("lightbox").style.display="flex";
+}
+function hideImage(){
+  document.getElementById("lightbox").style.display="none";
+}
+document.addEventListener("keydown",function(event){
+  if(event.key==="Escape")hideImage();
+});
+</script>
+
+</body>
+</html>
