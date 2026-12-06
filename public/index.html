@@ -580,6 +580,32 @@ footer{
     transform: scale(1);
   }
 }  
+ /* درخشش طلایی جایزه */
+.raffle-result {
+  position: relative;
+  overflow: hidden;
+}
+
+.raffle-result::before {
+  content: "✦ ✧ ✦ ✧ ✦";
+  display: block;
+  color: #b58a35;
+  font-size: 23px;
+  letter-spacing: 8px;
+  margin-bottom: 12px;
+  animation: mehrayinShine 2s ease-in-out infinite;
+}
+
+@keyframes mehrayinShine {
+  0%, 100% {
+    opacity: .45;
+    text-shadow: 0 0 3px #d6ad55;
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 15px #e6bd58;
+  }
+} 
 </style>
 </head>
 
