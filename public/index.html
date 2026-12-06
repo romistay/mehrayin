@@ -134,7 +134,26 @@ main{
 }
 
 .btn:hover{transform:translateY(-3px)}
+/* جلوه لوکس دکمه‌های مهرآئین */
+.btn{
+  border:1px solid #c5a15b;
+  box-shadow:
+    0 8px 22px rgba(0,0,0,.15),
+    0 0 12px rgba(197,161,91,.18);
+  transition:all .3s ease;
+}
 
+.btn:hover{
+  transform:translateY(-4px) scale(1.03);
+  box-shadow:
+    0 13px 28px rgba(0,0,0,.18),
+    0 0 18px rgba(197,161,91,.35);
+  filter:brightness(1.06);
+}
+
+.btn:active{
+  transform:scale(.97);
+}
 .hero-buttons .btn:last-child{
   background:linear-gradient(135deg,#23865a,#176b46);
   color:#fff;
