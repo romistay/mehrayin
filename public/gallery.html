@@ -84,34 +84,61 @@ header p{
 .filters{
   display:flex;
   justify-content:center;
+  align-items:center;
   flex-wrap:wrap;
-  gap:11px;
-  padding:18px 15px;
+  gap:12px;
+  padding:20px 15px;
   max-width:1100px;
-  margin:auto;
+  width:100%;
+  margin:0 auto;
+  box-sizing:border-box;
 }
 
+@media(max-width:600px){
+  .filters{
+    gap:9px;
+    padding:15px 10px;
+  }
+}
+
+/* دکمه‌های دسته‌بندی گالری مهرآئین */
 .filter-btn{
   border:1px solid #c5a15b;
-  background:#fffdf8;
+  background:linear-gradient(145deg,#fffdf8,#f5eddf);
   color:#70532e;
-  padding:12px 23px;
+  padding:12px 24px;
+  min-height:46px;
   border-radius:30px;
   font-family:inherit;
   font-size:13px;
-  font-weight:700;
+  font-weight:800;
+  white-space:nowrap;
   cursor:pointer;
+  box-shadow:0 3px 10px rgba(80,55,25,.07);
   transition:all .3s ease;
 }
 
 .filter-btn:hover,
 .filter-btn.active{
-  background:linear-gradient(135deg,#8e6b38,#c5a15b);
-  color:white;
-  box-shadow:0 6px 18px rgba(100,70,30,.20);
-  transform:translateY(-2px);
+  background:linear-gradient(135deg,#70502b,#c5a15b);
+  border-color:#c5a15b;
+  color:#fff;
+  box-shadow:0 7px 20px rgba(100,70,30,.22);
+  transform:translateY(-3px);
 }
 
+.filter-btn:focus-visible{
+  outline:3px solid rgba(197,161,91,.35);
+  outline-offset:3px;
+}
+
+@media(max-width:600px){
+  .filter-btn{
+    padding:10px 15px;
+    min-height:42px;
+    font-size:12px;
+  }
+}
 .category-title{
   text-align:center;
   color:#8e6d3c;
