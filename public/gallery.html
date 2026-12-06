@@ -168,6 +168,22 @@ header p{
   border-color:#c5a15b;
 }
 
+
+.photo{
+  overflow:hidden;
+  border-radius:16px;
+  background:#fffdf8;
+  border:1px solid rgba(197,161,91,.35);
+  box-shadow:0 5px 18px rgba(45,30,15,.10);
+  transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.photo:hover{
+  transform:translateY(-6px);
+  border-color:#c5a15b;
+  box-shadow:0 14px 30px rgba(45,30,15,.20);
+}
+
 .photo img{
   display:block;
   width:100%;
@@ -175,16 +191,17 @@ header p{
   height:auto;
   object-fit:cover;
   object-position:center;
-  transition:transform .5s ease;
+  transition:transform .6s ease, filter .6s ease;
 }
 
 .photo:hover img{
-  transform:scale(1.04);
+  transform:scale(1.07);
+  filter:brightness(1.04);
 }
 
 .caption{
   min-height:58px;
-  padding:12px 10px;
+  padding:13px 10px;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -193,7 +210,14 @@ header p{
   font-size:14px;
   font-weight:700;
   color:#70532e;
-  background:#fffdf8;
+  background:linear-gradient(135deg,#fffdf8,#f5eddf);
+  border-top:1px solid rgba(197,161,91,.25);
+  transition:color .3s ease, background .3s ease;
+}
+
+.photo:hover .caption{
+  color:#9a7138;
+  background:#f8efde;
 }
 
 .photo.hidden{
@@ -220,9 +244,21 @@ header p{
   max-width:95%;
   max-height:85vh;
   border:2px solid #c5a15b;
-  border-radius:14px;
+  border-radius:18px;
   object-fit:contain;
-  box-shadow:0 10px 40px rgba(0,0,0,.4);
+  box-shadow:0 12px 45px rgba(0,0,0,.55);
+  animation:imageAppear .35s ease;
+}
+
+@keyframes imageAppear{
+  from{
+    opacity:0;
+    transform:scale(.94);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
 }
 
 .close{
@@ -260,6 +296,7 @@ footer{
   font-size:13px;
   border-top:2px solid #c5a15b;
 }
+
 
 /* تبلت */
 @media(max-width:850px){
