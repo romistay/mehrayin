@@ -620,21 +620,36 @@ main{
   to{transform:translateX(50%)}
 }
 
+
 .about-us{
-  max-width:850px;
-  margin:55px auto;
-  padding:45px 30px;
+  max-width:900px;
+  margin:65px auto;
+  padding:50px 35px;
   text-align:center;
-  background:linear-gradient(145deg,#fffaf0,#f3e8d5);
+  background:linear-gradient(145deg,#fffdf8,#f1e4ca,#fffaf0);
   border:1px solid #c5a15b;
-  border-radius:22px;
-  box-shadow:0 12px 35px rgba(65,45,20,.10);
+  border-radius:26px;
+  box-shadow:0 16px 40px rgba(65,45,20,.13);
   color:#38291f;
+  position:relative;
+  overflow:hidden;
 }
 
-.about-us h2{color:#9b7435;font-size:27px;margin-bottom:15px}
-.about-us p{line-height:2.2;margin:12px 0;font-size:15px}
-.about-us strong{color:#89652d}
+.about-us h2{
+  color:#98702e;
+  font-size:29px;
+  margin-bottom:22px;
+}
+
+.about-us p{
+  line-height:2.3;
+  margin:15px 0;
+  font-size:15px;
+}
+
+.about-us strong{
+  color:#89652d;
+}
 
 .about-us a{
   color:#805c27;
@@ -642,89 +657,221 @@ main{
   font-weight:700;
   direction:ltr;
   display:inline-block;
+  transition:color .3s ease;
 }
+
+.about-us a:hover{
+  color:#bd9144;
+}
+
 
 .about-actions{
   display:flex;
   justify-content:center;
   align-items:center;
   flex-wrap:wrap;
-  gap:14px;
-  margin-top:28px;
+  gap:16px;
+  margin-top:32px;
 }
 
 .about-btn{
-  display:inline-block;
-  padding:13px 24px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:13px 26px;
+  box-sizing:border-box;
   border-radius:30px;
   font-size:14px;
   font-weight:700;
   text-decoration:none;
+  transition:all .3s ease;
+  box-shadow:0 6px 16px rgba(80,55,20,.12);
 }
 
-.call-btn{background:#98733b;color:#fff!important}
-.map-btn{background:#fff;color:#89652d!important;border:1px solid #c5a15b}
-.whatsapp-btn{background:#23865a;color:#fff!important;border:1px solid #23865a}
+.about-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 11px 24px rgba(80,55,20,.18);
+}
+
+.call-btn{
+  background:linear-gradient(135deg,#b89555,#80602e);
+  color:#fff!important;
+  border:1px solid #98733b;
+}
+
+.map-btn{
+  background:linear-gradient(145deg,#fffdf8,#f5ead5);
+  color:#89652d!important;
+  border:1px solid #c5a15b;
+}
+
+.whatsapp-btn{
+  background:linear-gradient(135deg,#2c9b69,#176c47);
+  color:#fff!important;
+  border:1px solid #23865a;
+}
 
 footer{
-  background:#211b17;
+  background:linear-gradient(135deg,#211b17,#35291f);
   color:#d6c9b8;
   text-align:center;
-  padding:28px 15px;
+  padding:30px 15px;
   font-size:13px;
+  border-top:1px solid #98733b;
 }
 
-.mobile-contact{display:none}
+.mobile-contact{
+  display:none;
+}
 
 @media(max-width:600px){
-  header{padding:15px 12px}
-  .header-actions{
-  gap:10px;
-  justify-content:flex-start;
-}
-  .header-note{
-  font-size:11px;
-  padding:5px 9px;
-  border-right-width:2px;
-}
-  .admin-link{font-size:10px;padding:4px 8px}
-  main{padding:20px 12px 45px}
-  .hero-image{height:220px;border-radius:18px;background-size:cover;margin-bottom:20px}
-  .hero-content{padding:24px 16px 28px;margin-bottom:22px;border-radius:20px}
-  .hero-content h1{font-size:23px;line-height:1.8;margin-bottom:12px}
-  .hero-content p{font-size:14px;line-height:2}
-  .hero-buttons{flex-direction:column;gap:12px}
-  .hero-buttons .btn{width:100%;text-align:center}
-  /* بهینه‌سازی دکمه‌ها در موبایل */
-.hero-buttons .btn{
-  padding:15px 20px;
-  font-size:15px;
-  border-radius:16px;
-  min-height:50px;
-  box-sizing:border-box;
-  box-shadow:0 6px 16px rgba(80,55,20,.14);
-}
 
-.hero-buttons{
-  width:100%;
-  max-width:380px;
-  margin:22px auto 0;
-}
-  .intro{padding-top:45px}
-  .services{padding:40px 18px}
-  .services-grid{grid-template-columns:1fr;gap:15px}
-  .service-card{padding:25px 18px}
-  .service-image{height:200px}
-  .testimonials{padding:40px 0;margin:35px 0;border-radius:18px}
-  .testimonials h2{font-size:23px}
-  .review-card{width:255px;min-height:180px}
-  .review-track{animation-duration:55s}
-  .about-us{margin:35px 4px;padding:32px 20px}
-  .about-us h2{font-size:23px}
-  .about-actions{flex-direction:column}
-  .about-btn{width:100%;box-sizing:border-box;text-align:center}
-  .raffle-title{font-size:21px}
-  .raffle-globe{width:210px;height:210px}
+  header{
+    padding:15px 12px;
+  }
+
+  .header-actions{
+    gap:10px;
+    justify-content:flex-start;
+  }
+
+  .header-note{
+    font-size:11px;
+    padding:5px 9px;
+    border-right-width:2px;
+  }
+
+  .admin-link{
+    font-size:10px;
+    padding:4px 8px;
+  }
+
+  main{
+    padding:20px 12px 45px;
+  }
+
+  .hero-image{
+    height:220px;
+    border-radius:18px;
+    background-size:cover;
+    margin-bottom:20px;
+  }
+
+  .hero-content{
+    padding:24px 16px 28px;
+    margin-bottom:22px;
+    border-radius:20px;
+  }
+
+  .hero-content h1{
+    font-size:23px;
+    line-height:1.8;
+    margin-bottom:12px;
+  }
+
+  .hero-content p{
+    font-size:14px;
+    line-height:2;
+  }
+
+  .hero-buttons{
+    flex-direction:column;
+    gap:12px;
+    width:100%;
+    max-width:380px;
+    margin:22px auto 0;
+  }
+
+  .hero-buttons .btn{
+    width:100%;
+    text-align:center;
+    padding:15px 20px;
+    font-size:15px;
+    border-radius:16px;
+    min-height:50px;
+    box-sizing:border-box;
+    box-shadow:0 6px 16px rgba(80,55,20,.14);
+  }
+
+  .intro{
+    padding-top:45px;
+  }
+
+  .services{
+    padding:40px 18px;
+  }
+
+  .services-grid{
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+
+  .service-card{
+    padding:25px 18px;
+  }
+
+  .service-image{
+    height:170px;
+    object-fit:contain;
+    object-position:center;
+  }
+
+  .testimonials{
+    padding:40px 0;
+    margin:35px 0;
+    border-radius:18px;
+  }
+
+  .testimonials h2{
+    font-size:23px;
+  }
+
+  .review-card{
+    width:255px;
+    min-height:180px;
+  }
+
+  .review-track{
+    animation-duration:55s;
+  }
+
+  .about-us{
+    margin:35px 4px;
+    padding:32px 20px;
+  }
+
+  .about-us h2{
+    font-size:23px;
+  }
+
+  .about-actions{
+    flex-direction:column;
+    gap:12px;
+    margin-top:24px;
+  }
+
+  .about-btn{
+    width:100%;
+    min-height:50px;
+    box-sizing:border-box;
+    text-align:center;
+    border-radius:15px;
+  }
+
+  .about-btn:hover{
+    transform:none;
+  }
+
+  .raffle-title{
+    font-size:21px;
+  }
+
+  .raffle-globe{
+    width:210px;
+    height:210px;
+  }
+
   .mobile-contact{
     display:flex;
     position:fixed;
@@ -732,13 +879,14 @@ footer{
     right:0;
     left:0;
     z-index:9999;
-    gap:12px;
-    padding:12px 16px;
+    gap:10px;
+    padding:12px 12px;
     background:rgba(255,250,240,.97);
     border-top:1px solid #c5a15b;
     box-shadow:0 -6px 22px rgba(80,55,20,.14);
     backdrop-filter:blur(10px);
   }
+
   .mobile-contact a{
     flex:1;
     display:flex;
@@ -746,12 +894,14 @@ footer{
     justify-content:center;
     min-height:48px;
     text-align:center;
-    border-radius:16px;
+    border-radius:14px;
     text-decoration:none;
     font-weight:700;
-    font-size:15px;
+    font-size:14px;
     color:#fff;
   }
+}
+
  /* رنگ اختصاصی دکمه‌های نوار موبایل */
 .mobile-contact a:nth-child(1){
   background:linear-gradient(135deg,#b89555,#80602e);
@@ -1313,7 +1463,9 @@ footer{
   <h2>درباره مهرآئین</h2>
   <div class="divider"></div>
 
-  <p>مهرآئین؛ تشریفات و همراهی با احترام، همراه شما در لحظه‌های مهم زندگی.</p>
+  
+<p>مهرآئین، همراهی شایسته برای خلق لحظه‌هایی ماندگار؛ ارائه‌دهنده خدمات تخصصی تشریفات، پذیرایی و برگزاری مراسم با تکیه بر سلیقه، نظم، احترام و توجه به جزئیات.</p>
+<p>از نخستین برنامه‌ریزی تا اجرای آخرین جزئیات مراسم، تلاش ما فراهم‌کردن تجربه‌ای آراسته، آرام و خاطره‌انگیز برای شماست.</p>
   <p><strong>مدیریت:</strong> خانم افهمی</p>
   <p><strong>نشانی:</strong> خراسان رضوی، مشهد مقدس، بلوار کلاهدوز، کلاهدوز ۴۲</p>
   <p><strong>شماره تماس:</strong></p>
