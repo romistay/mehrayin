@@ -1077,6 +1077,43 @@ footer{
   transform:translateY(0);
 }
 
+/* افکت لوکس طلایی کارت‌ها */
+.advantage-card{
+  position:relative;
+  border:1px solid rgba(184,145,72,.25);
+  transition:
+    opacity .8s ease,
+    transform .8s ease,
+    box-shadow .4s ease,
+    border-color .4s ease;
+}
+
+/* درخشش طلایی هنگام حرکت ماوس */
+@media(hover:hover){
+  .advantage-card:hover{
+    transform:translateY(-8px);
+    border-color:#c6a15b;
+    box-shadow:
+      0 12px 30px rgba(139,105,45,.18),
+      0 0 18px rgba(198,161,91,.16);
+  }
+}
+
+/* جلوگیری از افکت ناخواسته در موبایل */
+@media(hover:none){
+  .advantage-card:hover{
+    transform:none;
+    box-shadow:none;
+    border-color:rgba(184,145,72,.25);
+  }
+}
+.advantage-card:hover{
+  transform:translateY(-8px);
+  border-color:#c6a15b;
+  box-shadow:
+    0 12px 30px rgba(139,105,45,.18),
+    0 0 18px rgba(198,161,91,.16);
+}
 .advantage-card:nth-child(2){
   transition-delay:.15s;
 }
